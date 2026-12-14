@@ -9,24 +9,11 @@ namespace AgentTouchFix
     /// value straight back to where it was - the user sees the option change and then snap back,
     /// never able to leave it in the new state.
     ///
-    /// On a real press the previous state for that button is "released" only a few ms earlier at
-    /// nearly the same position. A press that follows a release within a short window at the same
-    /// spot is the phantom second half of the same tap and is swallowed. A genuine second tap is
-    /// farther apart in time / position and still goes through.
+    /// The decision lives in ToggleFixLogic (unit-tested in CI); this prefix only feeds real
+    /// events in and swallows the phantom press by returning false (skip the original).
     /// </summary>
     internal static class ToggleFixPatches
     {
-        // One press is swallowed if it follows a release of the same button this recently.
-        private const int SwallowWindowMs = 90;
-
-        // Same-spot tolerance in pixels (a finger jitters a little between the two halves).
-        private const float SameSpotPx = 24f;
-
-        private static long _lastReleaseTick = long.MinValue;
-        private static int _lastReleaseButton = -1;
-        private static float _lastReleaseX;
-        private static float _lastReleaseY;
-
         /// <summary>
         /// Prefix on Waylith.Input.InputState.OnMouseButton(MouseButton, bool, Vector2).
         /// Returns false to skip the original (swallow the phantom press).
@@ -37,31 +24,21 @@ namespace AgentTouchFix
             {
                 bool pressed = (bool)__args[1];
                 int button = (int)(object)__args[0];
+                object pos = __args[2];
+                float px = GetX(pos);
+                float py = GetY(pos);
+                Refl.Info("togglefix: event pressed=" + pressed + " btn=" + button + " pos=" + px.ToString("F0") + "," + py.ToString("F0"));
 
                 if (!pressed)
                 {
-                    // remember the release so the following press can be recognised
-                    object pos = __args[2];
-                    _lastReleaseTick = Environment.TickCount;
-                    _lastReleaseButton = button;
-                    _lastReleaseX = GetX(pos);
-                    _lastReleaseY = GetY(pos);
+                    ToggleFixLogic.RecordRelease(button, px, py, Environment.TickCount);
                     return true;
                 }
 
-                long now = Environment.TickCount;
-                long delta = now - _lastReleaseTick;
-                if (delta >= 0 && delta < SwallowWindowMs
-                    && _lastReleaseButton == button)
+                if (ToggleFixLogic.ShouldSwallowPress(button, px, py, Environment.TickCount))
                 {
-                    object pos = __args[2];
-                    float dx = GetX(pos) - _lastReleaseX;
-                    float dy = GetY(pos) - _lastReleaseY;
-                    if (dx * dx + dy * dy <= SameSpotPx * SameSpotPx)
-                    {
-                        Refl.Info("togglefix: swallowed phantom press (btn=" + button + " after release " + delta + "ms)");
-                        return false;   // skip the original -> no second toggle
-                    }
+                    Refl.Info("togglefix: swallowed phantom press (btn=" + button + ")");
+                    return false;   // skip the original -> no second toggle
                 }
                 return true;
             }
@@ -74,7 +51,6 @@ namespace AgentTouchFix
 
         private static float GetX(object vector)
         {
-            // System.Numerics.Vector2 (the host's own type) - read X/Y without a compile-time dep.
             var pi = vector.GetType().GetProperty("X");
             return pi != null ? (float)pi.GetValue(vector) : 0f;
         }

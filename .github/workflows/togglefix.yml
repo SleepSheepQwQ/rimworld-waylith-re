@@ -1,0 +1,28 @@
+name: togglefix
+
+# Unit test for the toggle snap-back fix's decision logic (ToggleFixLogic). Feeds synthetic
+# touch-event sequences (press / release / phantom press) through the same logic the Harmony
+# prefix uses at runtime and asserts the phantom second press of one tap is swallowed while a
+# genuine second tap still toggles. No game, no Harmony, no device - pure logic.
+on:
+  push:
+    paths:
+      - 'mod/Source/ToggleFixLogic.cs'
+      - 'mod/Source/ToggleFixPatches.cs'
+      - 'ci/togglefix/**'
+      - '.github/workflows/togglefix.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Run ToggleFixLogic unit test
+        run: dotnet run --project ci/togglefix/ToggleFixTest.csproj -c Release
