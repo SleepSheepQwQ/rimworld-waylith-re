@@ -25,7 +25,6 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
-          cache: 'dotnet'
 
       # Proves the MouseMapPosition prefix shape works: Harmony accepts a patch method that is a
       # generic method closed over the target's real return type (the mod has no compile-time
