@@ -25,9 +25,7 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
-
-      - name: dotnet info
-        run: dotnet --info
+          cache: 'dotnet'
 
       # Proves the MouseMapPosition prefix shape works: Harmony accepts a patch method that is a
       # generic method closed over the target's real return type (the mod has no compile-time
@@ -72,39 +70,30 @@ jobs:
           path: dist/AgentTouchFix.zip
           if-no-files-found: error
 
-      - name: Verify no third-party assembly references
+      - name: Verify assembly references, governor patch absence and switches
         run: |
           set -euo pipefail
           DLL=dist/AgentTouchFix/Assemblies/AgentTouchFix.dll
-          echo "assembly refs (metadata strings):"
-          strings -a "$DLL" | grep -E '^(0Harmony|Assembly-CSharp|System\.Runtime|System\.Private\.CoreLib)$' | sort -u
+
+          # 1) no third-party / game assembly reference may ship with the mod.
           for bad in PortUI RwHost Mono.Android UnityEngine Waylith Microsoft.Maui; do
             if strings -a "$DLL" | grep -qx "$bad"; then
               echo "ERROR: mod DLL carries an assembly reference to $bad"; exit 1
             fi
           done
-          # UTF-16 literals: the engine must be pinned to the RwHost copy at runtime
           strings -el "$DLL" | grep -q 'TouchGestureEngine pinned via TouchControls.engine' \
             || { echo "ERROR: engine pin marker missing from the DLL"; exit 1; }
           strings -el "$DLL" | grep -q 'Ports1de.TouchGestureEngine' \
-            || { echo "ERROR: engine patch target literal missing"; exit 1; }
+            || { echo "ERROR: engine patch target literal missing from the DLL"; exit 1; }
           echo "reference check OK"
 
-      - name: Verify no governor / texture write patch (v9), v10 switches and v11 texkeep gate
-        run: |
-          set -euo pipefail
-          DLL=dist/AgentTouchFix/Assemblies/AgentTouchFix.dll
-
-          # 1) source level: the v7/v8 governor patches and their installer are gone for good.
+          # 2) governor / texture patches must be gone for good (source + binary).
           if [ -e mod/Source/GovernorPatches.cs ]; then
             echo "ERROR: mod/Source/GovernorPatches.cs is back"; exit 1
           fi
           if grep -rn 'GovernorPatches' mod/Source ; then
             echo "ERROR: mod/Source still references GovernorPatches"; exit 1
           fi
-
-          # 2) binary level: neither the ASCII nor the UTF-16 string heap may name a governor method
-          #    or a texture / memory entry point (.NET keeps literals in the #US heap as UTF-16).
           for bad in AndroidMemoryAndGcGovernor GameBoundary RenderBoundary OnTrimMemory \
                      RequestMemoryTrim PushTexture TextureCacheStore renderTrim GovernorPatches; do
             if strings -a "$DLL" | grep -q "$bad" || strings -el "$DLL" | grep -q "$bad"; then
@@ -113,22 +102,12 @@ jobs:
           done
           echo "no governor / texture patch: OK"
 
-          # 3) the v9 tips switch and its log line must be in the binary.
-          strings -el "$DLL" | grep -q 'agenttouchfix.tips' \
-            || { echo "ERROR: tips switch path missing from the DLL"; exit 1; }
-          strings -el "$DLL" | grep -q 'tips mode=' \
-            || { echo "ERROR: tips log line missing from the DLL"; exit 1; }
-
-          # 4) v10: the snap switch is unchanged (auto by default, developer-tool path only) and the
-          #    new pick switch plus the texture probe must actually be in the binary.
-          strings -el "$DLL" | grep -q 'agenttouchfix.snap' \
-            || { echo "ERROR: snap switch path missing from the DLL"; exit 1; }
-          strings -el "$DLL" | grep -q 'agenttouchfix.pick' \
-            || { echo "ERROR: pick switch path missing from the DLL"; exit 1; }
-          strings -el "$DLL" | grep -q 'pick mode=' \
-            || { echo "ERROR: pick log line missing from the DLL"; exit 1; }
-          strings -el "$DLL" | grep -q 'pick mode=exact skipped-radius=' \
-            || { echo "ERROR: pick skipped-radius log line missing from the DLL"; exit 1; }
+          # 3) the v9/v10 switches and their log lines must be in the binary.
+          for lit in 'agenttouchfix.tips' 'tips mode=' 'agenttouchfix.snap' 'agenttouchfix.pick' \
+                     'pick mode=' 'pick mode=exact skipped-radius='; do
+            strings -el "$DLL" | grep -q "$lit" \
+              || { echo "ERROR: switch literal '$lit' missing from the DLL"; exit 1; }
+          done
           echo "input-only build: texture/render probe literals are no longer required"
 
       - name: Report dll size
