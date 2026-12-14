@@ -50,7 +50,8 @@ jobs:
           OUT=dist/AgentTouchFix
           rm -rf dist
           mkdir -p "$OUT/Assemblies"
-          cp mod/About.xml "$OUT/About.xml"
+          mkdir -p "$OUT/About"
+          cp mod/About.xml "$OUT/About/About.xml"
           cp mod/bin/Release/AgentTouchFix.dll "$OUT/Assemblies/AgentTouchFix.dll"
           # sanity: the mod must never ship a vanilla assembly
           if ls "$OUT/Assemblies" | grep -qiE 'Assembly-CSharp|RwHost|PortUI|0Harmony' ; then
