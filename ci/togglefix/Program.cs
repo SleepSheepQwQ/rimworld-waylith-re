@@ -66,6 +66,24 @@ internal static class Program
             Check("edge 90ms: not swallowed", ToggleFixLogic.ShouldSwallowPress(0, 100f, 200f, 1090), false);
         }
 
+        // ---- End-to-end pipeline scenarios ----
+        // One tap = press + release + phantom press (within 90ms, same spot): one toggle, no snap-back.
+        PipelineSim.Run("e2e one tap: one toggle, no snap-back",
+            new[] { (0, true, 100f, 200f, 1000L), (0, false, 100f, 200f, 1010L), (0, true, 100f, 200f, 1040L) },
+            expectFinal: true, expectToggles: 1);
+        // Two genuine taps (second press 500ms later): two toggles.
+        PipelineSim.Run("e2e two taps: two toggles",
+            new[] { (0, true, 100f, 200f, 1000L), (0, false, 100f, 200f, 1010L), (0, true, 100f, 200f, 1510L), (0, false, 100f, 200f, 1520L) },
+            expectFinal: false, expectToggles: 2);
+        // A tap far from the first (different spot) after release: two toggles (not swallowed).
+        PipelineSim.Run("e2e tap at different spot: two toggles",
+            new[] { (0, true, 100f, 200f, 1000L), (0, false, 100f, 200f, 1010L), (0, true, 500f, 900f, 1030L), (0, false, 500f, 900f, 1040L) },
+            expectFinal: false, expectToggles: 2);
+        // A press with no preceding release (first event): toggles.
+        PipelineSim.Run("e2e first press: one toggle",
+            new[] { (0, true, 100f, 200f, 1000L), (0, false, 100f, 200f, 1010L) },
+            expectFinal: true, expectToggles: 1);
+
         if (_fail > 0)
         {
             Console.Error.WriteLine("ToggleFixTest FAILED: " + _fail + " check(s)");
@@ -92,5 +110,45 @@ internal static class Program
         {
             Console.WriteLine("ok   " + label);
         }
+    }
+}
+
+// ---- End-to-end simulation of the touch pipeline (InputState dedup + swallow + checkbox flip) ----
+// Models exactly what happens at runtime: each pointer event goes through InputState.OnMouseButton's
+// dedup (buttonDown) and, for a surviving press, flips the checkbox once. The toggle fix swallows a
+// press that follows a release of the same button within the window at the same spot.
+internal static class PipelineSim
+{
+    private static int _buttonDown;      // InputState.buttonDown[0]
+    private static bool _checkbox;       // the two-state option's state
+    private static int _toggleCount;
+
+    private static void Feed(int button, bool pressed, float x, float y, long tick)
+    {
+        // InputState.OnMouseButton dedup
+        if (pressed && _buttonDown != 0) return;
+        if (!pressed && _buttonDown == 0) return;
+        _buttonDown = pressed ? 1 : 0;
+
+        if (pressed)
+        {
+            if (ToggleFixLogic.ShouldSwallowPress(button, x, y, tick)) return; // swallowed -> no flip
+            _checkbox = !_checkbox;   // surviving press flips the checkbox
+            _toggleCount++;
+        }
+        else
+        {
+            ToggleFixLogic.RecordRelease(button, x, y, tick);
+        }
+    }
+
+    private static void Run(string label, (int b, bool p, float x, float y, long t)[] events, bool expectFinal, int expectToggles)
+    {
+        _buttonDown = 0; _checkbox = false; _toggleCount = 0;
+        ToggleFixLogic.Reset();
+        foreach (var e in events) Feed(e.b, e.p, e.x, e.y, e.t);
+        bool ok = _checkbox == expectFinal && _toggleCount == expectToggles;
+        Console.WriteLine((ok ? "ok   " : "FAIL ") + label + ": final=" + _checkbox + " toggles=" + _toggleCount + " (expect final=" + expectFinal + " toggles=" + expectToggles + ")");
+        if (!ok) { _fail++; }
     }
 }
