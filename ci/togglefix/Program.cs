@@ -62,8 +62,8 @@ internal static class Program
         {
             ToggleFixLogic.Reset();
             ToggleFixLogic.RecordRelease(0, 100f, 200f, 1000);
-            Check("edge 89ms: swallowed", ToggleFixLogic.ShouldSwallowPress(0, 100f, 200f, 1039), true);
-            Check("edge 90ms: not swallowed", ToggleFixLogic.ShouldSwallowPress(0, 100f, 200f, 1040), false);
+            Check("edge 89ms: swallowed", ToggleFixLogic.ShouldSwallowPress(0, 100f, 200f, 1089), true);
+            Check("edge 90ms: not swallowed", ToggleFixLogic.ShouldSwallowPress(0, 100f, 200f, 1090), false);
         }
 
         if (_fail > 0)
