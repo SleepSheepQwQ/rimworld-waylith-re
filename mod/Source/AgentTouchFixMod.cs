@@ -15,6 +15,9 @@ namespace AgentTouchFix
         // Verse.Log.Error open the in-game "there were errors" dialog, and Log.Message spams the
         // console, so neither is called unless the user opts in (see DiagOn below).
         internal const string LogPath = "/data/data/com.ports1de.waylith/files/game/agenttouchfix.log";
+        // v13: also mirror every line to an external, shell-readable path so the fix can be
+        // verified from Termux (rish) without the user touching anything in-game.
+        internal const string ExternalLogPath = "/sdcard/Download/agenttouchfix.log";
         internal const string DiagFlagPath = "/data/data/com.ports1de.waylith/files/game/agenttouchfix.diag";
 
         // 0 = off, 1 = on, -1 = not read yet (read exactly once, from Bootstrap).
@@ -123,12 +126,17 @@ namespace AgentTouchFix
             {
                 lock (_lock)
                 {
+                    string line = DateTime.Now.ToString("HH:mm:ss.fff") + " " + level + " " + m;
                     StreamWriter w = Writer();
-                    if (w == null) return;
-                    w.WriteLine(DateTime.Now.ToString("HH:mm:ss.fff") + " " + level + " " + m);
-                    w.Flush();     // per line, so a killed process never loses the last events
+                    if (w != null) { w.WriteLine(line); w.Flush(); }
                     _writes++;
                     MaybeRotate();
+                    // mirror to the external, shell-readable copy (best-effort)
+                    try
+                    {
+                        System.IO.File.AppendAllText(ExternalLogPath, line + "\n");
+                    }
+                    catch { }
                 }
             }
             catch { }
