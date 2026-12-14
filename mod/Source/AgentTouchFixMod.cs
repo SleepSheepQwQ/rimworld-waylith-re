@@ -392,6 +392,14 @@ namespace AgentTouchFix
             Add("PortUI.Ports1de.TextEditMailbox.TryTake",
                 () => Refl.M(TextInputPatches.MailboxType(), "TryTake"),
                 null, MI(typeof(TextInputPatches), "TryTake_Postfix"), -1, ref ok, ref skipped, ref failed);
+            // v12: the host's touch bridge emits one tap as press + release + a phantom second
+            // press, which flips every two-state option (checkbox / toggle) straight back.
+            // Swallow the phantom press that follows a release within a short window at the same
+            // spot. Target: Waylith.Input.InputState.OnMouseButton.
+            Add("Waylith.Input.InputState.OnMouseButton",
+                () => Refl.M(Refl.TPrefer("Waylith", "Waylith.Input.InputState"), "OnMouseButton"),
+                MI(typeof(ToggleFixPatches), "OnMouseButton_Prefix"), null, -1, ref ok, ref skipped, ref failed);
+
 
             // v7 B needs no patch of its own: MobileSelectionController.Tap is already patched above
             // and ToolPatches.Tap_Prefix now also takes over a building double tap.
