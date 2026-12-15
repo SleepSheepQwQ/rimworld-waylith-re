@@ -400,6 +400,15 @@ namespace AgentTouchFix
             Add("PortUI.Ports1de.TextEditMailbox.TryTake",
                 () => Refl.M(TextInputPatches.MailboxType(), "TryTake"),
                 null, MI(typeof(TextInputPatches), "TryTake_Postfix"), -1, ref ok, ref skipped, ref failed);
+            // Diagnostic: probe the checkbox state machine so one tap's flips are visible in the log
+            // (ToggleInvisibleDraggable + ButtonInvisibleDraggable, generic over UnityEngine.Rect).
+            Add("Verse.Widgets.ToggleInvisibleDraggable",
+                () => Refl.M(Refl.TPrefer("Assembly-CSharp", "Verse.Widgets"), "ToggleInvisibleDraggable"),
+                null, CheckboxProbeTogglePrefix(), -1, ref ok, ref skipped, ref failed);
+            Add("Verse.Widgets.ButtonInvisibleDraggable",
+                () => Refl.M(Refl.TPrefer("Assembly-CSharp", "Verse.Widgets"), "ButtonInvisibleDraggable"),
+                null, CheckboxProbeButtonPrefix(), -1, ref ok, ref skipped, ref failed);
+
             // v13: the toggle reads the Mouse device, fed by WindowInputBridge ->
             // InputRuntime.QueueMouseButton (NOT InputState). One tap = press + release + phantom
             // press. Mark the phantom in QueueMouseButton, then swallow it in GetMouseButtonDown.
@@ -531,6 +540,75 @@ namespace AgentTouchFix
         /// PickPrefix / MouseMapPositionPrefix). Without this closure Harmony cannot bind the prefix
         /// to the real QueueMouseButton and the toggle fix silently never installs.
         /// </summary>
+        /// <summary>
+        /// Verse.Widgets.ToggleInvisibleDraggable(Rect, ref bool, bool, bool). The Rect parameter is
+        /// UnityEngine.Rect (a value type this mod refuses to reference at compile time), so the
+        /// postfix is generic and closed over the live Rect parameter type here.
+        /// </summary>
+        private static MethodInfo CheckboxProbeTogglePrefix()
+        {
+            try
+            {
+                MethodBase target = Refl.M(Refl.TPrefer("Assembly-CSharp", "Verse.Widgets"), "ToggleInvisibleDraggable");
+                if (target == null) return null;
+                ParameterInfo[] ps = target.GetParameters();
+                if (ps.Length != 4)
+                {
+                    Refl.Warn("checkbox probe: ToggleInvisibleDraggable has " + ps.Length + " params (4 expected) - probe not installed");
+                    return null;
+                }
+                MethodInfo open = typeof(CheckboxProbe).GetMethod("ToggleInvisibleDraggable_Postfix",
+                    BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static);
+                if (open == null || !open.IsGenericMethodDefinition)
+                {
+                    Refl.Warn("checkbox probe: ToggleInvisibleDraggable_Postfix missing or not generic - probe not installed");
+                    return null;
+                }
+                MethodInfo closed = open.MakeGenericMethod(ps[0].ParameterType);
+                Refl.Info("checkbox probe: ToggleInvisibleDraggable postfix closed over " + ps[0].ParameterType.FullName);
+                return closed;
+            }
+            catch (Exception e)
+            {
+                Refl.Warn("checkbox probe: ToggleInvisibleDraggable postfix could not be built: " + e.Message);
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Verse.Widgets.ButtonInvisibleDraggable(Rect) -> DraggableResult. Same generic-over-Rect
+        /// trick as CheckboxProbeTogglePrefix.
+        /// </summary>
+        private static MethodInfo CheckboxProbeButtonPrefix()
+        {
+            try
+            {
+                MethodBase target = Refl.M(Refl.TPrefer("Assembly-CSharp", "Verse.Widgets"), "ButtonInvisibleDraggable");
+                if (target == null) return null;
+                ParameterInfo[] ps = target.GetParameters();
+                if (ps.Length != 1)
+                {
+                    Refl.Warn("checkbox probe: ButtonInvisibleDraggable has " + ps.Length + " params (1 expected) - probe not installed");
+                    return null;
+                }
+                MethodInfo open = typeof(CheckboxProbe).GetMethod("ButtonInvisibleDraggable_Postfix",
+                    BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static);
+                if (open == null || !open.IsGenericMethodDefinition)
+                {
+                    Refl.Warn("checkbox probe: ButtonInvisibleDraggable_Postfix missing or not generic - probe not installed");
+                    return null;
+                }
+                MethodInfo closed = open.MakeGenericMethod(ps[0].ParameterType);
+                Refl.Info("checkbox probe: ButtonInvisibleDraggable postfix closed over " + ps[0].ParameterType.FullName);
+                return closed;
+            }
+            catch (Exception e)
+            {
+                Refl.Warn("checkbox probe: ButtonInvisibleDraggable postfix could not be built: " + e.Message);
+                return null;
+            }
+        }
+
         private static MethodInfo ToggleFixQueuePrefix()
         {
             try
