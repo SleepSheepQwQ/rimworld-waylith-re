@@ -402,15 +402,16 @@ namespace AgentTouchFix
             Add("PortUI.Ports1de.TextEditMailbox.TryTake",
                 () => Refl.M(TextInputPatches.MailboxType(), "TryTake"),
                 null, MI(typeof(TextInputPatches), "TryTake_Postfix"), -1, ref ok, ref skipped, ref failed);
-            MethodInfo _downTarget = Refl.M(Refl.TPrefer("UnityStubs", "UnityEngine.Input"), "GetMouseButtonDown");
-            ToggleFixPatches.Bind(_downTarget);
+            ToggleFixPatches.Bind();
             bool _toggleKilled = false;
             try { _toggleKilled = File.Exists(Refl.ToggleKillPath); } catch { }
             try { if (System.Environment.GetEnvironmentVariable("AGENTTOUCHFIX_NOTOGGLE") == "1") _toggleKilled = true; } catch { }
             if (!_toggleKilled)
             {
-                Add("UnityEngine.Input.GetMouseButtonDown", () => _downTarget,
-                    MI(typeof(ToggleFixPatches), "GetMouseButtonDown_Prefix"), null, -1, ref ok, ref skipped, ref failed);
+                Add("Verse.Widgets.ButtonInvisibleDraggable", () => Refl.M(Refl.TPrefer("Assembly-CSharp", "Verse.Widgets"), "ButtonInvisibleDraggable"),
+                    null, TogglePostfix(), -1, ref ok, ref skipped, ref failed);
+                Add("UnityEngine.GUIUtility.GetControlID", () => ControlIdTarget(),
+                    null, MI(typeof(ToggleFixPatches), "GetControlID_Postfix"), -1, ref ok, ref skipped, ref failed);
             }
 
 
@@ -487,6 +488,50 @@ namespace AgentTouchFix
             catch (Exception e)
             {
                 Refl.Warn("UI.MouseMapPosition prefix could not be built: " + e.Message);
+                return null;
+            }
+        }
+
+        /// <summary>v22: UnityEngine.GUIUtility.GetControlID(FocusType, Rect) -> int. Pick the two-parameter
+        /// overload (FocusType, Rect); the mod has no compile-time UnityEngine reference, so the
+        /// postfix only needs the return value.</summary>
+        private static MethodInfo ControlIdTarget()
+        {
+            try
+            {
+                Type t = Refl.T("UnityEngine.GUIUtility");
+                if (t == null) return null;
+                MethodInfo[] all = t.GetMethods(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.DeclaredOnly);
+                for (int i = 0; i < all.Length; i++)
+                {
+                    if (all[i].Name != "GetControlID" || all[i].GetParameters().Length != 2) continue;
+                    return all[i];
+                }
+                return null;
+            }
+            catch { return null; }
+        }
+
+        private static MethodInfo TogglePostfix()
+        {
+            try
+            {
+                MethodInfo target = Refl.M(Refl.TPrefer("Assembly-CSharp", "Verse.Widgets"), "ButtonInvisibleDraggable");
+                if (target == null) return null;
+                ParameterInfo[] ps = target.GetParameters();
+                if (ps.Length < 1) return null;
+                MethodInfo open = typeof(ToggleFixPatches).GetMethod("ButtonInvisibleDraggable_Postfix",
+                    BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static);
+                if (open == null || !open.IsGenericMethodDefinition)
+                {
+                    Refl.Warn("toggle postfix method missing or not generic - snap-back fix not installed");
+                    return null;
+                }
+                return open.MakeGenericMethod(ps[0].ParameterType);
+            }
+            catch (Exception e)
+            {
+                Refl.Warn("toggle postfix could not be built: " + e.Message);
                 return null;
             }
         }

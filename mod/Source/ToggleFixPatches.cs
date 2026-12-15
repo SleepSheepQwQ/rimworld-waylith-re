@@ -1,90 +1,77 @@
 using System;
+using System.Collections.Generic;
 using System.Reflection;
 
 namespace AgentTouchFix
 {
     /// <summary>
-    /// v20: checkbox snap-back fix, reading the input edge DIRECTLY (no self-Invoke).
+    /// v22: checkbox snap-back fix, deduped per-widget by control id (not a global frame flag).
     ///
-    /// ROOT CAUSE of snap-back (confirmed on device + CI): ImguiDispatch runs a mouseDown pass and a
-    /// mouseUp pass in the SAME frame, and ButtonControl.BeginFrame() clears the down/up edge flags
-    /// only once per frame, so both passes see GetMouseButtonDown(0) true. ButtonInvisibleDraggable
-    /// returns Pressed on BOTH passes, flipping the checkbox twice -> snap-back.
+    /// ROOT CAUSE (confirmed on device): ImguiDispatch runs a mouseDown pass and a mouseUp pass in
+    /// the SAME frame, and ButtonControl.BeginFrame() clears the down/up edge flags only once per
+    /// frame, so both passes see GetMouseButtonDown(0) true. For a quick tap the mouseUp edge is also
+    /// set in that frame, so ButtonInvisibleDraggable re-arms its active control on BOTH passes and
+    /// returns DraggableResult.Pressed on BOTH -> ToggleInvisibleDraggable flips checkOn twice ->
+    /// snap-back.
     ///
-    /// v19/v18 wrapped GetMouseButtonDown with a Harmony prefix that called the original through
-    /// MethodInfo.Invoke. But Harmony 3.0 refuses the `__original` prefix parameter for these methods,
-    /// so the prefix had to self-Invoke the patched method -- which recurses (the prefix re-fires on
-    /// the Invoke) and stack-overflows the first time many widgets call GetMouseButtonDown in one
-    /// frame (the options window). That caused a native crash on opening Options.
+    /// v20 consumed GetMouseButtonDown once per press GLOBALLY, which starved every other widget
+    /// that called it before the checkbox in the same frame -> the click did nothing.
+    /// v21 deduped with one global frame flag, which wrongly collapsed a second checkbox in the
+    /// same frame and faked the widget return value.
     ///
-    /// v20 reads the underlying edge DIRECTLY -- Mouse.current.GetButtonControl(button).WasPressedThisFrame
-    /// (the exact expression UnityEngine.Input.GetMouseButtonDown evaluates) -- without Invoke-ing the
-    /// patched method, so there is no recursion. It then consumes the edge once per press.
+    /// v22 patches GUIUtility.GetControlID(FocusType, Rect) to remember the id a widget just got, then
+    /// collapses a second Pressed for THAT SAME control id back to Idle. Each checkbox is keyed by
+    /// its own control id, so two checkboxes pressed in the same frame never interfere, and no
+    /// global state is faked.
     /// </summary>
     internal static class ToggleFixPatches
     {
-        private static readonly bool[] _downConsumed = new bool[10];
+        private static int _lastControlId;
+        private static int _seenFrame = -1;
+        private static readonly HashSet<int> _pressedThisFrame = new HashSet<int>();
+        private static PropertyInfo _frameCount;   // UnityEngine.Time.frameCount (reflection only)
 
-        private static PropertyInfo _mouseCurrent;      // Mouse.current
-        private static MethodInfo _getButtonControl;   // Mouse.GetButtonControl(int)
-        private static PropertyInfo _wasPressedThisFrame; // control.WasPressedThisFrame
-
-        /// <summary>Called from Bootstrap after the patch target is resolved; caches the reflection.</summary>
-        internal static void Bind(MethodInfo down)
+        internal static void Bind()
         {
             try
             {
-                Assembly asm = down.DeclaringType?.Assembly;
-                Type mouseType = asm?.GetType("UnityEngine.InputSystem.Mouse");
-                if (mouseType != null)
-                {
-                    _mouseCurrent = mouseType.GetProperty("current", BindingFlags.Public | BindingFlags.Static);
-                    _getButtonControl = mouseType.GetMethod("GetButtonControl", BindingFlags.Instance | BindingFlags.NonPublic, null, new[] { typeof(int) }, null);
-                }
-                if (_getButtonControl != null && _getButtonControl.ReturnType != null)
-                {
-                    _wasPressedThisFrame = _getButtonControl.ReturnType.GetProperty("WasPressedThisFrame", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
-                }
+                Type t = AccessTools.TypeByName("UnityEngine.Time");
+                if (t != null) _frameCount = t.GetProperty("frameCount", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static);
             }
             catch { }
         }
 
-        /// <summary>Prefix on UnityEngine.Input.GetMouseButtonDown(int) - edge true only once per press.</summary>
-        internal static bool GetMouseButtonDown_Prefix(int button)
+        private static int CurrentFrame()
         {
-            try
-            {
-                if (button < 0 || button > 9) return true;
-                bool real = ReadPressedThisFrame(button);
-                if (real)
-                {
-                    if (_downConsumed[button]) return false;   // already reported this press
-                    _downConsumed[button] = true;
-                    return true;
-                }
-                _downConsumed[button] = false;                 // button up again -> allow next press
-                return false;
-            }
-            catch (Exception e)
-            {
-                Refl.Err("togglefix down: " + e.Message);
-                return true;
-            }
+            if (_frameCount == null) return 0;
+            try { return (int)_frameCount.GetValue(null); } catch { return 0; }
         }
 
-        /// <summary>Replicates UnityEngine.Input.GetMouseButtonDown(button) exactly (Mouse.current.GetButtonControl(button)?.WasPressedThisFrame == true)
-        /// WITHOUT invoking the patched method, so no Harmony prefix recursion / stack overflow.</summary>
-        private static bool ReadPressedThisFrame(int button)
+        /// <summary>Postfix on UnityEngine.GUIUtility.GetControlID(FocusType, Rect): remember the id
+        /// this widget just received, so the widget postfix can key on it.</summary>
+        internal static void GetControlID_Postfix(int __result)
         {
-            if (_mouseCurrent == null || _getButtonControl == null || _wasPressedThisFrame == null)
+            _lastControlId = __result;
+        }
+
+        /// <summary>Postfix on Verse.Widgets.ButtonInvisibleDraggable: a second Pressed for the same
+        /// control id in the same frame is the snap-back double-toggle; collapse it to Idle.</summary>
+        internal static void ButtonInvisibleDraggable_Postfix<T>(T butRect, bool doMouseoverSound, ref Verse.Widgets.DraggableResult __result)
+        {
+            if (__result != Verse.Widgets.DraggableResult.Pressed) return;
+            int frame = CurrentFrame();
+            if (frame != _seenFrame)
             {
-                return true;   // reflection unavailable: fall back to original behaviour (return true)
+                _seenFrame = frame;
+                _pressedThisFrame.Clear();
             }
-            object mouse = _mouseCurrent.GetValue(null);
-            if (mouse == null) return false;
-            object control = _getButtonControl.Invoke(mouse, new object[] { button });
-            if (control == null) return false;
-            return (bool)_wasPressedThisFrame.GetValue(control);
+            int id = _lastControlId;
+            if (_pressedThisFrame.Contains(id))
+            {
+                __result = Verse.Widgets.DraggableResult.Idle;
+                return;
+            }
+            _pressedThisFrame.Add(id);
         }
     }
 }
