@@ -1,69 +1,39 @@
 using System;
+using System.Reflection;
 
 namespace AgentTouchFix
 {
     /// <summary>
-    /// v14: the toggle reads the Unity InputSystem *Mouse device*, fed by
-    /// RimWorldWaylith.WindowInputBridge -> UnityEngine.InputSystem.InputRuntime.QueueMouseButton
-    /// (NOT Waylith.Input.InputState, which is a separate path). One tap produced a press + release
-    /// + a phantom press at the same spot, so the checkbox toggled twice and snapped back.
+    /// v17: ROOT CAUSE (from decompiled ButtonControl): WasPressedThisFrame / WasReleasedThisFrame
+    /// are only cleared by ButtonControl.BeginFrame() once PER FRAME, but ImguiDispatch runs several
+    /// OnGUI passes in the SAME frame (mouseDown pass + mouseUp pass + draw pass). A fast touch queues
+    /// press AND release before DispatchInput, so GetMouseButtonDown/GetMouseButtonUp stay true across
+    /// all those passes and ButtonInvisibleDraggable returns Pressed on every pass -> the checkbox flips
+    /// N times and snaps back.
     ///
-    /// We patch InputRuntime.QueueMouseButton (void - records + marks the phantom button) and
-    /// Input.GetMouseButtonDown (bool - returns false for the phantom so no MouseDown event is
-    /// dispatched and the checkbox never sees the second press).
-    ///
-    /// QueueMouseButton's third parameter is UnityEngine.Vector2, a value type this mod refuses to
-    /// reference at compile time (the CI guard rejects a UnityEngine assembly reference), so the
-    /// prefix is generic and closed over the live Vector2 parameter type in
-    /// AgentTouchFixMod (exactly like ToolPatches.MouseMapPosition_Prefix&lt;T&gt;).
+    /// Fix: make GetMouseButtonDown / GetMouseButtonUp return the edge only ONCE per press/release
+    /// (consume it on the first pass, return false on the later passes of the same frame). Both edges
+    /// must be deduped, otherwise the mouseUp pass re-reports Pressed.
     /// </summary>
     internal static class ToggleFixPatches
     {
-        private static bool _phantomArmed;
-        private static int _phantomButton = -1;
+        private static readonly bool[] _downConsumed = new bool[10];
+        private static readonly bool[] _upConsumed = new bool[10];
 
-        /// <summary>Prefix on InputRuntime.QueueMouseButton(int, bool, Vector2) closed over Vector2.</summary>
-        internal static void QueueMouseButton_Prefix<T>(int buttonIndex, bool isPressed, T position)
+        /// <summary>Prefix on UnityEngine.Input.GetMouseButtonDown(int) - edge true only once.</summary>
+        internal static bool GetMouseButtonDown_Prefix(int button, MethodBase __original)
         {
             try
             {
-                object boxed = position;                    // boxes UnityEngine.Vector2
-                float px = GetX(boxed);
-                float py = GetY(boxed);
-                Refl.Info("togglefix: queue btn=" + buttonIndex + " pressed=" + isPressed + " pos=" + px.ToString("F0") + "," + py.ToString("F0"));
-
-                if (!isPressed)
+                bool real = (bool)__original.Invoke(null, new object[] { button });
+                if (real)
                 {
-                    ToggleFixLogic.RecordRelease(buttonIndex, px, py, Environment.TickCount);
-                    return;
+                    if (_downConsumed[button]) return false;   // already reported this press
+                    _downConsumed[button] = true;
+                    return true;
                 }
-
-                if (ToggleFixLogic.ShouldSwallowPress(buttonIndex, px, py, Environment.TickCount))
-                {
-                    Refl.Info("togglefix: phantom press detected for btn=" + buttonIndex + " - arming swallow");
-                    _phantomArmed = true;
-                    _phantomButton = buttonIndex;
-                }
-            }
-            catch (Exception e)
-            {
-                Refl.Err("togglefix: " + e.Message);
-            }
-        }
-
-        /// <summary>Prefix on UnityEngine.Input.GetMouseButtonDown(int) - returns false for the phantom.</summary>
-        internal static bool GetMouseButtonDown_Prefix(int button)
-        {
-            try
-            {
-                Refl.Info("togglefix: GetMouseButtonDown btn=" + button + " armed=" + (_phantomArmed && button == _phantomButton));
-                if (_phantomArmed && button == _phantomButton)
-                {
-                    Refl.Info("togglefix: swallowing GetMouseButtonDown for phantom btn=" + button);
-                    _phantomArmed = false;   // consume once
-                    return false;
-                }
-                return true;
+                _downConsumed[button] = false;                 // button up again -> allow next press
+                return false;
             }
             catch (Exception e)
             {
@@ -72,19 +42,26 @@ namespace AgentTouchFix
             }
         }
 
-
-        private static float GetX(object vector)
+        /// <summary>Prefix on UnityEngine.Input.GetMouseButtonUp(int) - edge true only once.</summary>
+        internal static bool GetMouseButtonUp_Prefix(int button, MethodBase __original)
         {
-            if (vector == null) return 0f;
-            var pi = vector.GetType().GetProperty("X");
-            return pi != null ? (float)pi.GetValue(vector) : 0f;
-        }
-
-        private static float GetY(object vector)
-        {
-            if (vector == null) return 0f;
-            var pi = vector.GetType().GetProperty("Y");
-            return pi != null ? (float)pi.GetValue(vector) : 0f;
+            try
+            {
+                bool real = (bool)__original.Invoke(null, new object[] { button });
+                if (real)
+                {
+                    if (_upConsumed[button]) return false;      // already reported this release
+                    _upConsumed[button] = true;
+                    return true;
+                }
+                _upConsumed[button] = false;                   // pressed again -> allow next release
+                return false;
+            }
+            catch (Exception e)
+            {
+                Refl.Err("togglefix: " + e.Message);
+                return true;
+            }
         }
     }
 }

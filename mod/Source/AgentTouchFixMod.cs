@@ -400,21 +400,12 @@ namespace AgentTouchFix
             Add("PortUI.Ports1de.TextEditMailbox.TryTake",
                 () => Refl.M(TextInputPatches.MailboxType(), "TryTake"),
                 null, MI(typeof(TextInputPatches), "TryTake_Postfix"), -1, ref ok, ref skipped, ref failed);
-            // Diagnostic: probe the checkbox state machine so one tap's flips are visible in the log
-            // (ToggleInvisibleDraggable + ButtonInvisibleDraggable, generic over UnityEngine.Rect).
-            Add("Verse.Widgets.ToggleInvisibleDraggable",
-                () => Refl.M(Refl.TPrefer("Assembly-CSharp", "Verse.Widgets"), "ToggleInvisibleDraggable"),
-                null, CheckboxProbeTogglePrefix(), -1, ref ok, ref skipped, ref failed);
-
-            // v13: the toggle reads the Mouse device, fed by WindowInputBridge ->
-            // InputRuntime.QueueMouseButton (NOT InputState). One tap = press + release + phantom
-            // press. Mark the phantom in QueueMouseButton, then swallow it in GetMouseButtonDown.
-            Add("UnityEngine.InputSystem.InputRuntime.QueueMouseButton",
-                () => Refl.M(Refl.TPrefer("UnityStubs", "UnityEngine.InputSystem.InputRuntime"), "QueueMouseButton"),
-                ToggleFixQueuePrefix(), null, -1, ref ok, ref skipped, ref failed);
             Add("UnityEngine.Input.GetMouseButtonDown",
                 () => Refl.M(Refl.TPrefer("UnityStubs", "UnityEngine.Input"), "GetMouseButtonDown"),
                 MI(typeof(ToggleFixPatches), "GetMouseButtonDown_Prefix"), null, -1, ref ok, ref skipped, ref failed);
+            Add("UnityEngine.Input.GetMouseButtonUp",
+                () => Refl.M(Refl.TPrefer("UnityStubs", "UnityEngine.Input"), "GetMouseButtonUp"),
+                MI(typeof(ToggleFixPatches), "GetMouseButtonUp_Prefix"), null, -1, ref ok, ref skipped, ref failed);
 
 
             // v7 B needs no patch of its own: MobileSelectionController.Tap is already patched above
@@ -529,79 +520,6 @@ namespace AgentTouchFix
                 return null;
             }
         }
-
-        /// <summary>
-        /// UnityEngine.InputSystem.InputRuntime.QueueMouseButton(int, bool, UnityEngine.Vector2). The
-        /// Vector2 parameter is a value type this mod refuses to reference at compile time, so the
-        /// prefix is generic and closed over the live Vector2 parameter type here (same trick as
-        /// PickPrefix / MouseMapPositionPrefix). Without this closure Harmony cannot bind the prefix
-        /// to the real QueueMouseButton and the toggle fix silently never installs.
-        /// </summary>
-        /// <summary>
-        /// Verse.Widgets.ToggleInvisibleDraggable(Rect, ref bool, bool, bool). The Rect parameter is
-        /// UnityEngine.Rect (a value type this mod refuses to reference at compile time), so the
-        /// postfix is generic and closed over the live Rect parameter type here.
-        /// </summary>
-        private static MethodInfo CheckboxProbeTogglePrefix()
-        {
-            try
-            {
-                MethodBase target = Refl.M(Refl.TPrefer("Assembly-CSharp", "Verse.Widgets"), "ToggleInvisibleDraggable");
-                if (target == null) return null;
-                ParameterInfo[] ps = target.GetParameters();
-                if (ps.Length != 4)
-                {
-                    Refl.Warn("checkbox probe: ToggleInvisibleDraggable has " + ps.Length + " params (4 expected) - probe not installed");
-                    return null;
-                }
-                MethodInfo open = typeof(CheckboxProbe).GetMethod("ToggleInvisibleDraggable_Postfix",
-                    BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static);
-                if (open == null || !open.IsGenericMethodDefinition)
-                {
-                    Refl.Warn("checkbox probe: ToggleInvisibleDraggable_Postfix missing or not generic - probe not installed");
-                    return null;
-                }
-                MethodInfo closed = open.MakeGenericMethod(ps[0].ParameterType);
-                Refl.Info("checkbox probe: ToggleInvisibleDraggable postfix closed over " + ps[0].ParameterType.FullName);
-                return closed;
-            }
-            catch (Exception e)
-            {
-                Refl.Warn("checkbox probe: ToggleInvisibleDraggable postfix could not be built: " + e.Message);
-                return null;
-            }
-        }
-
-        private static MethodInfo ToggleFixQueuePrefix()
-        {
-            try
-            {
-                MethodBase target = Refl.M(Refl.TPrefer("UnityStubs", "UnityEngine.InputSystem.InputRuntime"), "QueueMouseButton");
-                if (target == null) return null;
-                ParameterInfo[] ps = target.GetParameters();
-                if (ps.Length != 3)
-                {
-                    Refl.Warn("togglefix: QueueMouseButton has " + ps.Length + " parameters (3 expected) - toggle fix not installed");
-                    return null;
-                }
-                MethodInfo open = typeof(ToggleFixPatches).GetMethod("QueueMouseButton_Prefix",
-                    BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static);
-                if (open == null || !open.IsGenericMethodDefinition)
-                {
-                    Refl.Warn("togglefix: QueueMouseButton_Prefix missing or not generic - toggle fix not installed");
-                    return null;
-                }
-                MethodInfo closed = open.MakeGenericMethod(ps[2].ParameterType);
-                Refl.Info("togglefix: QueueMouseButton prefix closed over " + ps[2].ParameterType.FullName);
-                return closed;
-            }
-            catch (Exception e)
-            {
-                Refl.Warn("togglefix: QueueMouseButton prefix could not be built: " + e.Message);
-                return null;
-            }
-        }
-
         private static MethodInfo MI(Type t, string name)
         {
             try
