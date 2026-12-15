@@ -66,7 +66,7 @@ jobs:
           export DOTNET_STARTUP_HOOKS="$PWD/../ci/optionscrash/bin/Release/net10.0/OptionsCrashHook.dll"
           BOOT_TIMEOUT=300 timeout 300 ./RimWorld -Headless -SuppressUnityStubs -NoAssetPack -DisableLogStackTraces -Verbose > "$PWD/../out/A.log" 2>&1 || true
           grep -aE '^\[OPTCRASH\]' "$PWD/../out/A.log" || true
-          echo "=== A tail ==="; tail -5 "$PWD/../out/A.log"
+          echo "=== A full tail ==="; tail -40 "$PWD/../out/A.log"
 
   B_toggle_off:
     runs-on: ubuntu-latest
@@ -126,4 +126,4 @@ jobs:
           export AGENTTOUCHFIX_NOTOGGLE=1
           BOOT_TIMEOUT=300 timeout 300 ./RimWorld -Headless -SuppressUnityStubs -NoAssetPack -DisableLogStackTraces -Verbose > "$PWD/../out/B.log" 2>&1 || true
           grep -aE '^\[OPTCRASH\]' "$PWD/../out/B.log" || true
-          echo "=== B tail ==="; tail -5 "$PWD/../out/B.log"
+          echo "=== B full tail ==="; tail -40 "$PWD/../out/B.log"
