@@ -1,0 +1,25 @@
+name: guibutton-sim
+
+# Faithful local simulation of the options-window checkbox path: runs the REAL ButtonImpl
+# state machine (copied verbatim from UnityStubs) through the REAL DispatchInput pass
+# sequence (mouseDown pass + mouseUp pass), and counts how many times GUI.Button
+# returns true / how many times checkOn flips. Settles whether the GUI.Button path
+# double-fires (snap-back) or not, without a device.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ci/guibuttonsim/**'
+      - '.github/workflows/guibuttonsim.yml'
+
+jobs:
+  sim:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Run faithful GUI.Button simulation
+        run: dotnet run --project ci/guibuttonsim/guibuttonsim.csproj -c Release
