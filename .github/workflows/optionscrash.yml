@@ -26,9 +26,6 @@ jobs:
           dotnet build mod/AgentTouchFix.csproj -c Release -v minimal
           dotnet build ci/apphost/RimWorld.csproj -c Release -v minimal
           dotnet build ci/optionscrash/OptionsCrash.csproj -c Release -v minimal
-          # copy referenced game dlls next to the hook dll so the runtime can resolve types
-          for d in "$PWD/dlls/Assembly-CSharp.dll" "$PWD/dlls/UnityStubs.dll" "$PWD/dlls/Waylith.dll"; do cp "$d" ci/optionscrash/bin/Release/net10.0/ ; done
-          ls ci/optionscrash/bin/Release/net10.0/
       - name: Texture tooling
         run: |
           set -euo pipefail
@@ -84,9 +81,6 @@ jobs:
           dotnet build mod/AgentTouchFix.csproj -c Release -v minimal
           dotnet build ci/apphost/RimWorld.csproj -c Release -v minimal
           dotnet build ci/optionscrash/OptionsCrash.csproj -c Release -v minimal
-          # copy referenced game dlls next to the hook dll so the runtime can resolve types
-          for d in "$PWD/dlls/Assembly-CSharp.dll" "$PWD/dlls/UnityStubs.dll" "$PWD/dlls/Waylith.dll"; do cp "$d" ci/optionscrash/bin/Release/net10.0/ ; done
-          ls ci/optionscrash/bin/Release/net10.0/
       - name: Texture tooling
         run: |
           set -euo pipefail
