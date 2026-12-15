@@ -21,7 +21,7 @@ jobs:
           ilspycmd -t UnityEngine.Input dlls/UnityStubs.dll > /tmp/input.cs 2>/tmp/input.err || true
           echo "=== GetMouseButton methods ==="
           grep -nE "GetMouseButton" /tmp/input.cs 2>/dev/null
-          echo "=== FULL SOURCE ==="
-          cat /tmp/input.cs 2>/dev/null | grep -nE "GetMouseButton|buttonDown|buttonPressedThisFrame|buttonReleasedThisFrame|WasMouseButtonPressed|WasMouseButtonReleased|IsMouseButtonDown|WasMouseButton" | head -40
+          echo "=== GetMouseButton region (lines 295-335) ==="
+          sed -n "285,345p" /tmp/input.cs 2>/dev/null
           echo "=== ERR ==="
           cat /tmp/input.err 2>/dev/null | head -20
