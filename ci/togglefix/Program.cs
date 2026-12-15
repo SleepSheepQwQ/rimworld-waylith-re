@@ -84,6 +84,15 @@ internal static class Program
             new[] { (0, true, 100f, 200f, 1000L), (0, false, 100f, 200f, 1010L) },
             expectFinal: true, expectToggles: 1);
 
+        // ---- New patch-path pipeline (Mouse device): QueueMouseButton marks phantom,
+        // GetMouseButtonDown swallows it so Widget.Toggle never sees the second press. ----
+        RunPatchPipeline("patch e2e one tap: one toggle, no snap-back",
+            new[] { (0, true, 100f, 200f, 1000L), (0, false, 100f, 200f, 1010L), (0, true, 100f, 200f, 1040L) },
+            expectFinal: true, expectToggles: 1);
+        RunPatchPipeline("patch e2e two taps: two toggles",
+            new[] { (0, true, 100f, 200f, 1000L), (0, false, 100f, 200f, 1010L), (0, true, 100f, 200f, 1510L), (0, false, 100f, 200f, 1520L) },
+            expectFinal: false, expectToggles: 2);
+
         if (_fail > 0)
         {
             Console.Error.WriteLine("ToggleFixTest FAILED: " + _fail + " check(s)");
@@ -131,6 +140,39 @@ internal static class Program
                 toggleCount++;
             }
             else { ToggleFixLogic.RecordRelease(e.b, e.x, e.y, e.t); }
+        }
+        bool ok = checkbox == expectFinal && toggleCount == expectToggles;
+        Console.WriteLine((ok ? "ok   " : "FAIL ") + label + ": final=" + checkbox + " toggles=" + toggleCount + " (expect final=" + expectFinal + " toggles=" + expectToggles + ")");
+        if (!ok) _fail++;
+    }
+
+    // End-to-end simulation of the Mouse-device patch path:
+    // InputRuntime.QueueMouseButton(int,bool,Vector2) [prefix records+arms phantom] then
+    // Input.GetMouseButtonDown(int) [prefix returns false for the phantom]. A checkbox flips
+    // only on a surviving GetMouseButtonDown.
+    private static void RunPatchPipeline(string label, (int b, bool p, float x, float y, long t)[] events, bool expectFinal, int expectToggles)
+    {
+        bool phantomArmed = false;
+        int phantomButton = -1;
+        bool checkbox = false;
+        int toggleCount = 0;
+        foreach (var e in events)
+        {
+            if (!e.p) { ToggleFixLogic.RecordRelease(e.b, e.x, e.y, e.t); continue; }
+            // Step 1: QueueMouseButton_Prefix (void) - records release, marks phantom if needed
+            if (ToggleFixLogic.ShouldSwallowPress(e.b, e.x, e.y, e.t))
+            {
+                phantomArmed = true;
+                phantomButton = e.b;
+            }
+            // Step 2: GetMouseButtonDown_Prefix (bool) - swallow the phantom, else toggle
+            if (phantomArmed && e.b == phantomButton)
+            {
+                phantomArmed = false; // consume once -> GetMouseButtonDown returns false
+                continue; // no MouseDown event -> no toggle
+            }
+            checkbox = !checkbox;
+            toggleCount++;
         }
         bool ok = checkbox == expectFinal && toggleCount == expectToggles;
         Console.WriteLine((ok ? "ok   " : "FAIL ") + label + ": final=" + checkbox + " toggles=" + toggleCount + " (expect final=" + expectFinal + " toggles=" + expectToggles + ")");
