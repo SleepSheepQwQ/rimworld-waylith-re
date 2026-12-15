@@ -13,7 +13,7 @@ using Verse;
 /// native UI render pipeline (headless never creates ImGuiHost/ImguiDispatch - ConfigureFrameRenderer
 /// is in the non-headless branch). This isolates whether the toggle fix crashes the C# widget path.
 /// </summary>
-internal static class OptionsCrashHook
+internal static class StartupHook
 {
     private const string T = "[OPTCRASH]";
     private static int _done;
