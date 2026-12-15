@@ -1,14 +1,15 @@
 name: togglefix
 
-# Unit test for the toggle snap-back fix's decision logic (ToggleFixLogic). Feeds synthetic
-# touch-event sequences (press / release / phantom press) through the same logic the Harmony
-# prefix uses at runtime and asserts the phantom second press of one tap is swallowed while a
-# genuine second tap still toggles. No game, no Harmony, no device - pure logic.
+# Toggle snap-back fix, split into two CI jobs (test first, compile only if tests pass):
+#   test   - pure-logic unit test of ToggleFixLogic (no game, no Harmony, no device)
+#   compile- builds the AgentTouchFix mod against the real dlls; only runs when test passes
 on:
   push:
     paths:
       - 'mod/Source/ToggleFixLogic.cs'
       - 'mod/Source/ToggleFixPatches.cs'
+      - 'mod/Source/AgentTouchFixMod.cs'
+      - 'mod/AgentTouchFix.csproj'
       - 'ci/togglefix/**'
       - '.github/workflows/togglefix.yml'
   workflow_dispatch:
@@ -22,7 +23,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: '10.0.x'
+        with: { dotnet-version: '10.0.x' }
       - name: Run ToggleFixLogic unit test
         run: dotnet run --project ci/togglefix/ToggleFixTest.csproj -c Release
+
+  compile:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: '10.0.x' }
+      - name: Build AgentTouchFix mod against real dlls
+        run: dotnet build mod/AgentTouchFix.csproj -c Release -v minimal
