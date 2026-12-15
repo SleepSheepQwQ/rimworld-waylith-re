@@ -15,7 +15,7 @@ namespace AgentTouchFix
     /// frame (mouseDown pass + mouseUp pass + repaint pass). ButtonControl.BeginFrame() only clears the
     /// WasPressedThisFrame / WasReleasedThisFrame edges once per frame, so GetMouseButtonDown(0) and
     /// GetMouseButtonUp(0) stay true across every pass and ButtonInvisibleDraggable returns
-    /// DraggableResult.Pressed on every pass -> ToggleInvisibleDraggable flips checkOn N times and the
+    /// Verse.Widgets.DraggableResult.Pressed on every pass -> ToggleInvisibleDraggable flips checkOn N times and the
     /// value snaps straight back to where it started.
     ///
     /// Fix: ButtonInvisibleDraggable may return Pressed at most once per press gesture. A per-frame
@@ -53,12 +53,12 @@ namespace AgentTouchFix
         }
 
         /// <summary>
-        /// Prefix on Verse.Widgets.ButtonInvisibleDraggable(Rect, bool) -&gt; DraggableResult.
+        /// Prefix on Verse.Widgets.ButtonInvisibleDraggable(Rect, bool) -&gt; Verse.Widgets.DraggableResult.
         /// Generic over the Rect parameter type (UnityEngine.Rect) so the mod keeps zero compile-time
         /// UnityEngine references; Bootstrap closes it over the live Rect type, exactly like
         /// PickMode.Candidates_Prefix&lt;T&gt;.
         /// </summary>
-        internal static bool ButtonInvisibleDraggable_Prefix<T>(T butRect, bool doMouseoverSound, ref DraggableResult __result)
+        internal static bool ButtonInvisibleDraggable_Prefix<T>(T butRect, bool doMouseoverSound, ref Verse.Widgets.DraggableResult __result)
         {
             try
             {
@@ -69,7 +69,7 @@ namespace AgentTouchFix
                     {
                         // A second OnGUI pass in the same frame saw the down edge again after we
                         // already returned Pressed once -> do not flip the checkbox again.
-                        __result = DraggableResult.Idle;
+                        __result = Verse.Widgets.DraggableResult.Idle;
                         return false; // skip the original
                     }
                     return true; // run the original; the postfix marks Pressed
@@ -85,9 +85,9 @@ namespace AgentTouchFix
             }
         }
 
-        internal static void ButtonInvisibleDraggable_Postfix(DraggableResult __result)
+        internal static void ButtonInvisibleDraggable_Postfix(Verse.Widgets.DraggableResult __result)
         {
-            if (__result == DraggableResult.Pressed)
+            if (__result == Verse.Widgets.DraggableResult.Pressed)
             {
                 _pressedThisFrame = true;
             }
