@@ -16,12 +16,12 @@ jobs:
         with: { dotnet-version: '10.0.x' }
       - name: Install ilspycmd
         run: dotnet tool install --global ilspycmd 2>&1 | tail -2
-      - name: Decompile InputRuntime + ButtonControl
+      - name: Decompile ButtonControl + Input + InputRuntime
         run: |
-          for T in UnityEngine.InputSystem.InputRuntime UnityEngine.InputSystem.Controls.ButtonControl UnityEngine.InputSystem.Pointer; do
+          for T in UnityEngine.InputSystem.Controls.ButtonControl UnityEngine.Input UnityEngine.InputSystem.InputRuntime; do
             ilspycmd -t $T dlls/UnityStubs.dll > /tmp/$T.cs 2>/dev/null || true
           done
-          echo "=== InputRuntime: who feeds Mouse / reads InputState ==="
-          grep -nE "InputState|OnMouseButton|Mouse|buttonDown|WasPressed|Queue|current|RegisterControl|ProcessEvents|Update" /tmp/UnityEngine.InputSystem.InputRuntime.cs 2>/dev/null | head -40
-          echo "=== ButtonControl WasPressedThisFrame ==="
-          grep -nE "WasPressedThisFrame|WasReleasedThisFrame|isPressed|class ButtonControl|BeginFrame|ResetState" /tmp/UnityEngine.InputSystem.Controls.ButtonControl.cs 2>/dev/null | head -30
+          echo "=== ButtonControl FULL ==="
+          cat /tmp/UnityEngine.InputSystem.Controls.ButtonControl.cs 2>/dev/null | head -90
+          echo "=== Input.GetMouseButtonDown/Up ==="
+          grep -nE "GetMouseButtonDown|GetMouseButtonUp|GetMouseButton\b|WasPressedThisFrame|WasReleasedThisFrame" /tmp/UnityEngine.Input.cs 2>/dev/null | head -20
