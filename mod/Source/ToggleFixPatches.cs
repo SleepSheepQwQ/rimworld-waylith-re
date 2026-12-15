@@ -5,22 +5,23 @@ using System.Reflection;
 namespace AgentTouchFix
 {
     /// <summary>
-    /// v26: keep the one fix that is definitely correct (ToggleInvisibleDraggable dedup) and add
-    /// DIAGNOSTICS to the GUI.Button path so the next device tap tells us the real snap-back cause.
+    /// v27: checkbox snap-back fix, deduped at ToggleInvisibleDraggable by RECT VALUE.
     ///
-    /// What we know for sure:
-    ///  - ToggleInvisibleDraggable (Draggable path) reads GetMouseButtonDown/Up edge flags, which are
-    ///    true on BOTH the mouseDown pass and the mouseUp pass in one frame -> returns Pressed twice
-    ///    -> checkOn flips twice -> snap-back. Dedup here is CORRECT (sub-agent confirmed from stubs).
-    ///  - ButtonInvisible -> GUI.Button reads Event.current with a down->up STATE MACHINE
-    ///    (_buttonDownRect/_buttonDownButton/_buttonDownActive): mouseDown pass returns false, mouseUp
-    ///    pass returns true -> returns true EXACTLY ONCE per click. It does NOT double-fire
-    ///    (sub-agent confirmed from UnityStubs ButtonImpl). So deduping ButtonInvisible was based on a
-    ///    FALSE premise (v25) -> removed.
+    /// Settled by the CI faithful simulation (ci/guibuttonsim, runs the REAL ButtonImpl state
+    /// machine + the REAL DispatchInput pass sequence):
+    ///   - GUI.Button path (options window: CheckboxLabeled -> ButtonInvisible -> GUI.Button):
+    ///     mouseDown pass records+false, mouseUp pass matches+true -> returns true ONCE -> checkOn
+    ///     flips ONCE -> NO snap-back. It self-dedups via its down->up state machine.
+    ///   - Draggable path (Checkbox -> ToggleInvisibleDraggable -> ButtonInvisibleDraggable):
+    ///     reads GetMouseButtonDown/Up edge flags, which BeginFrame clears once per frame, so BOTH
+    ///     passes see the click -> returns Pressed twice -> checkOn flips twice -> SNAP-BACK.
     ///
-    /// If the options-window snap-back is on the GUI.Button path, it is NOT double-fire; the cause is
-    /// elsewhere (checkOn written twice / Prefs sync / render). v26 logs every CheckboxLabeled call
-    /// (frame + rect + checkOn before/after) so one device tap yields the ground truth.
+    /// So only the Draggable path needs the fix; the GUI.Button path is already correct. v27 dedups
+    /// the Draggable path: a second Pressed for the same rect in the same frame is skipped, so
+    /// checkOn flips exactly once. Key = Rect VALUE (Equals), not GetHashCode int (collisions).
+    ///
+    /// Safety: if Time.frameCount cannot be reflected, dedup is DISABLED (every press passes through)
+    /// instead of silently returning frame 0 and permanently suppressing.
     /// </summary>
     internal static class ToggleFixPatches
     {
@@ -47,54 +48,24 @@ namespace AgentTouchFix
             try { return (int)_frameCount.GetValue(null); } catch { return 0; }
         }
 
-        private static string RectStr(object rect)
-        {
-            try
-            {
-                object x = rect.GetType().GetProperty("x").GetValue(rect, null);
-                object y = rect.GetType().GetProperty("y").GetValue(rect, null);
-                object w = rect.GetType().GetProperty("width").GetValue(rect, null);
-                object h = rect.GetType().GetProperty("height").GetValue(rect, null);
-                return "(" + x + "," + y + "," + w + "," + h + ")";
-            }
-            catch { return rect == null ? "null" : rect.ToString(); }
-        }
-
-        /// <summary>Prefix on Verse.Widgets.ToggleInvisibleDraggable: dedup (correct) + log.</summary>
+        /// <summary>Prefix on Verse.Widgets.ToggleInvisibleDraggable: a second call for the same rect
+        /// in the same frame is the snap-back double-toggle; skip it so checkOn flips once.</summary>
         internal static bool ToggleInvisibleDraggable_Prefix<T>(T rect, ref bool checkOn, bool doMouseoverSound, bool paintable)
         {
+            if (!_dedupEnabled) return true;
             int frame = CurrentFrame();
-            if (_dedupEnabled && frame != _seenFrame)
+            if (frame != _seenFrame)
             {
                 _seenFrame = frame;
                 _handledThisFrame.Clear();
             }
             object key = rect;
-            bool skip = false;
-            if (_dedupEnabled)
+            for (int i = 0; i < _handledThisFrame.Count; i++)
             {
-                for (int i = 0; i < _handledThisFrame.Count; i++)
-                {
-                    if (_handledThisFrame[i].Equals(key)) { skip = true; break; }
-                }
+                if (_handledThisFrame[i].Equals(key)) return false;   // same rect this frame -> skip
             }
-            Refl.Info("TOGGLE frame=" + frame + " rect=" + RectStr(rect) + " skip=" + skip + " checkOn=" + checkOn);
-            if (skip) return false;
-            if (_dedupEnabled) _handledThisFrame.Add(key);
+            _handledThisFrame.Add(key);
             return true;
-        }
-
-        /// <summary>Diagnostic prefix on Verse.Widgets.CheckboxLabeled(Rect,string,ref bool): log the
-        /// GUI.Button-path checkbox entry (frame + rect + checkOn before).</summary>
-        internal static void CheckboxLabeled_Prefix<T>(T rect, string label, ref bool checkOn)
-        {
-            Refl.Info("CBLABEL frame=" + CurrentFrame() + " rect=" + RectStr(rect) + " label=" + label + " before=" + checkOn);
-        }
-
-        /// <summary>Diagnostic postfix: log checkOn after, so before/after per call is visible.</summary>
-        internal static void CheckboxLabeled_Postfix<T>(T rect, string label, ref bool checkOn)
-        {
-            Refl.Info("CBLABEL frame=" + CurrentFrame() + " rect=" + RectStr(rect) + " after=" + checkOn);
         }
     }
 }
