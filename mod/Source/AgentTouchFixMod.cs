@@ -406,6 +406,7 @@ namespace AgentTouchFix
             ToggleFixPatches.Bind(_downTarget);
             bool _toggleKilled = false;
             try { _toggleKilled = File.Exists(Refl.ToggleKillPath); } catch { }
+            try { if (System.Environment.GetEnvironmentVariable("AGENTTOUCHFIX_NOTOGGLE") == "1") _toggleKilled = true; } catch { }
             if (!_toggleKilled)
             {
                 Add("UnityEngine.Input.GetMouseButtonDown", () => _downTarget,

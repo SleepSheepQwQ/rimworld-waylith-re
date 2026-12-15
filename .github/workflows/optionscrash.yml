@@ -123,6 +123,7 @@ jobs:
           set -euo pipefail
           cd "$PWD/run"
           export DOTNET_STARTUP_HOOKS="$PWD/../ci/optionscrash/bin/Release/net10.0/OptionsCrashHook.dll"
+          export AGENTTOUCHFIX_NOTOGGLE=1
           BOOT_TIMEOUT=300 timeout 300 ./RimWorld -Headless -SuppressUnityStubs -NoAssetPack -DisableLogStackTraces -Verbose > "$PWD/../out/B.log" 2>&1 || true
           grep -aE '^\[OPTCRASH\]' "$PWD/../out/B.log" || true
           echo "=== B tail ==="; tail -5 "$PWD/../out/B.log"
