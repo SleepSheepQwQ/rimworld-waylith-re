@@ -410,6 +410,8 @@ namespace AgentTouchFix
             {
                 Add("Verse.Widgets.ToggleInvisibleDraggable", () => Refl.M(Refl.TPrefer("Assembly-CSharp", "Verse.Widgets"), "ToggleInvisibleDraggable"),
                     TogglePrefix(), null, -1, ref ok, ref skipped, ref failed);
+                Add("Verse.Widgets.ButtonInvisible", () => ButtonInvisibleTarget(),
+                    ButtonInvisiblePrefix(), null, -1, ref ok, ref skipped, ref failed);
             }
 
 
@@ -496,6 +498,53 @@ namespace AgentTouchFix
         /// time, so ToggleFixPatches.ToggleInvisibleDraggable_Prefix&lt;T&gt; is closed over the live
         /// parameter type here and really takes '(Rect, ref bool, bool, bool)'.
         /// </summary>
+        /// <summary>
+        /// v25: Verse.Widgets.ButtonInvisible(Rect) -> bool (the GUI.Button path used by the options
+        /// window). Closed over the live Rect parameter type so the mod keeps no compile-time
+        /// UnityEngine reference.
+        /// </summary>
+        private static MethodInfo ButtonInvisibleTarget()
+        {
+            try
+            {
+                Type t = Refl.TPrefer("Assembly-CSharp", "Verse.Widgets");
+                if (t == null) return null;
+                MethodInfo[] all = t.GetMethods(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.DeclaredOnly);
+                for (int i = 0; i < all.Length; i++)
+                {
+                    if (all[i].Name != "ButtonInvisible") continue;
+                    ParameterInfo[] ps = all[i].GetParameters();
+                    if (ps.Length == 1) return all[i];   // 1-arg overload: the options-window path
+                }
+                return null;
+            }
+            catch { return null; }
+        }
+
+        private static MethodInfo ButtonInvisiblePrefix()
+        {
+            try
+            {
+                MethodInfo target = ButtonInvisibleTarget();
+                if (target == null) return null;
+                ParameterInfo[] ps = target.GetParameters();
+                if (ps.Length != 1) return null;
+                MethodInfo open = typeof(ToggleFixPatches).GetMethod("ButtonInvisible_Prefix",
+                    BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static);
+                if (open == null || !open.IsGenericMethodDefinition)
+                {
+                    Refl.Warn("button invisible prefix method missing or not generic - GUI.Button snap-back fix not installed");
+                    return null;
+                }
+                return open.MakeGenericMethod(ps[0].ParameterType);
+            }
+            catch (Exception e)
+            {
+                Refl.Warn("button invisible prefix could not be built: " + e.Message);
+                return null;
+            }
+        }
+
         private static MethodInfo TogglePrefix()
         {
             try

@@ -5,25 +5,25 @@ using System.Reflection;
 namespace AgentTouchFix
 {
     /// <summary>
-    /// v24: checkbox snap-back fix, deduped at ToggleInvisibleDraggable by RECT VALUE.
+    /// v25: checkbox snap-back fix, deduped by RECT VALUE at BOTH checkbox choke points.
     ///
-    /// ROOT CAUSE (confirmed on device + CI + three sub-agents): ImguiDispatch runs a mouseDown pass
-    /// and a mouseUp pass in the SAME frame, and ButtonControl.BeginFrame() clears the down/up edge
-    /// flags only once per frame, so both passes see GetMouseButtonDown(0) and GetMouseButtonUp(0)
-    /// true. ButtonInvisibleDraggable re-arms its active control on BOTH passes and returns Pressed
-    /// on BOTH -> ToggleInvisibleDraggable flips checkOn twice -> snap-back.
+    /// ROOT CAUSE (confirmed on device + CI + sub-agents): ImguiDispatch runs a mouseDown pass and a
+    /// mouseUp pass in the SAME frame, and ButtonControl.BeginFrame() clears the down/up edge flags
+    /// only once per frame, so both passes see the click. The checkbox entry point returns Pressed
+    /// on BOTH passes -> checkOn flips twice -> snap-back.
     ///
-    /// Why this layer (not ButtonInvisibleDraggable, not Input):
-    ///  - Input layer: a global consume starves other widgets (v20, device-confirmed no response).
-    ///  - ButtonInvisibleDraggable layer: faking its return value also hits 4 non-checkbox callers
-    ///    (ButtonTextDraggable etc.) - v23's weakness (sub-agent confirmed).
-    ///  - ToggleInvisibleDraggable is checkbox-only, so deduping here touches nothing but checkboxes.
+    /// There are TWO checkbox families, and the OPTIONS WINDOW uses the GUI.Button one:
+    ///  - GUI.Button family: Listing.CheckboxLabeled -> Widgets.CheckboxLabeled(Rect,string,ref bool)
+    ///    @5008 -> ButtonInvisible -> GUI.Button. This is what Dialog_Options uses (sub-agent confirmed).
+    ///  - Draggable family: Widgets.Checkbox / CheckboxLabeled(paintable) -> ToggleInvisibleDraggable
+    ///    -> ButtonInvisibleDraggable -> GetMouseButtonDown.
     ///
-    /// Dedup key = the Rect VALUE (value equality, not GetHashCode int which collides). The same
-    /// checkbox draws on the same Rect every frame; two different checkboxes have different rects.
+    /// v24 only patched the Draggable family -> wrong layer for the options window. v25 patches BOTH:
+    /// ButtonInvisible (GUI.Button path) and ToggleInvisibleDraggable (Draggable path), sharing one
+    /// rect+frame dedup. Dedup key = Rect VALUE (Equals), not GetHashCode int (hash collisions).
     ///
     /// Safety: if Time.frameCount cannot be reflected, dedup is DISABLED (every press passes through)
-    /// instead of silently returning frame 0 and permanently suppressing (v23's failure mode).
+    /// instead of silently returning frame 0 and permanently suppressing.
     /// </summary>
     internal static class ToggleFixPatches
     {
@@ -50,9 +50,21 @@ namespace AgentTouchFix
             try { return (int)_frameCount.GetValue(null); } catch { return 0; }
         }
 
-        /// <summary>Prefix on Verse.Widgets.ToggleInvisibleDraggable: a second call for the same rect
-        /// in the same frame is the snap-back double-toggle; skip it so checkOn flips once.</summary>
+        /// <summary>Prefix on UnityEngine-adjacent Verse.Widgets.ButtonInvisible(Rect): the GUI.Button
+        /// path used by the options window. A second call for the same rect in the same frame is the
+        /// snap-back double-toggle; skip it so checkOn flips once.</summary>
+        internal static bool ButtonInvisible_Prefix<T>(T butRect)
+        {
+            return Dedup(butRect);
+        }
+
+        /// <summary>Prefix on Verse.Widgets.ToggleInvisibleDraggable: the Draggable path. Same dedup.</summary>
         internal static bool ToggleInvisibleDraggable_Prefix<T>(T rect, ref bool checkOn, bool doMouseoverSound, bool paintable)
+        {
+            return Dedup(rect);
+        }
+
+        private static bool Dedup<T>(T key)
         {
             if (!_dedupEnabled) return true;
             int frame = CurrentFrame();
@@ -61,7 +73,6 @@ namespace AgentTouchFix
                 _seenFrame = frame;
                 _handledThisFrame.Clear();
             }
-            object key = rect;
             for (int i = 0; i < _handledThisFrame.Count; i++)
             {
                 if (_handledThisFrame[i].Equals(key)) return false;   // same rect this frame -> skip
