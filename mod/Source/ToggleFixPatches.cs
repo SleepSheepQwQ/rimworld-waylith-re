@@ -1,5 +1,4 @@
 using System;
-using UnityEngine;
 
 namespace AgentTouchFix
 {
@@ -11,20 +10,21 @@ namespace AgentTouchFix
     ///
     /// We patch InputRuntime.QueueMouseButton (void - just records + marks the phantom button) and
     /// Input.GetMouseButtonDown (bool - returns false for the phantom so no MouseDown event is
-    /// dispatched and Widget.Toggle never sees the second press).
+    /// dispatched and Widget.Toggle never sees the second press). No UnityEngine types here: the
+    /// mod csproj does not reference UnityEngine, so Vector2 is passed as object and read by reflection.
     /// </summary>
     internal static class ToggleFixPatches
     {
         private static bool _phantomArmed;
         private static int _phantomButton = -1;
 
-        /// <summary>Prefix on InputRuntime.QueueMouseButton(int, bool, Vector2).</summary>
-        internal static void QueueMouseButton_Prefix(int buttonIndex, bool isPressed, Vector2 position)
+        /// <summary>Prefix on InputRuntime.QueueMouseButton(int, bool, object position).</summary>
+        internal static void QueueMouseButton_Prefix(int buttonIndex, bool isPressed, object position)
         {
             try
             {
-                float px = position.x;
-                float py = position.y;
+                float px = GetX(position);
+                float py = GetY(position);
                 Refl.Info("togglefix: queue btn=" + buttonIndex + " pressed=" + isPressed + " pos=" + px.ToString("F0") + "," + py.ToString("F0"));
 
                 if (!isPressed)
@@ -64,6 +64,20 @@ namespace AgentTouchFix
                 Refl.Err("togglefix: " + e.Message);
                 return true;
             }
+        }
+
+        private static float GetX(object vector)
+        {
+            if (vector == null) return 0f;
+            var pi = vector.GetType().GetProperty("X");
+            return pi != null ? (float)pi.GetValue(vector) : 0f;
+        }
+
+        private static float GetY(object vector)
+        {
+            if (vector == null) return 0f;
+            var pi = vector.GetType().GetProperty("Y");
+            return pi != null ? (float)pi.GetValue(vector) : 0f;
         }
     }
 }
