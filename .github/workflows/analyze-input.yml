@@ -16,12 +16,12 @@ jobs:
         with: { dotnet-version: '10.0.x' }
       - name: Install ilspycmd
         run: dotnet tool install --global ilspycmd 2>&1 | tail -2
-      - name: Decompile ButtonControl + Input + InputRuntime
+      - name: Decompile InputRuntime + who calls BeginFrame
         run: |
-          for T in UnityEngine.InputSystem.Controls.ButtonControl UnityEngine.Input UnityEngine.InputSystem.InputRuntime; do
+          for T in UnityEngine.InputSystem.InputRuntime UnityEngine.InputSystem.InputSystem UnityEngine.InputSystem.DeltaControl; do
             ilspycmd -t $T dlls/UnityStubs.dll > /tmp/$T.cs 2>/dev/null || true
           done
-          echo "=== ButtonControl FULL ==="
-          cat /tmp/UnityEngine.InputSystem.Controls.ButtonControl.cs 2>/dev/null | head -90
-          echo "=== Input.GetMouseButtonDown/Up ==="
-          grep -nE "GetMouseButtonDown|GetMouseButtonUp|GetMouseButton\b|WasPressedThisFrame|WasReleasedThisFrame" /tmp/UnityEngine.Input.cs 2>/dev/null | head -20
+          echo "=== InputRuntime FULL (BeginFrame/Update/QueueMouseButton) ==="
+          cat /tmp/UnityEngine.InputSystem.InputRuntime.cs 2>/dev/null
+          echo "=== who calls InputRuntime.BeginFrame / .Update ==="
+          grep -rn "BeginFrame\|InputRuntime.Update\|InputSystem.Update\|\.Update()" /tmp/UnityEngine.InputSystem.InputRuntime.cs /tmp/UnityEngine.InputSystem.InputSystem.cs 2>/dev/null | head -20
