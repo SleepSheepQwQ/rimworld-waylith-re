@@ -16,12 +16,10 @@ jobs:
         with: { dotnet-version: '10.0.x' }
       - name: Install ilspycmd
         run: dotnet tool install --global ilspycmd 2>&1 | tail -2
-      - name: Decompile UnityEngine.Input
+      - name: Decompile Mouse device + Input
         run: |
-          ilspycmd -t UnityEngine.Input dlls/UnityStubs.dll > /tmp/input.cs 2>/tmp/input.err || true
-          echo "=== GetMouseButton methods ==="
-          grep -nE "GetMouseButton" /tmp/input.cs 2>/dev/null
-          echo "=== GetMouseButton region (lines 295-335) ==="
-          sed -n "285,345p" /tmp/input.cs 2>/dev/null
+          ilspycmd -t UnityEngine.InputSystem.Mouse dlls/UnityStubs.dll > /tmp/mouse.cs 2>/tmp/mouse.err || true
+          echo "=== Mouse device ==="
+          grep -nE "GetButtonControl|WasPressedThisFrame|WasReleasedThisFrame|isPressed|buttonDown|InputState|OnMouseButton|class Mouse|current" /tmp/mouse.cs 2>/dev/null | head -40
           echo "=== ERR ==="
-          cat /tmp/input.err 2>/dev/null | head -20
+          cat /tmp/mouse.err 2>/dev/null | head -10
