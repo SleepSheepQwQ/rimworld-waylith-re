@@ -35,7 +35,7 @@ namespace AgentTouchFix
         {
             try
             {
-                Type t = AccessTools.TypeByName("UnityEngine.Time");
+                Type t = Refl.T("UnityEngine.Time");
                 if (t != null) _frameCount = t.GetProperty("frameCount", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static);
             }
             catch { }
