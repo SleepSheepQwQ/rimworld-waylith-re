@@ -25,20 +25,5 @@ namespace AgentTouchFix
             }
         }
 
-        /// <summary>Postfix on Verse.Widgets.ButtonInvisibleDraggable (Rect) -> DraggableResult.</summary>
-        internal static void ButtonInvisibleDraggable_Postfix<T>(T butRect, ref Verse.DraggableResult __result)
-        {
-            try
-            {
-                if (__result == Verse.DraggableResult.Pressed)
-                {
-                    Refl.Info("checkbox probe: Pressed returned at tick=" + Environment.TickCount);
-                }
-            }
-            catch (Exception e)
-            {
-                Refl.Err("checkbox probe: " + e.Message);
-            }
-        }
     }
 }
