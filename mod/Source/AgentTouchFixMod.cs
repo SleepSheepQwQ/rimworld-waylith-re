@@ -400,13 +400,13 @@ namespace AgentTouchFix
             Add("PortUI.Ports1de.TextEditMailbox.TryTake",
                 () => Refl.M(TextInputPatches.MailboxType(), "TryTake"),
                 null, MI(typeof(TextInputPatches), "TryTake_Postfix"), -1, ref ok, ref skipped, ref failed);
-            // v18: widget-level dedupe of the checkbox / two-state toggle snap-back. Replaces the
-            // v17 input-level consume-once patch (ToggleFixPatches on GetMouseButtonDown/Up), which
-            // did not stop the snap-back: ButtonInvisibleDraggable must return Pressed at most once
-            // per press gesture, so a same-frame second OnGUI pass cannot flip the value back.
-            Add("Verse.Widgets.ButtonInvisibleDraggable",
-                () => Refl.M(Refl.TPrefer("Assembly-CSharp", "Verse.Widgets"), "ButtonInvisibleDraggable"),
-                WidgetPrefix(), MI(typeof(WidgetDedupePatches), "ButtonInvisibleDraggable_Postfix"), -1, ref ok, ref skipped, ref failed);
+            MethodInfo _downTarget = Refl.M(Refl.TPrefer("UnityStubs", "UnityEngine.Input"), "GetMouseButtonDown");
+            MethodInfo _upTarget = Refl.M(Refl.TPrefer("UnityStubs", "UnityEngine.Input"), "GetMouseButtonUp");
+            ToggleFixPatches.Bind(_downTarget, _upTarget);
+            Add("UnityEngine.Input.GetMouseButtonDown", () => _downTarget,
+                MI(typeof(ToggleFixPatches), "GetMouseButtonDown_Prefix"), null, -1, ref ok, ref skipped, ref failed);
+            Add("UnityEngine.Input.GetMouseButtonUp", () => _upTarget,
+                MI(typeof(ToggleFixPatches), "GetMouseButtonUp_Prefix"), null, -1, ref ok, ref skipped, ref failed);
 
 
             // v7 B needs no patch of its own: MobileSelectionController.Tap is already patched above
@@ -518,40 +518,6 @@ namespace AgentTouchFix
             catch (Exception e)
             {
                 Refl.Warn("pick: Candidates prefix could not be built: " + e.Message);
-                return null;
-            }
-        }
-        /// <summary>
-        /// Verse.Widgets.ButtonInvisibleDraggable(Rect, bool) -&gt; DraggableResult. The parameter is
-        /// UnityEngine.Rect (a value type this mod refuses to reference at compile time), so the
-        /// prefix is generic and is closed over the live Rect type here, exactly like PickPrefix().
-        /// </summary>
-        private static MethodInfo WidgetPrefix()
-        {
-            try
-            {
-                MethodBase target = Refl.M(Refl.TPrefer("Assembly-CSharp", "Verse.Widgets"), "ButtonInvisibleDraggable");
-                if (target == null) return null;
-                ParameterInfo[] ps = target.GetParameters();
-                if (ps.Length < 1)
-                {
-                    Refl.Warn("widgetdedupe: ButtonInvisibleDraggable has " + ps.Length + " parameters (>=1 expected) - dedupe not installed");
-                    return null;
-                }
-                MethodInfo open = typeof(WidgetDedupePatches).GetMethod("ButtonInvisibleDraggable_Prefix",
-                    BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static);
-                if (open == null || !open.IsGenericMethodDefinition)
-                {
-                    Refl.Warn("widgetdedupe: ButtonInvisibleDraggable_Prefix missing or not generic - dedupe not installed");
-                    return null;
-                }
-                MethodInfo closed = open.MakeGenericMethod(ps[0].ParameterType);
-                Refl.Info("widgetdedupe: prefix closed over " + ps[0].ParameterType.FullName);
-                return closed;
-            }
-            catch (Exception e)
-            {
-                Refl.Warn("widgetdedupe: prefix could not be built: " + e.Message);
                 return null;
             }
         }

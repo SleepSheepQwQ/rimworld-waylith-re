@@ -4,28 +4,41 @@ using System.Reflection;
 namespace AgentTouchFix
 {
     /// <summary>
-    /// v17: ROOT CAUSE (from decompiled ButtonControl): WasPressedThisFrame / WasReleasedThisFrame
-    /// are only cleared by ButtonControl.BeginFrame() once PER FRAME, but ImguiDispatch runs several
-    /// OnGUI passes in the SAME frame (mouseDown pass + mouseUp pass + draw pass). A fast touch queues
-    /// press AND release before DispatchInput, so GetMouseButtonDown/GetMouseButtonUp stay true across
-    /// all those passes and ButtonInvisibleDraggable returns Pressed on every pass -> the checkbox flips
-    /// N times and snaps back.
+    /// v18: ROOT CAUSE (confirmed on device, agenttouchfix.log): the v17 patch used a Harmony
+    /// prefix parameter `MethodBase __original`, but Harmony 3.0.0.0 refuses it for
+    /// UnityEngine.Input.GetMouseButtonDown/GetMouseButtonUp ("No parameter at requested index
+    /// __original"), so the patch FAILED to install and the checkbox kept snapping back.
     ///
-    /// Fix: make GetMouseButtonDown / GetMouseButtonUp return the edge only ONCE per press/release
-    /// (consume it on the first pass, return false on the later passes of the same frame). Both edges
-    /// must be deduped, otherwise the mouseUp pass re-reports Pressed.
+    /// The consume-once idea is still right: ImguiDispatch runs a mouseDown pass and a mouseUp pass
+    /// in the SAME frame, and both see GetMouseButtonDown/GetMouseButtonUp true, so
+    /// ButtonInvisibleDraggable returns Pressed twice and the checkbox flips back.
+    ///
+    /// v18 avoids `__original` entirely: the prefix stores the original MethodInfo at install time
+    /// and calls it through Invoke, then returns the deduped edge. No Harmony parameter injection, so
+    /// it installs on Harmony 3.0.
     /// </summary>
     internal static class ToggleFixPatches
     {
         private static readonly bool[] _downConsumed = new bool[10];
         private static readonly bool[] _upConsumed = new bool[10];
 
+        private static MethodInfo _downOriginal;
+        private static MethodInfo _upOriginal;
+
+        /// <summary>Called from Bootstrap after the patch target is resolved; stores the originals.</summary>
+        internal static void Bind(MethodInfo down, MethodInfo up)
+        {
+            _downOriginal = down;
+            _upOriginal = up;
+        }
+
         /// <summary>Prefix on UnityEngine.Input.GetMouseButtonDown(int) - edge true only once.</summary>
-        internal static bool GetMouseButtonDown_Prefix(int button, MethodBase __original)
+        internal static bool GetMouseButtonDown_Prefix(int button)
         {
             try
             {
-                bool real = (bool)__original.Invoke(null, new object[] { button });
+                if (_downOriginal == null) return true;
+                bool real = (bool)_downOriginal.Invoke(null, new object[] { button });
                 if (real)
                 {
                     if (_downConsumed[button]) return false;   // already reported this press
@@ -37,17 +50,18 @@ namespace AgentTouchFix
             }
             catch (Exception e)
             {
-                Refl.Err("togglefix: " + e.Message);
+                Refl.Err("togglefix down: " + e.Message);
                 return true;
             }
         }
 
         /// <summary>Prefix on UnityEngine.Input.GetMouseButtonUp(int) - edge true only once.</summary>
-        internal static bool GetMouseButtonUp_Prefix(int button, MethodBase __original)
+        internal static bool GetMouseButtonUp_Prefix(int button)
         {
             try
             {
-                bool real = (bool)__original.Invoke(null, new object[] { button });
+                if (_upOriginal == null) return true;
+                bool real = (bool)_upOriginal.Invoke(null, new object[] { button });
                 if (real)
                 {
                     if (_upConsumed[button]) return false;      // already reported this release
@@ -59,7 +73,7 @@ namespace AgentTouchFix
             }
             catch (Exception e)
             {
-                Refl.Err("togglefix: " + e.Message);
+                Refl.Err("togglefix up: " + e.Message);
                 return true;
             }
         }
