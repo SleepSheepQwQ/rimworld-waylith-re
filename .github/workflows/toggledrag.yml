@@ -1,0 +1,37 @@
+name: toggledrag
+
+# v19: consume ONLY GetMouseButtonDown (refined). Two CI jobs:
+#   test   - pure-logic probe: v1.16.1 (consume both) does not break drag, down-only also fixes snap-back + keeps drag
+#   compile- builds the AgentTouchFix mod against the real dlls; only runs when test passes
+on:
+  push:
+    paths:
+      - 'mod/Source/ToggleFixPatches.cs'
+      - 'mod/Source/AgentTouchFixMod.cs'
+      - 'mod/AgentTouchFix.csproj'
+      - 'ci/toggledrag/**'
+      - '.github/workflows/toggledrag.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: '10.0.x' }
+      - name: Run ToggleDragProbe (drag + snap-back + multi-widget steal)
+        run: dotnet run --project ci/toggledrag/ToggleDragProbe.csproj -c Release
+
+  compile:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: '10.0.x' }
+      - name: Build AgentTouchFix mod against real dlls (down-only)
+        run: dotnet build mod/AgentTouchFix.csproj -c Release -v minimal

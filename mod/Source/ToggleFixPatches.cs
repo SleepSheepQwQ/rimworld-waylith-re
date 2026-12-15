@@ -4,35 +4,39 @@ using System.Reflection;
 namespace AgentTouchFix
 {
     /// <summary>
-    /// v18: ROOT CAUSE (confirmed on device, agenttouchfix.log): the v17 patch used a Harmony
-    /// prefix parameter `MethodBase __original`, but Harmony 3.0.0.0 refuses it for
-    /// UnityEngine.Input.GetMouseButtonDown/GetMouseButtonUp ("No parameter at requested index
-    /// __original"), so the patch FAILED to install and the checkbox kept snapping back.
+    /// v19: checkbox snap-back fix, refined to consume ONLY GetMouseButtonDown.
     ///
-    /// The consume-once idea is still right: ImguiDispatch runs a mouseDown pass and a mouseUp pass
-    /// in the SAME frame, and both see GetMouseButtonDown/GetMouseButtonUp true, so
-    /// ButtonInvisibleDraggable returns Pressed twice and the checkbox flips back.
+    /// ROOT CAUSE (confirmed on device, agenttouchfix.log): ImguiDispatch runs a mouseDown pass
+    /// and a mouseUp pass in the SAME frame, and ButtonControl.BeginFrame() clears the down/up
+    /// edge flags only once per frame, so both passes see GetMouseButtonDown(0) true. That makes
+    /// Verse.Widgets.ButtonInvisibleDraggable return Pressed on BOTH passes, flipping the checkbox
+    /// twice -> snap-back.
     ///
-    /// v18 avoids `__original` entirely: the prefix stores the original MethodInfo at install time
-    /// and calls it through Invoke, then returns the deduped edge. No Harmony parameter injection, so
-    /// it installs on Harmony 3.0.
+    /// The earlier v18 consumed BOTH GetMouseButtonDown and GetMouseButtonUp. A CI probe
+    /// (ci/toggledrag) proved that does NOT break drag detection, but it does introduce a narrow
+    /// regression: in one OnGUI pass, the first widget consumes the GetMouseButtonUp edge, so a
+    /// LATER release-dependent widget in the same pass reads false (a "steal" of the release edge).
+    ///
+    /// v19 consumes ONLY GetMouseButtonDown and leaves GetMouseButtonUp untouched. That still fixes
+    /// snap-back (the mouseUp pass sees GetMouseButtonDown false and returns Idle), keeps drag
+    /// intact, and removes the multi-widget release-edge steal entirely.
+    ///
+    /// Harmony 3.0 install: no `__original` prefix parameter (Harmony 3.0 refuses it for these
+    /// methods); the prefix stores the original MethodInfo at install time and calls it via Invoke.
     /// </summary>
     internal static class ToggleFixPatches
     {
         private static readonly bool[] _downConsumed = new bool[10];
-        private static readonly bool[] _upConsumed = new bool[10];
 
         private static MethodInfo _downOriginal;
-        private static MethodInfo _upOriginal;
 
-        /// <summary>Called from Bootstrap after the patch target is resolved; stores the originals.</summary>
-        internal static void Bind(MethodInfo down, MethodInfo up)
+        /// <summary>Called from Bootstrap after the patch target is resolved; stores the original.</summary>
+        internal static void Bind(MethodInfo down)
         {
             _downOriginal = down;
-            _upOriginal = up;
         }
 
-        /// <summary>Prefix on UnityEngine.Input.GetMouseButtonDown(int) - edge true only once.</summary>
+        /// <summary>Prefix on UnityEngine.Input.GetMouseButtonDown(int) - edge true only once per press.</summary>
         internal static bool GetMouseButtonDown_Prefix(int button)
         {
             try
@@ -51,29 +55,6 @@ namespace AgentTouchFix
             catch (Exception e)
             {
                 Refl.Err("togglefix down: " + e.Message);
-                return true;
-            }
-        }
-
-        /// <summary>Prefix on UnityEngine.Input.GetMouseButtonUp(int) - edge true only once.</summary>
-        internal static bool GetMouseButtonUp_Prefix(int button)
-        {
-            try
-            {
-                if (_upOriginal == null) return true;
-                bool real = (bool)_upOriginal.Invoke(null, new object[] { button });
-                if (real)
-                {
-                    if (_upConsumed[button]) return false;      // already reported this release
-                    _upConsumed[button] = true;
-                    return true;
-                }
-                _upConsumed[button] = false;                   // pressed again -> allow next release
-                return false;
-            }
-            catch (Exception e)
-            {
-                Refl.Err("togglefix up: " + e.Message);
                 return true;
             }
         }

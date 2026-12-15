@@ -401,12 +401,9 @@ namespace AgentTouchFix
                 () => Refl.M(TextInputPatches.MailboxType(), "TryTake"),
                 null, MI(typeof(TextInputPatches), "TryTake_Postfix"), -1, ref ok, ref skipped, ref failed);
             MethodInfo _downTarget = Refl.M(Refl.TPrefer("UnityStubs", "UnityEngine.Input"), "GetMouseButtonDown");
-            MethodInfo _upTarget = Refl.M(Refl.TPrefer("UnityStubs", "UnityEngine.Input"), "GetMouseButtonUp");
-            ToggleFixPatches.Bind(_downTarget, _upTarget);
+            ToggleFixPatches.Bind(_downTarget);
             Add("UnityEngine.Input.GetMouseButtonDown", () => _downTarget,
                 MI(typeof(ToggleFixPatches), "GetMouseButtonDown_Prefix"), null, -1, ref ok, ref skipped, ref failed);
-            Add("UnityEngine.Input.GetMouseButtonUp", () => _upTarget,
-                MI(typeof(ToggleFixPatches), "GetMouseButtonUp_Prefix"), null, -1, ref ok, ref skipped, ref failed);
 
 
             // v7 B needs no patch of its own: MobileSelectionController.Tap is already patched above
