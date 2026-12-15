@@ -56,6 +56,7 @@ namespace AgentTouchFix
         {
             try
             {
+                Refl.Info("togglefix: GetMouseButtonDown btn=" + button + " armed=" + (_phantomArmed && button == _phantomButton));
                 if (_phantomArmed && button == _phantomButton)
                 {
                     Refl.Info("togglefix: swallowing GetMouseButtonDown for phantom btn=" + button);
@@ -70,6 +71,7 @@ namespace AgentTouchFix
                 return true;
             }
         }
+
 
         private static float GetX(object vector)
         {
