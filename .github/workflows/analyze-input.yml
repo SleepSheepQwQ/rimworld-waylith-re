@@ -19,7 +19,7 @@ jobs:
       - name: Decompile Mouse device + Input
         run: |
           ilspycmd -t UnityEngine.InputSystem.Mouse dlls/UnityStubs.dll > /tmp/mouse.cs 2>/tmp/mouse.err || true
-          echo "=== Mouse device ==="
-          grep -nE "GetButtonControl|WasPressedThisFrame|WasReleasedThisFrame|isPressed|buttonDown|InputState|OnMouseButton|class Mouse|current" /tmp/mouse.cs 2>/dev/null | head -40
+          echo "=== Mouse device FULL ==="
+          cat /tmp/mouse.cs 2>/dev/null | head -120
           echo "=== ERR ==="
           cat /tmp/mouse.err 2>/dev/null | head -10
