@@ -405,7 +405,7 @@ namespace AgentTouchFix
             // press. Mark the phantom in QueueMouseButton, then swallow it in GetMouseButtonDown.
             Add("UnityEngine.InputSystem.InputRuntime.QueueMouseButton",
                 () => Refl.M(Refl.TPrefer("UnityStubs", "UnityEngine.InputSystem.InputRuntime"), "QueueMouseButton"),
-                MI(typeof(ToggleFixPatches), "QueueMouseButton_Prefix"), null, -1, ref ok, ref skipped, ref failed);
+                ToggleFixQueuePrefix(), null, -1, ref ok, ref skipped, ref failed);
             Add("UnityEngine.Input.GetMouseButtonDown",
                 () => Refl.M(Refl.TPrefer("UnityStubs", "UnityEngine.Input"), "GetMouseButtonDown"),
                 MI(typeof(ToggleFixPatches), "GetMouseButtonDown_Prefix"), null, -1, ref ok, ref skipped, ref failed);
@@ -520,6 +520,43 @@ namespace AgentTouchFix
             catch (Exception e)
             {
                 Refl.Warn("pick: Candidates prefix could not be built: " + e.Message);
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// UnityEngine.InputSystem.InputRuntime.QueueMouseButton(int, bool, UnityEngine.Vector2). The
+        /// Vector2 parameter is a value type this mod refuses to reference at compile time, so the
+        /// prefix is generic and closed over the live Vector2 parameter type here (same trick as
+        /// PickPrefix / MouseMapPositionPrefix). Without this closure Harmony cannot bind the prefix
+        /// to the real QueueMouseButton and the toggle fix silently never installs.
+        /// </summary>
+        private static MethodInfo ToggleFixQueuePrefix()
+        {
+            try
+            {
+                MethodBase target = Refl.M(Refl.TPrefer("UnityStubs", "UnityEngine.InputSystem.InputRuntime"), "QueueMouseButton");
+                if (target == null) return null;
+                ParameterInfo[] ps = target.GetParameters();
+                if (ps.Length != 3)
+                {
+                    Refl.Warn("togglefix: QueueMouseButton has " + ps.Length + " parameters (3 expected) - toggle fix not installed");
+                    return null;
+                }
+                MethodInfo open = typeof(ToggleFixPatches).GetMethod("QueueMouseButton_Prefix",
+                    BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static);
+                if (open == null || !open.IsGenericMethodDefinition)
+                {
+                    Refl.Warn("togglefix: QueueMouseButton_Prefix missing or not generic - toggle fix not installed");
+                    return null;
+                }
+                MethodInfo closed = open.MakeGenericMethod(ps[2].ParameterType);
+                Refl.Info("togglefix: QueueMouseButton prefix closed over " + ps[2].ParameterType.FullName);
+                return closed;
+            }
+            catch (Exception e)
+            {
+                Refl.Warn("togglefix: QueueMouseButton prefix could not be built: " + e.Message);
                 return null;
             }
         }

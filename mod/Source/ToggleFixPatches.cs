@@ -3,28 +3,33 @@ using System;
 namespace AgentTouchFix
 {
     /// <summary>
-    /// v13: the toggle reads the Unity InputSystem *Mouse device*, fed by
+    /// v14: the toggle reads the Unity InputSystem *Mouse device*, fed by
     /// RimWorldWaylith.WindowInputBridge -> UnityEngine.InputSystem.InputRuntime.QueueMouseButton
     /// (NOT Waylith.Input.InputState, which is a separate path). One tap produced a press + release
     /// + a phantom press at the same spot, so the checkbox toggled twice and snapped back.
     ///
-    /// We patch InputRuntime.QueueMouseButton (void - just records + marks the phantom button) and
+    /// We patch InputRuntime.QueueMouseButton (void - records + marks the phantom button) and
     /// Input.GetMouseButtonDown (bool - returns false for the phantom so no MouseDown event is
-    /// dispatched and Widget.Toggle never sees the second press). No UnityEngine types here: the
-    /// mod csproj does not reference UnityEngine, so Vector2 is passed as object and read by reflection.
+    /// dispatched and the checkbox never sees the second press).
+    ///
+    /// QueueMouseButton's third parameter is UnityEngine.Vector2, a value type this mod refuses to
+    /// reference at compile time (the CI guard rejects a UnityEngine assembly reference), so the
+    /// prefix is generic and closed over the live Vector2 parameter type in
+    /// AgentTouchFixMod (exactly like ToolPatches.MouseMapPosition_Prefix&lt;T&gt;).
     /// </summary>
     internal static class ToggleFixPatches
     {
         private static bool _phantomArmed;
         private static int _phantomButton = -1;
 
-        /// <summary>Prefix on InputRuntime.QueueMouseButton(int, bool, object position).</summary>
-        internal static void QueueMouseButton_Prefix(int buttonIndex, bool isPressed, object position)
+        /// <summary>Prefix on InputRuntime.QueueMouseButton(int, bool, Vector2) closed over Vector2.</summary>
+        internal static void QueueMouseButton_Prefix<T>(int buttonIndex, bool isPressed, T position)
         {
             try
             {
-                float px = GetX(position);
-                float py = GetY(position);
+                object boxed = position;                    // boxes UnityEngine.Vector2
+                float px = GetX(boxed);
+                float py = GetY(boxed);
                 Refl.Info("togglefix: queue btn=" + buttonIndex + " pressed=" + isPressed + " pos=" + px.ToString("F0") + "," + py.ToString("F0"));
 
                 if (!isPressed)
