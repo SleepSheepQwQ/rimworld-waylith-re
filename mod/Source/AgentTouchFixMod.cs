@@ -19,6 +19,8 @@ namespace AgentTouchFix
         // verified from Termux (rish) without the user touching anything in-game.
         internal const string ExternalLogPath = "/sdcard/Download/agenttouchfix.log";
         internal const string DiagFlagPath = "/data/data/com.ports1de.waylith/files/game/agenttouchfix.diag";
+        // v20: kill switch - if this file exists, the checkbox snap-back fix is NOT registered (isolate crash).
+        internal const string ToggleKillPath = "/data/data/com.ports1de.waylith/files/game/agenttouchfix.notoggle";
 
         // 0 = off, 1 = on, -1 = not read yet (read exactly once, from Bootstrap).
         private static int _diagState = -1;
@@ -402,8 +404,13 @@ namespace AgentTouchFix
                 null, MI(typeof(TextInputPatches), "TryTake_Postfix"), -1, ref ok, ref skipped, ref failed);
             MethodInfo _downTarget = Refl.M(Refl.TPrefer("UnityStubs", "UnityEngine.Input"), "GetMouseButtonDown");
             ToggleFixPatches.Bind(_downTarget);
-            Add("UnityEngine.Input.GetMouseButtonDown", () => _downTarget,
-                MI(typeof(ToggleFixPatches), "GetMouseButtonDown_Prefix"), null, -1, ref ok, ref skipped, ref failed);
+            bool _toggleKilled = false;
+            try { _toggleKilled = File.Exists(ToggleKillPath); } catch { }
+            if (!_toggleKilled)
+            {
+                Add("UnityEngine.Input.GetMouseButtonDown", () => _downTarget,
+                    MI(typeof(ToggleFixPatches), "GetMouseButtonDown_Prefix"), null, -1, ref ok, ref skipped, ref failed);
+            }
 
 
             // v7 B needs no patch of its own: MobileSelectionController.Tap is already patched above
