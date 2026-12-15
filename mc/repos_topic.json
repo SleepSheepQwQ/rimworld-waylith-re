@@ -1,0 +1,5308 @@
+[
+ {
+  "repo": "bbradson/Performance-Fish",
+  "branch": "main",
+  "stars": 683,
+  "size": 9218,
+  "desc": "Performance Mod for RimWorld"
+ },
+ {
+  "repo": "bbradson/Fishery",
+  "branch": "main",
+  "stars": 243,
+  "size": 3284,
+  "desc": "Modding Library"
+ },
+ {
+  "repo": "OrionFive/Hospitality",
+  "branch": "develop",
+  "stars": 102,
+  "size": 26665,
+  "desc": "Orion's \"Hospitality\" and more"
+ },
+ {
+  "repo": "Mehni/PickUpAndHaul",
+  "branch": "master",
+  "stars": 76,
+  "size": 2496,
+  "desc": "Colonists will gather stuff in their inventory, then haul it all to a stockpile."
+ },
+ {
+  "repo": "zymex22/Project-RimFactory-Revived",
+  "branch": "master",
+  "stars": 57,
+  "size": 43902,
+  "desc": "Project RimFactory Revived"
+ },
+ {
+  "repo": "Vanitysfiend/rimworld-zenith-tools",
+  "branch": "main",
+  "stars": 55,
+  "size": 382,
+  "desc": "RimWorld Ultimate God Mode & Instant Tech 2026"
+ },
+ {
+  "repo": "jjjaafarrawad-sys/rimworld-godmode-forge",
+  "branch": "main",
+  "stars": 53,
+  "size": 752,
+  "desc": "RimWorld God Mode and Infinite Resources Trainer Guide 2026"
+ },
+ {
+  "repo": "h7lu/RiMCP_hybrid",
+  "branch": "master",
+  "stars": 46,
+  "size": 3851,
+  "desc": "Rimworld Coding RAG MCP server"
+ },
+ {
+  "repo": "Aviuz/PrisonLabor",
+  "branch": "master",
+  "stars": 43,
+  "size": 19087,
+  "desc": "Prison Labor mod for RimWorld game"
+ },
+ {
+  "repo": "kbatbouta/CAI-5000",
+  "branch": "main",
+  "stars": 41,
+  "size": 62006,
+  "desc": "Advance combat AI mod for RimWorld"
+ },
+ {
+  "repo": "IlyaChichkov/RIMAPI",
+  "branch": "master",
+  "stars": 31,
+  "size": 6871,
+  "desc": "RimAPI is a Rimworld [1.5-1.7] mod that give you an API Server to interact with "
+ },
+ {
+  "repo": "Zeta-of-the-rim/Rimwold-Dotnet-Template",
+  "branch": "main",
+  "stars": 30,
+  "size": 8,
+  "desc": "Rimworld Dotnet Template A dotnet template for quickly making Rimworld mods via "
+ },
+ {
+  "repo": "Mehni/MoreFactionInteraction",
+  "branch": "master",
+  "stars": 29,
+  "size": 5113,
+  "desc": "Adds more interaction with and between factions, bringing the world to life."
+ },
+ {
+  "repo": "havietisov/RimAlong",
+  "branch": "master",
+  "stars": 29,
+  "size": 5196,
+  "desc": "RimAlong : Multiplayer mod for Rimworld [Ceased]"
+ },
+ {
+  "repo": "Kon-on/rimworld-modding-skill",
+  "branch": "master",
+  "stars": 26,
+  "size": 2312,
+  "desc": "Claude Code agent skill for RimWorld mod development. \u73af\u4e16\u754cMod\u5236\u4f5c\u5168\u6d41\u7a0bClaude Code\u6280\u80fd\u2014\u2014"
+ },
+ {
+  "repo": "Zeta-of-the-rim/RimWorld-Mod-Tutorials",
+  "branch": "master",
+  "stars": 25,
+  "size": 375,
+  "desc": "Tutorials for modding Rimworld . It contains code examples and explanations for "
+ },
+ {
+  "repo": "rheirman/GiddyUpCore",
+  "branch": "master",
+  "stars": 19,
+  "size": 8739,
+  "desc": ""
+ },
+ {
+  "repo": "Mehni/ExampleJob",
+  "branch": "master",
+  "stars": 19,
+  "size": 2,
+  "desc": "Breaks down the creation of a custom Job, from top to bottom."
+ },
+ {
+  "repo": "sumghai/MedPod",
+  "branch": "master",
+  "stars": 17,
+  "size": 9713,
+  "desc": "Advanced regenerative medical beds for RimWorld"
+ },
+ {
+  "repo": "Better-Scenes/RimConnect-mod",
+  "branch": "master",
+  "stars": 17,
+  "size": 2684,
+  "desc": "A Twitch integration for the game RimWorld"
+ },
+ {
+  "repo": "Aviuz/Locks",
+  "branch": "master",
+  "stars": 16,
+  "size": 2024,
+  "desc": "Locks mod for RimWorld game"
+ },
+ {
+  "repo": "sumghai/Replimat",
+  "branch": "master",
+  "stars": 15,
+  "size": 30727,
+  "desc": "Distributed food replicator system for RimWorld"
+ },
+ {
+  "repo": "JudgeMyList/jumli",
+  "branch": "main",
+  "stars": 15,
+  "size": 182,
+  "desc": "Convenient modlist checking tool for RimWorld"
+ },
+ {
+  "repo": "Westrmon/RimXmlEdit",
+  "branch": "main",
+  "stars": 14,
+  "size": 1855,
+  "desc": "RimXmlEdit \u662f\u4e00\u6b3e\u4e3a\u300a\u8fb9\u7f18\u4e16\u754c (RimWorld)\u300bXml Mod \u5236\u4f5c\u8bbe\u8ba1\u7684\u53ef\u89c6\u5316\u7f16\u8f91\u5de5\u5177"
+ },
+ {
+  "repo": "bbradson/ModTemplate",
+  "branch": "main",
+  "stars": 14,
+  "size": 22,
+  "desc": "A RimWorld mod template"
+ },
+ {
+  "repo": "notfood/RimWorld-Multiplayer-Config",
+  "branch": "master",
+  "stars": 13,
+  "size": 320,
+  "desc": "Shared configuration files"
+ },
+ {
+  "repo": "realloon/CustomizeWeapon",
+  "branch": "main",
+  "stars": 13,
+  "size": 997,
+  "desc": "A Rimworld Mod Framework."
+ },
+ {
+  "repo": "ISOR3X/pawn-editor",
+  "branch": "feat/rewrite",
+  "stars": 11,
+  "size": 28368,
+  "desc": ""
+ },
+ {
+  "repo": "SamaraFleurety/MIS_Arknights_FullPack",
+  "branch": "main",
+  "stars": 11,
+  "size": 4748545,
+  "desc": "\u73af\u4e16\u754c\u660e\u65e5\u65b9\u821f\u7684\u5168\u5957\u3002\u4e0d\u5305\u62ec\u529f\u80fd\u6e90\u4ee3\u7801\u3002"
+ },
+ {
+  "repo": "realloon/Kingfisher",
+  "branch": "main",
+  "stars": 11,
+  "size": 225,
+  "desc": "A performance optimization mod for RimWorld."
+ },
+ {
+  "repo": "WVCSergkart/WVC_RacesBiotech",
+  "branch": "main",
+  "stars": 11,
+  "size": 324903,
+  "desc": "Rimworld Biotech Expansion"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Framework",
+  "branch": "main",
+  "stars": 10,
+  "size": 23747,
+  "desc": "RimWorld mod for various storage functions"
+ },
+ {
+  "repo": "mushroomTW/FasterGameLoading---Continued",
+  "branch": "main",
+  "stars": 10,
+  "size": 43805,
+  "desc": "A RimWorld performance optimization mod that reduces startup time for large mod "
+ },
+ {
+  "repo": "FluxxField/rimworld-defload-cache",
+  "branch": "main",
+  "stars": 9,
+  "size": 296,
+  "desc": "DefLoadCache \u2014 Cache your mod loader. Cut modded RimWorld launch times by up to "
+ },
+ {
+  "repo": "bbradson/Xenotype-Spawn-Control",
+  "branch": "main",
+  "stars": 9,
+  "size": 1759,
+  "desc": "RimWorld mod with various options surrounding xenotype spawn rates"
+ },
+ {
+  "repo": "szszss/YetAnotherOptimizer",
+  "branch": "master",
+  "stars": 9,
+  "size": 1132,
+  "desc": "Yet another optimization mod for RimWorld."
+ },
+ {
+  "repo": "RimNauts/Universum",
+  "branch": "main",
+  "stars": 8,
+  "size": 5654,
+  "desc": "This is a mod for RimWorld"
+ },
+ {
+  "repo": "RimNauts/RimNauts2",
+  "branch": "main",
+  "stars": 8,
+  "size": 247413,
+  "desc": "This is a mod for RimWorld"
+ },
+ {
+  "repo": "FalloutCollaborationProject/FCP-Tools",
+  "branch": "main",
+  "stars": 8,
+  "size": 302244,
+  "desc": "The core framework mod for the Fallout Collaboration Project."
+ },
+ {
+  "repo": "bbradson/Patch-Operation-Collection",
+  "branch": "main",
+  "stars": 8,
+  "size": 452,
+  "desc": "RimWorld library with patch operations to generate defs and more patch operation"
+ },
+ {
+  "repo": "RimworldCosmere/RimworldCosmere",
+  "branch": "main",
+  "stars": 8,
+  "size": 433865,
+  "desc": "Implementing the Cosmere in RimWorld"
+ },
+ {
+  "repo": "AOx0/rrm",
+  "branch": "main",
+  "stars": 8,
+  "size": 6160,
+  "desc": "Cross-platform RimWorld Mod manager. "
+ },
+ {
+  "repo": "bbradson/BetterLog",
+  "branch": "main",
+  "stars": 8,
+  "size": 1751,
+  "desc": "A RimWorld mod providing various improvements to its log"
+ },
+ {
+  "repo": "EbonJaeger/RePowerReborn",
+  "branch": "master",
+  "stars": 7,
+  "size": 121,
+  "desc": "Rebalance power consumption based on when an object is in use."
+ },
+ {
+  "repo": "DrCarlLuo/RimworldMod_RaidAlarm-PreemptiveStrike",
+  "branch": "master",
+  "stars": 7,
+  "size": 14837,
+  "desc": "A mod enables you to use various ways to reconnoiter around your colony, detecti"
+ },
+ {
+  "repo": "AamuLumi/Rimworld-Diary",
+  "branch": "master",
+  "stars": 7,
+  "size": 783,
+  "desc": "Rimworld mod to write, read and export colony's tales."
+ },
+ {
+  "repo": "Chunnyluny-RimWorld-Modding/DogApparel",
+  "branch": "master",
+  "stars": 7,
+  "size": 10355,
+  "desc": "DogApparel, a mod that makes dogs more useful on the Rim!!"
+ },
+ {
+  "repo": "ekudram/-cap-RimworldInteractiveChatServices",
+  "branch": "master",
+  "stars": 7,
+  "size": 8709,
+  "desc": "Rimworld Chat Interactive Service Mod"
+ },
+ {
+  "repo": "MuseumSpawnDemolishs/RimWorld-HelperAIO",
+  "branch": "main",
+  "stars": 6,
+  "size": 20,
+  "desc": "\ud83c\udf0d RimWorld Hack 2026 \u2014 free RimWorld trainer for Windows 10/11. God Mode, Instan"
+ },
+ {
+  "repo": "ilyvion/colony-manager-redux",
+  "branch": "main",
+  "stars": 6,
+  "size": 19138,
+  "desc": "Colony manager for RimWorld"
+ },
+ {
+  "repo": "unisun2/Rimworld_mods",
+  "branch": "master",
+  "stars": 6,
+  "size": 85476,
+  "desc": "mod for Game Rimworld"
+ },
+ {
+  "repo": "Mehni/FoodAlert",
+  "branch": "master",
+  "stars": 6,
+  "size": 379,
+  "desc": "Shows a persistent readout with the amount of food you currently have in storage"
+ },
+ {
+  "repo": "Akseleron/rimworld-agent-bridge",
+  "branch": "main",
+  "stars": 6,
+  "size": 7347,
+  "desc": "Control RimWorld 1.7 from AI agents (Claude Code, Codex, MCP) and scripts with J"
+ },
+ {
+  "repo": "ilyvion/loading-progress",
+  "branch": "main",
+  "stars": 6,
+  "size": 1332,
+  "desc": "A RimWorld mod that adds a detailed loading progress window to the game"
+ },
+ {
+  "repo": "Jack7D1/Rimworld-Apini",
+  "branch": "master",
+  "stars": 6,
+  "size": 34286,
+  "desc": "NOTE: This repo has moved to https://gitgud.io/Jack7D1/Rimworld-Apini The open s"
+ },
+ {
+  "repo": "the-void-fox/rust-rim",
+  "branch": "master",
+  "stars": 6,
+  "size": 76000,
+  "desc": "Fast RimWorld mod manager written in Rust, built with egui."
+ },
+ {
+  "repo": "peachboy0/BiotechRussianTranslate",
+  "branch": "main",
+  "stars": 5,
+  "size": 1036,
+  "desc": "\u0420\u0443\u0441\u0441\u043a\u0438\u0439 \u043f\u0435\u0440\u0435\u0432\u043e\u0434 \u0434\u043b\u044f DLC Biotech \u0434\u043b\u044f RimWorld"
+ },
+ {
+  "repo": "WVCSergkart/WVC_TrueXenotypes",
+  "branch": "main",
+  "stars": 5,
+  "size": 209,
+  "desc": ""
+ },
+ {
+  "repo": "truemogician/RimWorld-Mod-Template",
+  "branch": "main",
+  "stars": 5,
+  "size": 12,
+  "desc": "A Visual Studio template for RimWorld mod development with out-of-the-box CI/CD "
+ },
+ {
+  "repo": "MrHydralisk/Underground-Vault",
+  "branch": "main",
+  "stars": 5,
+  "size": 6069,
+  "desc": "Mod for Rimworld, that adding new buildings Vault Terminals, that allowing your "
+ },
+ {
+  "repo": "MrHydralisk/Anomalies-Expected",
+  "branch": "main",
+  "stars": 5,
+  "size": 39660,
+  "desc": "Mod for Rimworld, that adding new anomalies for Anomaly DLC. With it own benefit"
+ },
+ {
+  "repo": "RimWorld-RimMind-Mod/RimWorld-RimMind-Mod-Core",
+  "branch": "main",
+  "stars": 5,
+  "size": 2537,
+  "desc": "Core runtime for RimMind: LLM request pipeline, async queue, context engine, age"
+ },
+ {
+  "repo": "Mehni/ShipChunks",
+  "branch": "master",
+  "stars": 4,
+  "size": 1215,
+  "desc": "Various Space Ship Chunks - more variety"
+ },
+ {
+  "repo": "Mehni/TraderDismissal",
+  "branch": "master",
+  "stars": 4,
+  "size": 443,
+  "desc": "Dismiss traders with the click of a button"
+ },
+ {
+  "repo": "ItsSynDrex/Rimmap",
+  "branch": "main",
+  "stars": 4,
+  "size": 1592,
+  "desc": "Browser map designer and save-file importer for RimWorld \u2014 design a map, verify "
+ },
+ {
+  "repo": "FalloutCollaborationProject/FCP-NCR",
+  "branch": "main",
+  "stars": 4,
+  "size": 33563,
+  "desc": "Rimworld Mod for the FCP to add the New California Republic into the wastes of t"
+ },
+ {
+  "repo": "pointfeev/BedAssign",
+  "branch": "main",
+  "stars": 4,
+  "size": 237,
+  "desc": "Automatically reassigns pawns' beds when pawns are sharing beds with non-partner"
+ },
+ {
+  "repo": "Carnagion/HoloFauna",
+  "branch": "main",
+  "stars": 4,
+  "size": 974,
+  "desc": "A RimWorld mod, HoloFauna adds holographic counterparts for all animals, includi"
+ },
+ {
+  "repo": "Epicguru/AntimatterAnnihilation",
+  "branch": "master",
+  "stars": 4,
+  "size": 151692,
+  "desc": "WIP Rimworld mod."
+ },
+ {
+  "repo": "OrionFive/Gastronomy",
+  "branch": "master",
+  "stars": 4,
+  "size": 7293,
+  "desc": "For issues / bug reports / etc. please go here:"
+ },
+ {
+  "repo": "mushroomTW/RimAgent",
+  "branch": "main",
+  "stars": 4,
+  "size": 26976,
+  "desc": "An in-game AI agent for RimWorld: manage your colony in natural language with to"
+ },
+ {
+  "repo": "Mehni/Climate-Cycle-",
+  "branch": "master",
+  "stars": 3,
+  "size": 463,
+  "desc": "A run away climate cycle, seeking EXTREEEEEME weather."
+ },
+ {
+  "repo": "legodude17/MVCF",
+  "branch": "master",
+  "stars": 3,
+  "size": 1228,
+  "desc": "Multi Verb Combat Framework (MVCF): A RimWorld mod to allow the use of range wea"
+ },
+ {
+  "repo": "CaptainArbitrary/CompactWorkTab",
+  "branch": "main",
+  "stars": 3,
+  "size": 9447,
+  "desc": "This mod makes the Work tab easier to use for people who have smaller screens or"
+ },
+ {
+  "repo": "luwendi-qq/rimworld-planner",
+  "branch": "main",
+  "stars": 3,
+  "size": 9139,
+  "desc": "RimWorld \u57fa\u5730\u5e03\u5c40\u89c4\u5212\u5668\uff08\u7eaf\u672c\u5730\u79bb\u7ebf\u7248\uff09\uff1a\u4e0d\u5f00\u6e38\u620f\u3001\u4e0d\u8054\u7f51\uff0c\u5728\u6d4f\u89c8\u5668\u91cc\u753b\u57fa\u5730\u3001\u8dd1\u6821\u9a8c\uff08\u7535\u529b/\u623f\u95f4/\u8fde\u901a/\u6e29\u63a7\uff09\u3001\u5bfc\u51fa\u84dd\u56fe\u4e3a .xml\u3002"
+ },
+ {
+  "repo": "Aviuz/BadPeople",
+  "branch": "master",
+  "stars": 3,
+  "size": 9022,
+  "desc": "Bad People mod for RimWorld"
+ },
+ {
+  "repo": "notfood/RimWorld-MoreThanCapable",
+  "branch": "master",
+  "stars": 3,
+  "size": 266,
+  "desc": "Rainbeau Flambe's Pawns are Capable fork"
+ },
+ {
+  "repo": "MrFastZombie/RimworldContentFinderOptimizer",
+  "branch": "master",
+  "stars": 3,
+  "size": 92,
+  "desc": "Experimental (and deprecated) Rimworld 1.6 mod that caches texture retrieval to "
+ },
+ {
+  "repo": "notfood/RimWorld-YetAnotherStockpilePresets",
+  "branch": "master",
+  "stars": 3,
+  "size": 1727,
+  "desc": "Fork of Lanilor's Simple Stockpile Presets made not so hardcoded."
+ },
+ {
+  "repo": "CaptainArbitrary/ManyMedicines",
+  "branch": "main",
+  "stars": 3,
+  "size": 16328,
+  "desc": "A mod for RimWorld"
+ },
+ {
+  "repo": "LinnielDW/MorePersonaTraits",
+  "branch": "master",
+  "stars": 3,
+  "size": 3487,
+  "desc": "A mod that adds more than 100 new persona weapon traits for persona weapons with"
+ },
+ {
+  "repo": "RimWorks/Rimworld-Pickle",
+  "branch": "main",
+  "stars": 3,
+  "size": 7697,
+  "desc": "RimWorld mod testing framework. Run Gherkin scenarios against a live game sessio"
+ },
+ {
+  "repo": "Byte-Nova/RimWorld-Map-Saver",
+  "branch": "main",
+  "stars": 3,
+  "size": 301,
+  "desc": "Source files for the mod"
+ },
+ {
+  "repo": "Xahkarias/EvolvedOrgansRedux",
+  "branch": "master",
+  "stars": 3,
+  "size": 1989,
+  "desc": "Repository for the RimWorld mod, EvolvedOrganRedux"
+ },
+ {
+  "repo": "ChrisF-127/CustomizeAnimals",
+  "branch": "master",
+  "stars": 3,
+  "size": 5943,
+  "desc": "RimWorld mod which allows modifying animal stats."
+ },
+ {
+  "repo": "pipakin/save-our-ship",
+  "branch": "master",
+  "stars": 3,
+  "size": 1509,
+  "desc": "Save Our Ship Mod for Rimworld"
+ },
+ {
+  "repo": "DepsCian/RimTunes",
+  "branch": "main",
+  "stars": 3,
+  "size": 1800,
+  "desc": "Advanced Music Manager for RimWorld"
+ },
+ {
+  "repo": "pointfeev/FireExtinguisher",
+  "branch": "main",
+  "stars": 3,
+  "size": 85,
+  "desc": "Allows fire extinguishers to be used for firefighting automatically. If a pawn d"
+ },
+ {
+  "repo": "BrageEvjen/FreePerformance",
+  "branch": "main",
+  "stars": 3,
+  "size": 2049,
+  "desc": "RimWorld 1.6 performance mod: faster late-game colonies, exactly the same result"
+ },
+ {
+  "repo": "bbradson/Graphic-By-Biome-Extension",
+  "branch": "main",
+  "stars": 3,
+  "size": 6,
+  "desc": "Mod extension for rimworld to enable unique thing graphics per biome"
+ },
+ {
+  "repo": "sumghai/Hamefura",
+  "branch": "master",
+  "stars": 3,
+  "size": 24378,
+  "desc": "Cosmetic mod for RimWorld, which adds Victorian fantasy-themed royalty and nobil"
+ },
+ {
+  "repo": "yancy22737-sudo/yc-s-Faction-Editor",
+  "branch": "master",
+  "stars": 3,
+  "size": 13754,
+  "desc": "Enables the complete customization of faction pawn's gear"
+ },
+ {
+  "repo": "Canonov/Titular-Royalty",
+  "branch": "main",
+  "stars": 3,
+  "size": 51176,
+  "desc": "A mod for Rimworld aiming to add Royalty DLC titles to the player's faction for "
+ },
+ {
+  "repo": "Daria40K/Big-Little-Mod-Patch",
+  "branch": "main",
+  "stars": 3,
+  "size": 5858,
+  "desc": ""
+ },
+ {
+  "repo": "Chwiz/erw-weapon-pack",
+  "branch": "master",
+  "stars": 3,
+  "size": 16772,
+  "desc": "RimWorld Weapons Mod [1.3 - 1.6]"
+ },
+ {
+  "repo": "Axen-o7/Axen-s-Performance-Enhancements",
+  "branch": "main",
+  "stars": 3,
+  "size": 393,
+  "desc": ""
+ },
+ {
+  "repo": "realloon/PurePatcher",
+  "branch": "master",
+  "stars": 3,
+  "size": 4089,
+  "desc": "A library for structured assembly rewriting"
+ },
+ {
+  "repo": "sumghai/DefensiveMachineGunTurretPack",
+  "branch": "master",
+  "stars": 3,
+  "size": 2089,
+  "desc": "Security buildings mod for RimWorld, which adds a variety of manned and automate"
+ },
+ {
+  "repo": "KongMD-Steam/LifeSupport",
+  "branch": "master",
+  "stars": 2,
+  "size": 4088,
+  "desc": "A RimWorld mod that adds a life-saving building to the game"
+ },
+ {
+  "repo": "eebasso/Rimworld-Psychology-unofficial-v1.1-1.4",
+  "branch": "main",
+  "stars": 2,
+  "size": 18442,
+  "desc": "This is an unofficial update of The Word-Mule's Psychology mod for Rimworld. It'"
+ },
+ {
+  "repo": "rw-mod/Vee-decorating-Continue",
+  "branch": "main",
+  "stars": 2,
+  "size": 4365,
+  "desc": "Vee's decorating Continue"
+ },
+ {
+  "repo": "CaptainArbitrary/StuffableToolCabinets",
+  "branch": "main",
+  "stars": 2,
+  "size": 6993,
+  "desc": "Sick of that old green steel tool cabinet? Yeah, me too. Now you can make tool c"
+ },
+ {
+  "repo": "AmCh-Q/RimWorldMod_NeedBarOverflow",
+  "branch": "main",
+  "stars": 2,
+  "size": 635,
+  "desc": "Pawn's Need Bars are no longer clamped to 100%."
+ },
+ {
+  "repo": "frankwilco/CustomModsFolders",
+  "branch": "master",
+  "stars": 2,
+  "size": 1001,
+  "desc": "RimWorld: Allow loading mods from folders outside the default."
+ },
+ {
+  "repo": "SenjuWoo/RimWorldForge",
+  "branch": "main",
+  "stars": 2,
+  "size": 301,
+  "desc": "Local-first AI modding workbench for RimWorld 1.6: Def indexing (game + installe"
+ },
+ {
+  "repo": "Victor-King9/Rimworld-Mod-Helper",
+  "branch": "main",
+  "stars": 2,
+  "size": 43,
+  "desc": "Code snipets for Rimworld to help with mod devalopment"
+ },
+ {
+  "repo": "FalloutCollaborationProject/FCP-Caesars-Legion",
+  "branch": "main",
+  "stars": 2,
+  "size": 15008,
+  "desc": ""
+ },
+ {
+  "repo": "Bertaz/Quickerskill-Stonecutting",
+  "branch": "master",
+  "stars": 2,
+  "size": 1352,
+  "desc": "RimWorld mod | Makes skilled crafters create blocks more quickly. Also makes sto"
+ },
+ {
+  "repo": "Chunnyluny-RimWorld-Modding/RimWorldMod",
+  "branch": "master",
+  "stars": 2,
+  "size": 40,
+  "desc": "RimWorld mod template, you can use this repo as template for your first mod."
+ },
+ {
+  "repo": "pabloschwindt1-art/Convergence-Era-of-Cultivation",
+  "branch": "main",
+  "stars": 2,
+  "size": 42723,
+  "desc": "Xianxia / wuxia cultivation mod for RimWorld 1.6: spirit roots, realms, tribulat"
+ },
+ {
+  "repo": "ChrisF-127/ColonistBarAdjuster",
+  "branch": "master",
+  "stars": 2,
+  "size": 1082,
+  "desc": "A RimWorld mod with which the colonist bar can be customized. "
+ },
+ {
+  "repo": "HapiBodhi/WeebFaction",
+  "branch": "main",
+  "stars": 2,
+  "size": 4815,
+  "desc": "Weeb Faction mod for Rimworld 1.6"
+ },
+ {
+  "repo": "MrHydralisk/VNPE-Reimagined-Progression",
+  "branch": "main",
+  "stars": 2,
+  "size": 7802,
+  "desc": "Mod for Rimworld, that expanding Vanilla Nutrient Paste Expanded."
+ },
+ {
+  "repo": "SirRandoo/more-pause-events",
+  "branch": "master",
+  "stars": 2,
+  "size": 225,
+  "desc": "Changes some events in RimWorld so they pause the game."
+ },
+ {
+  "repo": "Alexis-Grimm/Un-Limited",
+  "branch": "main",
+  "stars": 2,
+  "size": 1014,
+  "desc": "A Rimworld mod that Un-Limits certain pawn stats."
+ },
+ {
+  "repo": "alattalatta/RimWorld-Infusion2",
+  "branch": "master",
+  "stars": 2,
+  "size": 779,
+  "desc": "https://github.com/alattalatta/Monoworld"
+ },
+ {
+  "repo": "HanabishiRecca/InWallCoolersAndVents",
+  "branch": "master",
+  "stars": 2,
+  "size": 108,
+  "desc": "In-wall coolers and vents (RimWorld mod)"
+ },
+ {
+  "repo": "miclux/BeerLover",
+  "branch": "main",
+  "stars": 2,
+  "size": 68394,
+  "desc": ""
+ },
+ {
+  "repo": "MrHydralisk/VOE-Additional-Outposts",
+  "branch": "master",
+  "stars": 2,
+  "size": 4127,
+  "desc": "Mod for Rimworld, that add few new outpost types to complement Vanilla Outposts "
+ },
+ {
+  "repo": "ilyvion/farming-hysteresis",
+  "branch": "main",
+  "stars": 2,
+  "size": 3490,
+  "desc": "Farming Hysteresis is a RimWorld mod that lets you automate enabling and disabli"
+ },
+ {
+  "repo": "SirMashedPotato/Mashed_Ashlands",
+  "branch": "main",
+  "stars": 2,
+  "size": 937434,
+  "desc": ""
+ },
+ {
+  "repo": "dagpunk/rimhistory",
+  "branch": "main",
+  "stars": 2,
+  "size": 9464,
+  "desc": "RimWorld game save data analyzer"
+ },
+ {
+  "repo": "MrFastZombie/RimworldHARPatch",
+  "branch": "master",
+  "stars": 2,
+  "size": 165,
+  "desc": "Harmony patch for Rimworld mod Humanoid Alien Races that caches the result of Ch"
+ },
+ {
+  "repo": "WVCSergkart/MoreMechanoidsWorkModes",
+  "branch": "main",
+  "stars": 2,
+  "size": 2218,
+  "desc": ""
+ },
+ {
+  "repo": "1579486875/GNH-LocalFixes",
+  "branch": "main",
+  "stars": 2,
+  "size": 3768,
+  "desc": "RimWorld 1.6 / 1.7 \u4fee\u590d\u8865\u4e01\u5408\u96c6\uff1a\u4e8c\u5341\u4e5d\u9879\u6700\u5c0f\u4fb5\u5165\u4fee\u590d\uff0c\u53ef\u6574\u4f53\u6216\u9010\u9879\u505c\u7528\uff08\u4ee3\u7801\u4fa7 24 \u9879\u53ef\u5f00\u5173\uff09\u3002\u4fee\u6389\u4e50\u5668\u5206\u7ec4\u810f\u6570\u636e\u6240\u81f4\u7684\u6bcf\u5e27 Invali"
+ },
+ {
+  "repo": "0Shard/Rimworld-Eternals-Mod",
+  "branch": "main",
+  "stars": 2,
+  "size": 6780,
+  "desc": "Biological immortality mod for RimWorld 1.6 \u2014 4-phase body part regrowth, nutrit"
+ },
+ {
+  "repo": "flabbet/-Rimworld-Mod-Emergency-Resources",
+  "branch": "master",
+  "stars": 2,
+  "size": 86,
+  "desc": "Emergency resources will save your colony in need. Just summon resource pods wit"
+ },
+ {
+  "repo": "ubergarm/RimWorld-KanbanStockpile",
+  "branch": "master",
+  "stars": 2,
+  "size": 863,
+  "desc": "RimWorld mod adding `Stack Refill Threshold` and `Similar Stack Limit` to stockp"
+ },
+ {
+  "repo": "pointfeev/StorageFilters",
+  "branch": "main",
+  "stars": 2,
+  "size": 164,
+  "desc": "Adds the ability to add extra advanced and configurable filters to storage areas"
+ },
+ {
+  "repo": "MrHydralisk/VOE-Power-Grid",
+  "branch": "master",
+  "stars": 2,
+  "size": 2514,
+  "desc": "Mod for Rimworld, that add few new Power Grid outpost types to complement Vanill"
+ },
+ {
+  "repo": "pointfeev/CompatUtils",
+  "branch": "main",
+  "stars": 2,
+  "size": 2186,
+  "desc": "Provides many common compatibility methods, anywhere from checking if another mo"
+ },
+ {
+  "repo": "dsp1207/rw-defensive-moats",
+  "branch": "master",
+  "stars": 2,
+  "size": 277,
+  "desc": "Defensive Moats mod for RimWorld 1.0"
+ },
+ {
+  "repo": "ilyvion/ilyvion-laboratory",
+  "branch": "main",
+  "stars": 2,
+  "size": 1844,
+  "desc": ""
+ },
+ {
+  "repo": "Mehni/Orbital-Trade-Transponder",
+  "branch": "master",
+  "stars": 2,
+  "size": 132,
+  "desc": "Call traders to your location with this newfangled doodad"
+ },
+ {
+  "repo": "patchware-dev/Rimworld-XML-Data-Extractor",
+  "branch": "main",
+  "stars": 2,
+  "size": 104,
+  "desc": "Small program to pull XML data from user specified tags and export as delimited "
+ },
+ {
+  "repo": "CaptainArbitrary/ManyJobs",
+  "branch": "main",
+  "stars": 2,
+  "size": 11956,
+  "desc": "Many Jobs improves the Work tab by creating new work types and rearranging how t"
+ },
+ {
+  "repo": "MaruMirai/M3AT",
+  "branch": "main",
+  "stars": 2,
+  "size": 395530,
+  "desc": "Animated 3D pawns for IsoRim Waylith (RimWorld 1.7): animations for movement, co"
+ },
+ {
+  "repo": "MrHydralisk/Complementary-Odyssey",
+  "branch": "main",
+  "stars": 2,
+  "size": 7454,
+  "desc": "This mod improve space-efficiency of things inside gravship and time consumption"
+ },
+ {
+  "repo": "notfood/RimWorld-Outfitted",
+  "branch": "master",
+  "stars": 2,
+  "size": 523,
+  "desc": "Outfit management"
+ },
+ {
+  "repo": "olligod/SimplyMoreFPS",
+  "branch": "main",
+  "stars": 2,
+  "size": 593,
+  "desc": "Unlimited pow... FPS! A RimWorld mod."
+ },
+ {
+  "repo": "sumghai/MousekinRace",
+  "branch": "main",
+  "stars": 2,
+  "size": 43276,
+  "desc": "Anthropomorphic mouse race and faction mod for RimWorld"
+ },
+ {
+  "repo": "AnthonyChenevier/BloodBank",
+  "branch": "master",
+  "stars": 2,
+  "size": 3333,
+  "desc": "Blood Bank mod for Rimworld"
+ },
+ {
+  "repo": "laskinss27-cmyk/rimworld-mod-translator",
+  "branch": "main",
+  "stars": 2,
+  "size": 225,
+  "desc": "Translate any RimWorld mod into any language in 5 minutes via Google Sheets \u2014 no"
+ },
+ {
+  "repo": "SirMashedPotato/Mashed_Bloodmoon",
+  "branch": "main",
+  "stars": 2,
+  "size": 33164,
+  "desc": ""
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "stars": 1,
+  "size": 5640,
+  "desc": "Patches to Rimworld and some mods that I use"
+ },
+ {
+  "repo": "Kangditandin/rimworld-ai-Chinese",
+  "branch": "main",
+  "stars": 1,
+  "size": 1758,
+  "desc": "RimWorld mobile Chinese translation / \u73af\u4e16\u754c\u624b\u673a\u7248\u6c49\u5316\u5305\uff0c\u8986\u76d6\u672c\u4f53\u4e0e\u5168\u90e8DLC\uff0c\u57fa\u4e8e\u6df1\u5c42AI\u7ffb\u8bd1\u8865\u5168\uff0c\u53ea\u65b0\u589e\u6587\u4ef6\u4e0d\u6539\u539f\u7248\uff0c"
+ },
+ {
+  "repo": "Shramkoweb/RimSense",
+  "branch": "main",
+  "stars": 1,
+  "size": 329,
+  "desc": "RimWorld mod: your SteelSeries RGB gear lights up only when the colony needs you"
+ },
+ {
+  "repo": "CHTechIndustries/Rimworld-Integrated",
+  "branch": "main",
+  "stars": 1,
+  "size": 123,
+  "desc": "A large mod adding new features to rimworld, as well as (hopefully) semelesly in"
+ },
+ {
+  "repo": "CaptainArbitrary/HugsLibQuickstart",
+  "branch": "main",
+  "stars": 1,
+  "size": 7589,
+  "desc": "The quickstart feature from HugsLib as a standalone mod"
+ },
+ {
+  "repo": "craftingmod/Rimworld-KRInput",
+  "branch": "main",
+  "stars": 1,
+  "size": 859,
+  "desc": "\ub9bc\uc6d4\ub4dc 1.7 Waylith \uc5d4\uc9c4\uc5d0\uc11c \ud55c\uae00 \uc785\ub825\uc744 \uace0\uce58\uae30"
+ },
+ {
+  "repo": "Hazzer/FishTraps",
+  "branch": "master",
+  "stars": 1,
+  "size": 2914,
+  "desc": "Mod for Rimworld"
+ },
+ {
+  "repo": "Gu-ZT/DubheTech",
+  "branch": "main",
+  "stars": 1,
+  "size": 862,
+  "desc": "RimWorld 1.6 Mod\u300c\u5929\u67a2\u79d1\u6280\u300d\uff1a\u63a5\u95ea\u6746\u5f15\u96f7\u3001\u8f93\u7535\u6746\u65e0\u7ebf\u4f9b\u7535\u4e0e\u78c1\u94c1\u77ff\u4ea7\u4e1a\u94fe"
+ },
+ {
+  "repo": "FalloutCollaborationProject/FCP-Plants",
+  "branch": "main",
+  "stars": 1,
+  "size": 3914,
+  "desc": ""
+ },
+ {
+  "repo": "ChrisF-127/CaravanMoodBuff",
+  "branch": "master",
+  "stars": 1,
+  "size": 867,
+  "desc": "RimWorld mod which adds adjustable mood buffs to caravans and caravan situations"
+ },
+ {
+  "repo": "kpqi5858/InsKey-RimWorldMods",
+  "branch": "master",
+  "stars": 1,
+  "size": 179,
+  "desc": "New repository for my rimworld mods"
+ },
+ {
+  "repo": "EMachad0/BetterPawnControl-ProgressionEducation-Patch",
+  "branch": "main",
+  "stars": 1,
+  "size": 389,
+  "desc": "RimWorld mod patching the incopatibilities between BetterPawnControl and Progres"
+ },
+ {
+  "repo": "vbardales/Rimworld-Shared-Joys-Plus",
+  "branch": "main",
+  "stars": 1,
+  "size": 4612,
+  "desc": "Extends Blues' Shared Joys to every kind of recreation, not just the ones tied t"
+ },
+ {
+  "repo": "Rickynewts/Xenotypes-Trader",
+  "branch": "main",
+  "stars": 1,
+  "size": 2012,
+  "desc": "Xenotypes Trader\u5411Rimworld\u589e\u52a0\u4e86\u4e00\u79cd\u65b0\u7684\u8f68\u9053\u8d38\u6613\u98de\u8239\u7c7b\u578b"
+ },
+ {
+  "repo": "StargateRaces/StargateRaces",
+  "branch": "master",
+  "stars": 1,
+  "size": 5020,
+  "desc": "Stargate mod for Rimworld"
+ },
+ {
+  "repo": "LinnielDW/Hotseat",
+  "branch": "master",
+  "stars": 1,
+  "size": 1712,
+  "desc": "A mod which dynamically changes your storyteller."
+ },
+ {
+  "repo": "Danimineiro/BundleOfTraits",
+  "branch": "master",
+  "stars": 1,
+  "size": 1710,
+  "desc": "A Rimworld Mod that adds new traits"
+ },
+ {
+  "repo": "FalloutCollaborationProject/FCP-Enclave",
+  "branch": "main",
+  "stars": 1,
+  "size": 4176,
+  "desc": ""
+ },
+ {
+  "repo": "tzverg/escp_trolls_ru",
+  "branch": "develop",
+  "stars": 1,
+  "size": 345,
+  "desc": "\u042d\u0442\u043e \u043f\u0435\u0440\u0435\u0432\u043e\u0434 \u043c\u043e\u0434\u0438\u0444\u0438\u043a\u0430\u0446\u0438\u0438 \u0434\u043b\u044f \u0438\u0433\u0440\u044b RImWorld. "
+ },
+ {
+  "repo": "Caaz/rimworld-typhon",
+  "branch": "main",
+  "stars": 1,
+  "size": 11528,
+  "desc": "A Rimworld mod that aims to add the Typhon aliens from the game Prey (2017)"
+ },
+ {
+  "repo": "denerose/Muffaloaf",
+  "branch": "main",
+  "stars": 1,
+  "size": 245,
+  "desc": "RimWorld mod adding new animal with assoc fabric and eggs"
+ },
+ {
+  "repo": "ImJustJoshin/Mechanite-Persona-Traits",
+  "branch": "master",
+  "stars": 1,
+  "size": 2194,
+  "desc": "This is the GitHub mod repository for Mechanite Persona Traits, the wholesome un"
+ },
+ {
+  "repo": "mrbabilo/RadiusUIInspectorPlus",
+  "branch": "main",
+  "stars": 1,
+  "size": 901,
+  "desc": "RimWorld 1.6 mod \u2013 Radius UI Inspector fork with RimKeeper storage tools merged "
+ },
+ {
+  "repo": "scuba156/WithoutSteam",
+  "branch": "master",
+  "stars": 1,
+  "size": 1842,
+  "desc": "A RimWorld Mod - Removes the warning when loading RimWorld without steam running"
+ },
+ {
+  "repo": "Carnagion/DIYHumans",
+  "branch": "main",
+  "stars": 1,
+  "size": 112,
+  "desc": "A RimWorld mod, DIY Humans adds the ability to \"create\" new humans from scratch "
+ },
+ {
+  "repo": "feldoh/Chromatic-Sensitivity",
+  "branch": "master",
+  "stars": 1,
+  "size": 7317,
+  "desc": "Rimworld Mod for making pawns more affected by the colours arround them"
+ },
+ {
+  "repo": "Xevion/RimWorld-Hydroponics-Expanded",
+  "branch": "master",
+  "stars": 1,
+  "size": 2530,
+  "desc": "A RimWorld mod extending and advancing the types of hydroponics available to you"
+ },
+ {
+  "repo": "ChrisF-127/HealerMechSerumChoice",
+  "branch": "master",
+  "stars": 1,
+  "size": 966,
+  "desc": "RimWorld mod which allows you to chose which health condition to heal when using"
+ },
+ {
+  "repo": "tzverg/thrumboian_race_forked",
+  "branch": "develop",
+  "stars": 1,
+  "size": 2314,
+  "desc": "This is a forked rimworld modification from Naharri author. Parent link: https:/"
+ },
+ {
+  "repo": "tzverg/morrowrim_ashlander_xenotype_ru",
+  "branch": "develop",
+  "stars": 1,
+  "size": 132,
+  "desc": "\u042d\u0442\u043e \u043f\u0435\u0440\u0435\u0432\u043e\u0434 \u043c\u043e\u0434\u0438\u0444\u0438\u043a\u0430\u0446\u0438\u0438 \u0434\u043b\u044f \u0438\u0433\u0440\u044b RImWorld."
+ },
+ {
+  "repo": "Tw1stedGene/colony-code",
+  "branch": "main",
+  "stars": 1,
+  "size": 5043,
+  "desc": "Your coding agents, living in your RimWorld colony. RimWorld mod (1.6 + 1.7) for"
+ },
+ {
+  "repo": "SirMashedPotato/ESCP-Bosmer",
+  "branch": "main",
+  "stars": 1,
+  "size": 5316,
+  "desc": "Bosmer race and factions for RimWorld. Now part of the ESCP."
+ },
+ {
+  "repo": "FalloutCollaborationProject/FCP-Energy-Weapons",
+  "branch": "main",
+  "stars": 1,
+  "size": 1870,
+  "desc": ""
+ },
+ {
+  "repo": "iLtanaka/RimTouch",
+  "branch": "main",
+  "stars": 1,
+  "size": 2028,
+  "desc": "Adds an experimental direct touch input layer for RimWorld: touch tap repair, on"
+ },
+ {
+  "repo": "panzmoravylab/RIMWORLD-STARGATE-Parallel-Gates",
+  "branch": "main",
+  "stars": 1,
+  "size": 21671,
+  "desc": "STARGATE Parallel Gates is a RimWorld mod that adds Stargate-inspired parallel g"
+ },
+ {
+  "repo": "aspctt/planetsmith",
+  "branch": "main",
+  "stars": 1,
+  "size": 2636,
+  "desc": "Believable climates for RimWorld planets: rain shadows, monsoons, coastal desert"
+ },
+ {
+  "repo": "TabbyMackerel/RatkinRaceHSK-Expended",
+  "branch": "main",
+  "stars": 1,
+  "size": 17324,
+  "desc": "An add-on mod exclusively for HSK that adds content from the Ratkin race mode in"
+ },
+ {
+  "repo": "tzverg/future_metal_ru",
+  "branch": "develop",
+  "stars": 1,
+  "size": 627,
+  "desc": "\u0414\u043e\u0431\u0430\u0432\u043b\u044f\u0435\u0442 \u0440\u0430\u0437\u043b\u0438\u0447\u043d\u044b\u0435 \u0442\u0438\u043f\u044b \u0438\u043d\u0442\u0435\u0440\u0435\u0441\u043d\u044b\u0445 \u0444\u0443\u0442\u0443\u0440\u0438\u0441\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0445 \u0440\u0443\u0434 \u0434\u043b\u044f \u0433\u0435\u043d\u0435\u0440\u0430\u0446\u0438\u0438 \u043a\u0430\u0440\u0442."
+ },
+ {
+  "repo": "faeldray/WheresTheGravel",
+  "branch": "master",
+  "stars": 1,
+  "size": 2812,
+  "desc": "A RimWorld mod that changes the gravel texture"
+ },
+ {
+  "repo": "TapravKerlc/Petthemall",
+  "branch": "master",
+  "stars": 1,
+  "size": 199,
+  "desc": "Rimworld mod that allows petting domesticated animals."
+ },
+ {
+  "repo": "Canonov/Everyone-Can-Work",
+  "branch": "main",
+  "stars": 1,
+  "size": 1315,
+  "desc": "RimWorld mod that removes age restrictions on all work types."
+ },
+ {
+  "repo": "vbardales/Rimworld-Entity-Gazing",
+  "branch": "main",
+  "stars": 1,
+  "size": 54525,
+  "desc": "Colonists can go and look at the horrors you keep chained up, as recreation."
+ },
+ {
+  "repo": "tzverg/sd_bridges_continued_ru",
+  "branch": "develop",
+  "stars": 1,
+  "size": 546,
+  "desc": "\u042d\u0442\u043e \u043f\u0435\u0440\u0435\u0432\u043e\u0434 \u043d\u0430 \u0440\u0443\u0441\u0441\u043a\u0438\u0439 \u044f\u0437\u044b\u043a \u043c\u043e\u0434\u0438\u0444\u0438\u043a\u0430\u0446\u0438\u0438 \u043f\u043e\u0434 \u043d\u0430\u0437\u0432\u0430\u043d\u0438\u0435\u043c [sd] Bridges (Continued) \u043e"
+ },
+ {
+  "repo": "sh1avage/RimVisionPerfPatch",
+  "branch": "main",
+  "stars": 1,
+  "size": 1049,
+  "desc": "Unofficial performance patch for RimVision (first-person 3D, RimWorld 1.6) \u00b7 \u041d\u0435\u043e"
+ },
+ {
+  "repo": "Mythos/Rimworld-Crafted-Mutants",
+  "branch": "develop",
+  "stars": 1,
+  "size": 541,
+  "desc": ""
+ },
+ {
+  "repo": "FalloutCollaborationProject/FCP-Ballistic-Weapons",
+  "branch": "main",
+  "stars": 1,
+  "size": 2027,
+  "desc": ""
+ },
+ {
+  "repo": "1579486875/NudityMattersMoreOpinions-CN",
+  "branch": "main",
+  "stars": 1,
+  "size": 26012,
+  "desc": "RimWorld 1.6 / 1.7\u300c\u88f8\u4f53\u8bc4\u4ef7\u66f4\u591a\u770b\u6cd5\u300d\u5b8c\u6574\u7b80\u4f53\u4e2d\u6587\u6c49\u5316\uff1a138,645 \u6761\u8bd1\u6587\uff0c\u8986\u76d6 1.7 \u5408\u5e76\u7248 [OWL] NMM Combined E"
+ },
+ {
+  "repo": "SirMashedPotato/ESCP-Altmer",
+  "branch": "main",
+  "stars": 1,
+  "size": 3443,
+  "desc": "Altmer race for RimWorld 1.3. Now part of the ESCP."
+ },
+ {
+  "repo": "FelipheMP/rimpy_usegpu_fix",
+  "branch": "master",
+  "stars": 1,
+  "size": 26,
+  "desc": "Makes RimPy Mod Manager use dedicated GPU for converting .png images to .dds fil"
+ },
+ {
+  "repo": "cram0/Darkness-Revamp-A13-",
+  "branch": "master",
+  "stars": 1,
+  "size": 7,
+  "desc": "(OUTDATED) Darkess Revamp mod for Rimworld [A13]"
+ },
+ {
+  "repo": "SirMashedPotato/ESCP-Falmer",
+  "branch": "main",
+  "stars": 1,
+  "size": 3925,
+  "desc": "Falmer race and factions updated for RimWorld Now part of the ESCP. Not the trog"
+ },
+ {
+  "repo": "WVCSergkart/WVC_QualityOfLife",
+  "branch": "main",
+  "stars": 1,
+  "size": 336,
+  "desc": ""
+ },
+ {
+  "repo": "Rickynewts/Wetware-BandWidthCasket",
+  "branch": "main",
+  "stars": 1,
+  "size": 1444,
+  "desc": "C#Rimworld Mod"
+ },
+ {
+  "repo": "RimWorld-RimMind-Mod/RimWorld-RimMind-Mod-Bridge-RimTalk",
+  "branch": "main",
+  "stars": 1,
+  "size": 860,
+  "desc": "Coordination & mutual exclusion layer between RimMind and RimTalk mod"
+ },
+ {
+  "repo": "tzverg/project_scuttlemantium",
+  "branch": "develop",
+  "stars": 1,
+  "size": 196,
+  "desc": "\u042d\u0442\u043e \u043c\u043e\u0434\u0438\u0444\u0438\u043a\u0430\u0446\u0438\u044f \u0434\u043b\u044f \u0438\u0433\u0440\u044b RImWorld. "
+ },
+ {
+  "repo": "kt-nyx/wake-up",
+  "branch": "main",
+  "stars": 1,
+  "size": 3702,
+  "desc": "Wake-Up: RimWorld Loading Optimizations"
+ },
+ {
+  "repo": "khaiku/SharedJoys",
+  "branch": "main",
+  "stars": 1,
+  "size": 10577,
+  "desc": "Rimworld Mod for Shared Joy Activities"
+ },
+ {
+  "repo": "FalloutCollaborationProject/FCP-Ghouls",
+  "branch": "main",
+  "stars": 1,
+  "size": 4045,
+  "desc": ""
+ },
+ {
+  "repo": "Hiteke/RimworldSteam",
+  "branch": "main",
+  "stars": 1,
+  "size": 84,
+  "desc": "Adds steam support to the GOG version"
+ },
+ {
+  "repo": "EMachad0/VanillaFactionsExpanded-Classical-NoAutoResearch",
+  "branch": "main",
+  "stars": 1,
+  "size": 143,
+  "desc": "Adds a setting to disable the automatic research unlocks from Vanilla Factions E"
+ },
+ {
+  "repo": "MadaraUchiha/Reminders",
+  "branch": "master",
+  "stars": 1,
+  "size": 1438,
+  "desc": "RimWorld Reminder Mod"
+ },
+ {
+  "repo": "delvr/MiningTech",
+  "branch": "master",
+  "stars": 1,
+  "size": 37,
+  "desc": "A mod for RimWorld that forbids mining until the relevant technology is research"
+ },
+ {
+  "repo": "jeremy-miller/rimworld-plague-gun",
+  "branch": "main",
+  "stars": 1,
+  "size": 209,
+  "desc": "Plague gun mod for RimWorld"
+ },
+ {
+  "repo": "oldmanwhistler/OMWTheSamhaphage",
+  "branch": "main",
+  "stars": 1,
+  "size": 163500,
+  "desc": "Every corpse is a new friend."
+ },
+ {
+  "repo": "ZzZombo/RimWorld-GunMagazines",
+  "branch": "master",
+  "stars": 1,
+  "size": 786,
+  "desc": ""
+ },
+ {
+  "repo": "tzverg/caveworld_flora_unleashed_ru",
+  "branch": "main",
+  "stars": 1,
+  "size": 3661,
+  "desc": "\u042d\u0442\u043e \u043f\u0435\u0440\u0435\u0432\u043e\u0434 \u043c\u043e\u0434\u0438\u0444\u0438\u043a\u0430\u0446\u0438\u0438 \u0434\u043b\u044f \u0438\u0433\u0440\u044b RImWorld."
+ },
+ {
+  "repo": "HapiBodhi/Coom",
+  "branch": "main",
+  "stars": 1,
+  "size": 452,
+  "desc": "Adds coom, a mythical new substance from the majestic coomalope"
+ },
+ {
+  "repo": "DJcri/Despicable",
+  "branch": "main",
+  "stars": 1,
+  "size": 28084,
+  "desc": "A modular RimWorld 1.6 mod suite with face parts, facial animation, Hero Karma, "
+ },
+ {
+  "repo": "ilyvion/realistic-orbital-trade",
+  "branch": "main",
+  "stars": 1,
+  "size": 3488,
+  "desc": "Realistic Orbital Trade is a RimWorld mod that makes orbital trading somewhat mo"
+ },
+ {
+  "repo": "RimWorks/rimworld-logging-framework",
+  "branch": "main",
+  "stars": 1,
+  "size": 4762,
+  "desc": "RimWorld log viewer and bug report sharing. Structured logging with channels, le"
+ },
+ {
+  "repo": "kolop049/Shelf-Limiter",
+  "branch": "main",
+  "stars": 1,
+  "size": 100,
+  "desc": "A lightweight RimWorld 1.6 mod that adds configurable per-resource limits to van"
+ },
+ {
+  "repo": "Mythos/RimWorld-Extended-Human-Body-Simulation",
+  "branch": "develop",
+  "stars": 1,
+  "size": 150,
+  "desc": ""
+ },
+ {
+  "repo": "nnieman/more-graphs",
+  "branch": "master",
+  "stars": 1,
+  "size": 98,
+  "desc": "A mod for the Game RimWorld which adds additional historical graphs."
+ },
+ {
+  "repo": "AmCh-Q/RimWorldMod_MoreSleepAccelerators",
+  "branch": "main",
+  "stars": 1,
+  "size": 758,
+  "desc": "Adds three new types of sleep accelerators."
+ },
+ {
+  "repo": "Goji-2337/StagzMerfolk",
+  "branch": "master",
+  "stars": 1,
+  "size": 7821,
+  "desc": "This mod adds two merfolk inspired xenotypes. Inspired by tales of mermaids and "
+ },
+ {
+  "repo": "Aussiemon/Rimworld-HivePriority",
+  "branch": "master",
+  "stars": 1,
+  "size": 21,
+  "desc": "A mod to increase the frequency of insect hive repair checks."
+ },
+ {
+  "repo": "BetterRimworlds/stargate.zpf.io",
+  "branch": "trunk",
+  "stars": 1,
+  "size": 193,
+  "desc": "An actual intergalactic Stargate network!"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "stars": 1,
+  "size": 8433,
+  "desc": "I CANNOT BEE-LIEVE IT!!"
+ },
+ {
+  "repo": "OrionFive/Faction-Discovery",
+  "branch": "master",
+  "stars": 1,
+  "size": 4388,
+  "desc": "For issues / bug reports / etc. please go here:"
+ },
+ {
+  "repo": "tzverg/morrowrim_ashlander_yurts_ru",
+  "branch": "develop",
+  "stars": 1,
+  "size": 773,
+  "desc": "\u042d\u0442\u043e \u043f\u0435\u0440\u0435\u0432\u043e\u0434 \u043c\u043e\u0434\u0438\u0444\u0438\u043a\u0430\u0446\u0438\u0438 \u0434\u043b\u044f \u0438\u0433\u0440\u044b RImWorld."
+ },
+ {
+  "repo": "bbradson/Oversized-Apparel-Framework",
+  "branch": "main",
+  "stars": 1,
+  "size": 642,
+  "desc": "Enables custom apparel sizes and offsets in Rimworld"
+ },
+ {
+  "repo": "leandroth45-afk/VGE_MechanoidCrew",
+  "branch": "main",
+  "stars": 1,
+  "size": 350,
+  "desc": "A RimWorld mod that lets colony mechanoids work the gravship launch ritual from "
+ },
+ {
+  "repo": "jbax-and-his-ai-pals/012-rimworld-mod",
+  "branch": "main",
+  "stars": 1,
+  "size": 931,
+  "desc": "Site-44: procedurally generated, explorable ruined complexes for RimWorld 1.6 (o"
+ },
+ {
+  "repo": "Carnagion/ImprovedInsectoids",
+  "branch": "main",
+  "stars": 1,
+  "size": 1452,
+  "desc": "A RimWorld mod, Improved Insectoids makes it possible (and viable!) to tame and "
+ },
+ {
+  "repo": "nattakit-h/rimworld-renamepawns",
+  "branch": "master",
+  "stars": 1,
+  "size": 594,
+  "desc": "A simple RimWorld mod that will let you change your pawn's name."
+ },
+ {
+  "repo": "ChrisF-127/YayosCombatAddon",
+  "branch": "master",
+  "stars": 1,
+  "size": 3754,
+  "desc": "Addon to Yayo's Combat 3"
+ },
+ {
+  "repo": "sam-hunt/UniqueWeaponsUnbound",
+  "branch": "main",
+  "stars": 1,
+  "size": 12359,
+  "desc": "A Rimworld mod expanding accessibility of the Odyssey DLC's Unique Weapons syste"
+ },
+ {
+  "repo": "SirMashedPotato/ESCP-Orsimer",
+  "branch": "main",
+  "stars": 1,
+  "size": 11248,
+  "desc": "Orsimer race for RimWorld. Now part of the ESCP."
+ },
+ {
+  "repo": "TheTiscks/ReinforcedWalls_Renewed",
+  "branch": "main",
+  "stars": 1,
+  "size": 5539,
+  "desc": "Reinforced Walls Renewed \u2014 a Rimworld mod"
+ },
+ {
+  "repo": "AIRsLight/ClashOfRim",
+  "branch": "main",
+  "stars": 1,
+  "size": 14672,
+  "desc": "Rimworld Multiplayer Server and Client mod"
+ },
+ {
+  "repo": "Xevion/RimWorld-HydroponicsGrowMore",
+  "branch": "master",
+  "stars": 1,
+  "size": 1613,
+  "desc": "A patch mod for RimWorld to allow hydroponics to grow more crops"
+ },
+ {
+  "repo": "bodil/AnimalBiosculpter",
+  "branch": "master",
+  "stars": 1,
+  "size": 372,
+  "desc": "Rimworld mod to let animals use biosculpter pods"
+ },
+ {
+  "repo": "Rickynewts/Genes-Engineering-Custom-Genes-Exporter-Tool",
+  "branch": "main",
+  "stars": 1,
+  "size": 1099,
+  "desc": "Rimworld \u81ea\u5b9a\u4e49\u57fa\u56e0\u5bfc\u51fa\u5668"
+ },
+ {
+  "repo": "Weilbyte/NoPowerWires",
+  "branch": "main",
+  "stars": 1,
+  "size": 367,
+  "desc": "RimWorld mod for hiding the little power connection wires."
+ },
+ {
+  "repo": "feldoh/ScariaContaminationPatch",
+  "branch": "main",
+  "stars": 1,
+  "size": 1051,
+  "desc": "Makes Scaria targets not target other Scaria target"
+ },
+ {
+  "repo": "tzverg/thrumboian_race_ru",
+  "branch": "develop",
+  "stars": 1,
+  "size": 430,
+  "desc": "\u042d\u0442\u043e \u043f\u0435\u0440\u0435\u0432\u043e\u0434 \u043c\u043e\u0434\u0438\u0444\u0438\u043a\u0430\u0446\u0438\u0438 \u0434\u043b\u044f \u0438\u0433\u0440\u044b RImWorld."
+ },
+ {
+  "repo": "sumghai/RimNGE",
+  "branch": "master",
+  "stars": 1,
+  "size": 1997,
+  "desc": "Cosmetic mod for RimWorld, which adds eight iconic hairstyles from the Neon Gene"
+ },
+ {
+  "repo": "anto18671/astraltech",
+  "branch": "main",
+  "stars": 1,
+  "size": 4723,
+  "desc": "Astraltech Bionic Implants is an ambitious RimWorld mod that introduces a new ti"
+ },
+ {
+  "repo": "Turnovus/race_skellin",
+  "branch": "master",
+  "stars": 0,
+  "size": 199,
+  "desc": "A race mod for RimWorld, using Humanoid Alien Races."
+ },
+ {
+  "repo": "UntouchedWagons/DisgustingNutrientPasteMealsToChemfuel",
+  "branch": "master",
+  "stars": 0,
+  "size": 31,
+  "desc": ""
+ },
+ {
+  "repo": "MasterOfGrey/ATR-Extra-Frames",
+  "branch": "main",
+  "stars": 0,
+  "size": 444,
+  "desc": "Submod for Android Tiers Reforged"
+ },
+ {
+  "repo": "Doomster14/CommonSenseExpansion",
+  "branch": "main",
+  "stars": 0,
+  "size": 28,
+  "desc": "Common Sense Expansion mod for RimWorld."
+ },
+ {
+  "repo": "Kowkodivka/RimWorldModTemplate",
+  "branch": "master",
+  "stars": 0,
+  "size": 16,
+  "desc": "RimWorld mod template"
+ },
+ {
+  "repo": "ctrl256/IHateTables",
+  "branch": "main",
+  "stars": 0,
+  "size": 69,
+  "desc": "No more Ate without table: -3. Ever."
+ },
+ {
+  "repo": "vbardales/Rimworld-Zombieland-Christmas-Hats-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 98,
+  "desc": "RimWorld 1.6 mod"
+ },
+ {
+  "repo": "ukranianpulexirritans204/Harpa",
+  "branch": "main",
+  "stars": 0,
+  "size": 10026,
+  "desc": "Compile messy AI drafts, KaTeX formulas, and diagrams into polished A4 research "
+ },
+ {
+  "repo": "mmy420/RimTalk-ExpandMemory-OpenCodeGoFix",
+  "branch": "main",
+  "stars": 0,
+  "size": 28,
+  "desc": "RimTalk \u8bb0\u5fc6\u62d3\u5c55\uff08RimTalk-ExpandMemory\uff09\u7684\u975e\u5b98\u65b9\u8865\u4e01\uff1a\u4fee\u590d OpenCode Go \u7f3a\u5c11 x-opencode-session \u5bfc\u81f4"
+ },
+ {
+  "repo": "LumiDust/TurboTick",
+  "branch": "main",
+  "stars": 0,
+  "size": 2118,
+  "desc": "Independent RimWorld 1.7 multiplayer project with a dedicated server. Early prot"
+ },
+ {
+  "repo": "actowery/FavoriteColorDropper",
+  "branch": "main",
+  "stars": 0,
+  "size": 1948,
+  "desc": "RimWorld mod: sample a pawn's favorite or ideoligion color with the vanilla eyed"
+ },
+ {
+  "repo": "vbardales/Rimworld-Shallow-Water-Floor",
+  "branch": "main",
+  "stars": 0,
+  "size": 6552,
+  "desc": "Shallow water you can lay down like a floor."
+ },
+ {
+  "repo": "vbardales/Rimworld-Geniuses-Craft-Fast-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 14370,
+  "desc": "Update of Buitrago's GeniusesCraftFast [1.3] to RimWorld latest version."
+ },
+ {
+  "repo": "vbardales/Rimworld-Ancient-Buildings-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 42853,
+  "desc": "Six buildings in the style of the ruins the world is already full of. Published "
+ },
+ {
+  "repo": "AbelMGitH/STALKER-Custom-Gauss-Rifle",
+  "branch": "main",
+  "stars": 0,
+  "size": 1422,
+  "desc": ""
+ },
+ {
+  "repo": "Daria40K/Persona-Bond-Patch-for-USCM-Core",
+  "branch": "main",
+  "stars": 0,
+  "size": 362,
+  "desc": "Persona Bond Patch for USCM - Core"
+ },
+ {
+  "repo": "pointfeev/DynamicMessages",
+  "branch": "main",
+  "stars": 0,
+  "size": 8,
+  "desc": "RimWorld mod - source files only"
+ },
+ {
+  "repo": "fl-modding/rimworld-MausoleumsTombsGraves",
+  "branch": "main",
+  "stars": 0,
+  "size": 2805,
+  "desc": "A final resting place for pawns and animals. Colonists can visit these to gain m"
+ },
+ {
+  "repo": "Codingale/BuryBones",
+  "branch": "main",
+  "stars": 0,
+  "size": 899,
+  "desc": "A simple mod to bury desiccated corpses in shallow graves."
+ },
+ {
+  "repo": "MasterOfGrey/ATR-MUFF-Reforged",
+  "branch": "main",
+  "stars": 0,
+  "size": 294,
+  "desc": "Submod for Android Tiers Reforged"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "stars": 0,
+  "size": 32125,
+  "desc": "[EARLY ALPHA] user content modification for Rimworld which adds a Xenotype for t"
+ },
+ {
+  "repo": "sam-hunt/BionicThumbGuild",
+  "branch": "main",
+  "stars": 0,
+  "size": 792,
+  "desc": "A RimWorld mod adding the Bionic Thumb\u2122"
+ },
+ {
+  "repo": "AW-Koi/JanitorsCloset",
+  "branch": "main",
+  "stars": 0,
+  "size": 188561,
+  "desc": "Janitor's Closet is a RimWorld mod that turns cleaning into a profession"
+ },
+ {
+  "repo": "vbardales/Rimworld-Steves-Animals-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 11082,
+  "desc": "RimWorld 1.6 mod"
+ },
+ {
+  "repo": "RimWorld-RimMind-Mod/RimWorld-RimMind-Mod-Bridge-RimChat",
+  "branch": "main",
+  "stars": 0,
+  "size": 903,
+  "desc": "Coordination & mutual exclusion layer between RimMind and RimChat mod"
+ },
+ {
+  "repo": "vbardales/Rimworld-Dust-Bunnies-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 49062,
+  "desc": "Sweep dust off the floor, pile up a hundred of it, and craft yourself a live dus"
+ },
+ {
+  "repo": "TheMikeste1/BioTech",
+  "branch": "master",
+  "stars": 0,
+  "size": 2406,
+  "desc": ""
+ },
+ {
+  "repo": "AbelMGitH/Ruger-Mini",
+  "branch": "main",
+  "stars": 0,
+  "size": 2513,
+  "desc": ""
+ },
+ {
+  "repo": "AbelMGitH/RIMATWAR-Soviet-SMGs",
+  "branch": "main",
+  "stars": 0,
+  "size": 3485,
+  "desc": ""
+ },
+ {
+  "repo": "Daria40K/Persona-Bond-Patch-for-FCP-Plasma",
+  "branch": "main",
+  "stars": 0,
+  "size": 124,
+  "desc": "Persona Bond Patch for FCP Plasma Weapons Pack!"
+ },
+ {
+  "repo": "chronomicron/Emphorium",
+  "branch": "master",
+  "stars": 0,
+  "size": 44,
+  "desc": "Rimworld game mod"
+ },
+ {
+  "repo": "stotzem/FactionVOIDGerman",
+  "branch": "main",
+  "stars": 0,
+  "size": 1178,
+  "desc": "German translation of [RH2] Faction: V.O.I.D."
+ },
+ {
+  "repo": "UntouchedWagons/ExpandedFloorsSupportForCuprosStones",
+  "branch": "main",
+  "stars": 0,
+  "size": 720,
+  "desc": "Adds support for Cupro's Stones to [WD] Expanded Floors"
+ },
+ {
+  "repo": "Allvoid/HemogenGeneratorGene",
+  "branch": "master",
+  "stars": 0,
+  "size": 17,
+  "desc": "Adds a new xenogene that produces +7 hemogen per day for the carrier, up to the "
+ },
+ {
+  "repo": "LynnChrysteiin/military-aid-scaling",
+  "branch": "main",
+  "stars": 0,
+  "size": 1284,
+  "desc": "\u624b\u52a8\u547c\u53eb\u7684\u53cb\u519b\u652f\u63f4\u89c4\u6a21\u7b49\u6bd4\u5339\u914d\u5f53\u524d\u96be\u5ea6\u7684\u88ad\u51fb\u89c4\u6a21\uff0c\u6216\u76f4\u63a5\u56fa\u5b9a\u81f3\u539f\u7248\u7684\u82e5\u5e72\u500d\uff0c\u5e76\u652f\u6301\u81ea\u5b9a\u4e49\u7f29\u653e\u56e0\u5b50\u3002\u672cMod\u53ef\u4e0e\u201c\u7cbe\u82f1\u5316\u88ad\u51fb\u201d\u3001\u201c\u89e3\u9501\u88ad\u51fb\u89c4\u6a21\u4e0a\u9650\u201d\u3001\u201c\u663e\u793a\u88ad\u51fb\u70b9"
+ },
+ {
+  "repo": "HunYuan2333/Phinix-Rework",
+  "branch": "main",
+  "stars": 0,
+  "size": 11459,
+  "desc": ""
+ },
+ {
+  "repo": "vbardales/Rimworld-Nelim-Tech-Level-Fixes",
+  "branch": "main",
+  "stars": 0,
+  "size": 11866,
+  "desc": "Rewrites the tech level of items across many mods, one patch file per source mod"
+ },
+ {
+  "repo": "Dragonissa/Optimization-Leathers---C-Edition---Continued",
+  "branch": "main",
+  "stars": 0,
+  "size": 1160,
+  "desc": ""
+ },
+ {
+  "repo": "NightKosh/BrainShock",
+  "branch": "master",
+  "stars": 0,
+  "size": 444,
+  "desc": ""
+ },
+ {
+  "repo": "DPain/rim-wealth-tracker",
+  "branch": "master",
+  "stars": 0,
+  "size": 1042,
+  "desc": "Tracks your world's wealth status via a Rimworld mod and displays the ranks on a"
+ },
+ {
+  "repo": "ChrisF-127/BPaNSResize",
+  "branch": "master",
+  "stars": 0,
+  "size": 1141,
+  "desc": "RimWorld mod for resizing Biosculpter Pod & Neural Supercharger"
+ },
+ {
+  "repo": "JiaRG/RestartRimWorld",
+  "branch": "main",
+  "stars": 0,
+  "size": 454,
+  "desc": "A simple widget to restart RimWorld. Used in debug mode."
+ },
+ {
+  "repo": "JoyfulReaper/BetterTradeColors",
+  "branch": "main",
+  "stars": 0,
+  "size": 359,
+  "desc": "RimWorld UI mod that color-codes trade items by quality, durability, and conditi"
+ },
+ {
+  "repo": "SnatMTE/RimWorld-Mods",
+  "branch": "main",
+  "stars": 0,
+  "size": 240,
+  "desc": "Seven self-contained RimWorld mods: C#/Harmony patches for the Biotech mechanoid"
+ },
+ {
+  "repo": "Allvoid/DoubleAmputateLegs",
+  "branch": "master",
+  "stars": 0,
+  "size": 9,
+  "desc": "Adds one surgery: amputate both legs in one operation. Built for RimWorld 1.6."
+ },
+ {
+  "repo": "lenghuan94-lab/RatkinTableManners",
+  "branch": "main",
+  "stars": 0,
+  "size": 831,
+  "desc": "\u9f20\u65cf\u7ad9\u5728\u6905\u5b50\u5403\u996d\u591f\u4e0d\u5230\u684c\u5b50\u5fc3\u60c5-3 / Ratkin Table Manners \u2014 dining memories and social flavour fo"
+ },
+ {
+  "repo": "dermac217-sketch/BulgurMillet",
+  "branch": "main",
+  "stars": 0,
+  "size": 295,
+  "desc": "AI-made joke mod for RimWorld 1.6, CC0"
+ },
+ {
+  "repo": "vbardales/Rimworld-RimScent-Extended-Everyday-Life-Expansion",
+  "branch": "main",
+  "stars": 0,
+  "size": 13748,
+  "desc": "The domestic layer. Every cooking station in the game and in your mods smells of"
+ },
+ {
+  "repo": "vbardales/Rimworld-Malay-Themed-Expansion-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 10079,
+  "desc": "Repairs Malay Themed Expansion by Shanaki97 so it loads on RimWorld latest versi"
+ },
+ {
+  "repo": "NobleKnightRespect/Rimworld-Latest-Version-2026",
+  "branch": "main",
+  "stars": 0,
+  "size": 1763,
+  "desc": "Rimworld Repack Survival Sandbox Base Builder Rpg 2026 Pc Epic Steam"
+ },
+ {
+  "repo": "kpqi5858/Prioritize",
+  "branch": "master",
+  "stars": 0,
+  "size": 19,
+  "desc": "RimWorld mod that allows you to prioritize construct, sow, etc.."
+ },
+ {
+  "repo": "ChrisF-127/CleaningLimbs",
+  "branch": "master",
+  "stars": 0,
+  "size": 1071,
+  "desc": "RimWorld mod which adds specialized cleaning limbs to the game."
+ },
+ {
+  "repo": "denerose/GlowRose",
+  "branch": "master",
+  "stars": 0,
+  "size": 10703,
+  "desc": "RimWorld mod adding various pretty glowing plants"
+ },
+ {
+  "repo": "lambui/Rimworld_InwallShelf",
+  "branch": "master",
+  "stars": 0,
+  "size": 807,
+  "desc": "Rimworld mod: inwall shelf. Allow colonist to build an inwall shelf."
+ },
+ {
+  "repo": "uncleshvya/rimworld-mod-12plus",
+  "branch": "master",
+  "stars": 0,
+  "size": 47783,
+  "desc": "Simple xml mod turns off the most hardcore aspects in order to allow 12+ aged ch"
+ },
+ {
+  "repo": "EmmanuelMess/Mates-Mod",
+  "branch": "master",
+  "stars": 0,
+  "size": 257,
+  "desc": "Add mates to Rimworld"
+ },
+ {
+  "repo": "Daria40K/Persona-Bond-Patch-for-Kits-VFE-Weapons",
+  "branch": "main",
+  "stars": 0,
+  "size": 302,
+  "desc": "Persona Bond Patch for Kit's VFE Weapons"
+ },
+ {
+  "repo": "Daria40K/Persona-Bond-Patch-for-HALO-Psychic-Pulse-Armory",
+  "branch": "main",
+  "stars": 0,
+  "size": 126,
+  "desc": "Persona Bond Patch for HALO: Rimworld Psychic Pulse Armory (Continued)"
+ },
+ {
+  "repo": "Caaz/rimworld-creepers",
+  "branch": "main",
+  "stars": 0,
+  "size": 1551,
+  "desc": "Aw, man"
+ },
+ {
+  "repo": "Daria40K/Persona-Bond-Patch-for-Apex-Rimworld-Legends",
+  "branch": "main",
+  "stars": 0,
+  "size": 279,
+  "desc": "Persona Bond Patch for Apex: Rimworld Legends"
+ },
+ {
+  "repo": "Daria40K/Persona-Bond-Patch-for-Altherian-Export-Elemental",
+  "branch": "main",
+  "stars": 0,
+  "size": 140,
+  "desc": "Persona Bond Patch for Altherian Export - Elemental Weaponry"
+ },
+ {
+  "repo": "amedranogil/SharedBeds",
+  "branch": "main",
+  "stars": 0,
+  "size": 68,
+  "desc": "Shared Beds \u2014 a RimWorld 1.6 mod (game mod / hobby project): beds claimed only w"
+ },
+ {
+  "repo": "aspctt/aspctts-small-rimworld-patches",
+  "branch": "main",
+  "stars": 0,
+  "size": 1194,
+  "desc": "Small RimWorld patches that tweak a few numbers and nothing else."
+ },
+ {
+  "repo": "Asofwar/rimlink",
+  "branch": "main",
+  "stars": 0,
+  "size": 12261,
+  "desc": "Persistent multiplayer for RimWorld 1.7: dedicated servers, shared colonies, asy"
+ },
+ {
+  "repo": "vbardales/Rimworld-Night-Change",
+  "branch": "main",
+  "stars": 0,
+  "size": 13292,
+  "desc": "Colonists change into night clothes on their way to bed, and back out of them wh"
+ },
+ {
+  "repo": "labkiezys/CustomResourcePanel",
+  "branch": "main",
+  "stars": 0,
+  "size": 2677,
+  "desc": "Compact and configurable resource panel for RimWorld 1.6."
+ },
+ {
+  "repo": "martinlyra/rw-mod-rimoai",
+  "branch": "master",
+  "stars": 0,
+  "size": 182,
+  "desc": ""
+ },
+ {
+  "repo": "Daria40K/Persona-Bond-Patch-for-EX-Signature-Weapons",
+  "branch": "main",
+  "stars": 0,
+  "size": 246,
+  "desc": "Persona Bond Patch for Eccentric Extras - Signature Weapons"
+ },
+ {
+  "repo": "SirMashedPotato/ESCP-Maormer",
+  "branch": "main",
+  "stars": 0,
+  "size": 49650,
+  "desc": "Maormer race for RimWorld, part of the ESCP"
+ },
+ {
+  "repo": "Pustalorc/Active-Circuits",
+  "branch": "main",
+  "stars": 0,
+  "size": 10672,
+  "desc": "Revive/Reupload/Continuation of the Active Circuits mod for Rimworld."
+ },
+ {
+  "repo": "WntFlm/RimWorldBAEquipmentsCEPatch",
+  "branch": "master",
+  "stars": 0,
+  "size": 300,
+  "desc": "Improve CE compatibility for mlmlmlm's [Cosplay Equipment] Blue Archive mod."
+ },
+ {
+  "repo": "Gadolinonym/PriorityClean-UniversalPatch",
+  "branch": "main",
+  "stars": 0,
+  "size": 156,
+  "desc": "Patches all races (notably mechanoids) that can clean with the ability to also p"
+ },
+ {
+  "repo": "mxswat/Waymakers",
+  "branch": "master",
+  "stars": 0,
+  "size": 581,
+  "desc": "World Ideology meme for builders, traders, and explorers. Roads, railways, and i"
+ },
+ {
+  "repo": "allenmonkey970/rimworld-mcp",
+  "branch": "main",
+  "stars": 0,
+  "size": 16350,
+  "desc": "Model Context Protocol server for RimWorld 1.6. A C# mod exposes a local HTTP br"
+ },
+ {
+  "repo": "vbardales/Rimworld-Table-Manners",
+  "branch": "main",
+  "stars": 0,
+  "size": 4445,
+  "desc": "Colonists stop resenting a handful of berries eaten standing up."
+ },
+ {
+  "repo": "vbardales/Rimworld-Squirrel-Variety-Pack-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 1421,
+  "desc": "RimWorld 1.6 port, see ATTRIBUTION.md for the source and its authors"
+ },
+ {
+  "repo": "vbardales/Rimworld-Japanese-Homestead",
+  "branch": "main",
+  "stars": 0,
+  "size": 27622,
+  "desc": "Unofficial RimWorld 1.6 revival of WA: Japanese architecture, furniture, gardens"
+ },
+ {
+  "repo": "vbardales/Rimworld-Simple-FX-Smoke-Patches-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 9396,
+  "desc": "RimWorld 1.6 mod"
+ },
+ {
+  "repo": "FalloutCollaborationProject/FCP-Great-Khans",
+  "branch": "main",
+  "stars": 0,
+  "size": 4525,
+  "desc": ""
+ },
+ {
+  "repo": "Dragonissa/No-Disturbed-Sleep-Plus",
+  "branch": "main",
+  "stars": 0,
+  "size": 200,
+  "desc": "Tweak what causes disturbed sleep"
+ },
+ {
+  "repo": "kbatbouta/GymRat",
+  "branch": "dev",
+  "stars": 0,
+  "size": 2540,
+  "desc": "The goal is to emulate a stamina and body type system in RimWorld"
+ },
+ {
+  "repo": "Daria40K/Identity-Patches",
+  "branch": "main",
+  "stars": 0,
+  "size": 118,
+  "desc": "Patches mods for Identity mod"
+ },
+ {
+  "repo": "Guy2588/SaveAndLoadIdeoHair",
+  "branch": "main",
+  "stars": 0,
+  "size": 397,
+  "desc": "No more constantly having to redo hairstyles every time you create a new ideolig"
+ },
+ {
+  "repo": "LambdaTenEleven/UnsmoothSurface",
+  "branch": "master",
+  "stars": 0,
+  "size": 339,
+  "desc": "Rimworld mod to unsmooth surfaces"
+ },
+ {
+  "repo": "vbardales/Rimworld-Pomeranian-A-Dog-Said-Patch-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 5501,
+  "desc": "Lets a pomeranian have the animal surgeries of A Dog Said. Published without the"
+ },
+ {
+  "repo": "jtj9817/PracticeMakesDeadly",
+  "branch": "main",
+  "stars": 0,
+  "size": 462,
+  "desc": "Three target-practice recreation buildings for RimWorld 1.6: dexterity recreatio"
+ },
+ {
+  "repo": "AIRsLight/ClashOfRim.ThirdPartyCompat",
+  "branch": "dev",
+  "stars": 0,
+  "size": 2152,
+  "desc": "Third-party compatibility package for ClashOfRim"
+ },
+ {
+  "repo": "zirize/RimWorld-ArchitectHotkeysAnywhere",
+  "branch": "main",
+  "stars": 0,
+  "size": 800,
+  "desc": "RimWorld mod: Hotkeys' Architect category keys open the Architect menu on that c"
+ },
+ {
+  "repo": "UntouchedWagons/UncaringAnima",
+  "branch": "master",
+  "stars": 0,
+  "size": 651,
+  "desc": ""
+ },
+ {
+  "repo": "rukwle9uyq/rimworld-smokehouse",
+  "branch": "main",
+  "stars": 0,
+  "size": 37,
+  "desc": "RimWorld mod: a wood-fired smokehouse for curing meat and drying vegetables. Pur"
+ },
+ {
+  "repo": "vbardales/Rimworld-Animal-Apparel-Collars-And-Kit-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 45190,
+  "desc": "RimWorld 1.6 mod"
+ },
+ {
+  "repo": "fl-modding/rimworld-ADogSaid",
+  "branch": "main",
+  "stars": 0,
+  "size": 337,
+  "desc": "Adds prosthetics, bionics and surgeries for animals in the game Rimworld"
+ },
+ {
+  "repo": "nathtest/CaravanAutoFoodRestrictions",
+  "branch": "master",
+  "stars": 0,
+  "size": 381,
+  "desc": "Caravan Auto Food Restrictions mod for Rimworld. https://steamcommunity.com/shar"
+ },
+ {
+  "repo": "NightKosh/Self-sufficiency-Chickens",
+  "branch": "main",
+  "stars": 0,
+  "size": 531,
+  "desc": ""
+ },
+ {
+  "repo": "onekum/militor_slugger",
+  "branch": "master",
+  "stars": 0,
+  "size": 478,
+  "desc": "Mod adding Militor Mini-Slugger Varient"
+ },
+ {
+  "repo": "Patryk-S-W/Faller-HAR",
+  "branch": "master",
+  "stars": 0,
+  "size": 1390,
+  "desc": ""
+ },
+ {
+  "repo": "benjaminiserman/FasterApparel",
+  "branch": "master",
+  "stars": 0,
+  "size": 90,
+  "desc": "a Rimworld mod that makes it faster to put on and take off clothes"
+ },
+ {
+  "repo": "DarkDaskin/RimWorld-NutritionBasedBillRepeatModes",
+  "branch": "master",
+  "stars": 0,
+  "size": 333,
+  "desc": "RimWorld mod which adds nutrition-based bill repeat modes"
+ },
+ {
+  "repo": "sam-hunt/LocalMineralScanner",
+  "branch": "main",
+  "stars": 0,
+  "size": 9906,
+  "desc": "A RimWorld mod adding a compact local mineral scanner that reveals undiscovered "
+ },
+ {
+  "repo": "MoXInHUA0209/MilianGestatorLoadout",
+  "branch": "main",
+  "stars": 0,
+  "size": 85,
+  "desc": "RimWorld mod: gestated Milian leave the Milian gestator with configured weapons,"
+ },
+ {
+  "repo": "Coahuilite/Mwah",
+  "branch": "main",
+  "stars": 0,
+  "size": 2869,
+  "desc": "Mwah! - Every Pawn Kisses Each Other. RimWorld 1.6 mod: anyone can kiss anyone o"
+ },
+ {
+  "repo": "lenghuan94-lab/RatkinDiningEtiquette",
+  "branch": "main",
+  "stars": 0,
+  "size": 2162,
+  "desc": "\u8fd9\u624d\u662f\u4f60\u7684\u684c\u5b50\uff01\uff01 / This Is Your Table!! \u2014 Ratkin standalone-chair dining for RimWorld 1"
+ },
+ {
+  "repo": "vbardales/Rimworld-Soft-Warm-Primitive-Beds-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 4786,
+  "desc": "Soft Warm Beds compat for Primitive Workbenches, using graphics by Phaneron."
+ },
+ {
+  "repo": "actowery/CatLauncher",
+  "branch": "main",
+  "stars": 0,
+  "size": 2706,
+  "desc": "A RimWorld 1.6/1.7 mod that fires spectacularly messy cat shells."
+ },
+ {
+  "repo": "Dragonissa/Toughness-Skill-No-Hugslib",
+  "branch": "main",
+  "stars": 0,
+  "size": 567,
+  "desc": ""
+ },
+ {
+  "repo": "vbardales/Rimworld-Beef-Eaters-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 53899,
+  "desc": "RimWorld 1.6 port, see ATTRIBUTION.md for the source and its author"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-2",
+  "branch": "master",
+  "stars": 0,
+  "size": 4378,
+  "desc": ""
+ },
+ {
+  "repo": "Daria40K/Mechlite-Core-v2-Patch-for-Outposts-Mines",
+  "branch": "main",
+  "stars": 0,
+  "size": 588,
+  "desc": "Mechlite Core v2 Patch for Vanilla Outposts Expanded Mines"
+ },
+ {
+  "repo": "Daria40K/Persona-Bond-Patch-for-House-Dawn-Armory",
+  "branch": "main",
+  "stars": 0,
+  "size": 114,
+  "desc": "Persona Bond Patch for House Dawn Armory"
+ },
+ {
+  "repo": "Daria40K/Mighty-Persona-Bond-Forge-Patch-Mod",
+  "branch": "main",
+  "stars": 0,
+  "size": 5439,
+  "desc": "Mighty Persona Bond Forge Patch Mod"
+ },
+ {
+  "repo": "pointfeev/CaravanSorting",
+  "branch": "main",
+  "stars": 0,
+  "size": 9,
+  "desc": "RimWorld mod - source files only"
+ },
+ {
+  "repo": "feldoh/DevilFruit",
+  "branch": "develop",
+  "stars": 0,
+  "size": 10517,
+  "desc": "Reflavour mod for genepacks to be devil fruit"
+ },
+ {
+  "repo": "C-ljur/NameToNamae",
+  "branch": "main",
+  "stars": 0,
+  "size": 2531,
+  "desc": "Localized generated names for RimWorld"
+ },
+ {
+  "repo": "Blade-Valiant/XMecanoid",
+  "branch": "main",
+  "stars": 0,
+  "size": 2127,
+  "desc": "\"An advanced RimWorld mechanoid overhaul introducing specialized AI protocols, b"
+ },
+ {
+  "repo": "realloon/cwf-kit-old",
+  "branch": "main",
+  "stars": 0,
+  "size": 260,
+  "desc": "The DevKit for CustomizeWeaponFramework."
+ },
+ {
+  "repo": "pengin0503/rimworld-Animal-Management",
+  "branch": "main",
+  "stars": 0,
+  "size": 291,
+  "desc": ""
+ },
+ {
+  "repo": "soc1almemory/GAMMA-hit-sounds-mod",
+  "branch": "main",
+  "stars": 0,
+  "size": 10531,
+  "desc": "G.A.M.M.A. hit sound effects for RimWorld 1.6, 1.7"
+ },
+ {
+  "repo": "FalloutCollaborationProject/FCP-Animals",
+  "branch": "main",
+  "stars": 0,
+  "size": 8060,
+  "desc": ""
+ },
+ {
+  "repo": "FalloutCollaborationProject/FCP-Children-of-Atom",
+  "branch": "main",
+  "stars": 0,
+  "size": 4788,
+  "desc": ""
+ },
+ {
+  "repo": "Adda0/BulkSteelExtractionRevived",
+  "branch": "master",
+  "stars": 0,
+  "size": 194,
+  "desc": "A revival of Bulk Steel Extraction mod updated for RimWorld 1.1, 1.2 and 1.3"
+ },
+ {
+  "repo": "Maykeye/RemoveTutorialButton",
+  "branch": "master",
+  "stars": 0,
+  "size": 412,
+  "desc": "Rimworld 1.1 mod: remove tutorial button"
+ },
+ {
+  "repo": "Shadowtail117/FendraRace",
+  "branch": "main",
+  "stars": 0,
+  "size": 267,
+  "desc": "A canine race mod for Rimworld"
+ },
+ {
+  "repo": "ApproxNeo/Procure-Rat",
+  "branch": "main",
+  "stars": 0,
+  "size": 156,
+  "desc": "Rats"
+ },
+ {
+  "repo": "vbardales/Rimworld-Spitting-Image",
+  "branch": "main",
+  "stars": 0,
+  "size": 4528,
+  "desc": "RimWorld 1.6 mod"
+ },
+ {
+  "repo": "vbardales/Rimworld-Vanilla-Like-Pizza-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 25,
+  "desc": "RimWorld 1.6 mod"
+ },
+ {
+  "repo": "PatrickMee/ideology-badges",
+  "branch": "main",
+  "stars": 0,
+  "size": 321,
+  "desc": "RimWorld 1.6 mod that displays ideology symbols on vanilla colonist-bar portrait"
+ },
+ {
+  "repo": "FelipheMP/CleanBeforeCooking",
+  "branch": "main",
+  "stars": 0,
+  "size": 26,
+  "desc": "A RimWorld 1.7 mod that lets colonists clean nearby filth before cooking indoor "
+ },
+ {
+  "repo": "vbardales/Rimworld-RimScent-Extended-Incense-Plus-Expansion",
+  "branch": "main",
+  "stars": 0,
+  "size": 9349,
+  "desc": "Six incense aromas that do something."
+ },
+ {
+  "repo": "ilyvion/nutrient-dispenser-dispensable-fix",
+  "branch": "main",
+  "stars": 0,
+  "size": 593,
+  "desc": ""
+ },
+ {
+  "repo": "lvkxz/RimWorld-Mod-Library",
+  "branch": "main",
+  "stars": 0,
+  "size": 11239,
+  "desc": "\ud83d\ude80 Mod manager for RimWorld on Epic Games & GOG. Browse, install, update and sort"
+ },
+ {
+  "repo": "Dragonissa/Nals-Eye-Compatibility-Patch",
+  "branch": "main",
+  "stars": 0,
+  "size": 705,
+  "desc": ""
+ },
+ {
+  "repo": "vbardales/Rimworld-Colorful-Coats-Cats-And-Dogs-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 61238,
+  "desc": "Coat variations for the cats and dogs of RimWorld 1.6 - a rebuild of purpleyam's"
+ },
+ {
+  "repo": "vbardales/Rimworld-Drum-Bath-Hygiene",
+  "branch": "main",
+  "stars": 0,
+  "size": 16976,
+  "desc": "Makes the drum can bath actually wash people, by connecting MMDrumcanMOD to Dubs"
+ },
+ {
+  "repo": "TheKrush/RimWorldTools",
+  "branch": "master",
+  "stars": 0,
+  "size": 1475,
+  "desc": "Various mods and C# tools/libraries related to the RimWorld game."
+ },
+ {
+  "repo": "Daria40K/Persona-Bond-Patch-for-Reinforced-Mechanoids",
+  "branch": "main",
+  "stars": 0,
+  "size": 217,
+  "desc": "Persona Bond Patch for Reinforced Mechanoids"
+ },
+ {
+  "repo": "philo23/ResearchPause",
+  "branch": "master",
+  "stars": 0,
+  "size": 8752,
+  "desc": "A simple Rimworld C# Mod to pause/unpause the game while the research screen is "
+ },
+ {
+  "repo": "NightKosh/Human-Clothes-for-Animals",
+  "branch": "main",
+  "stars": 0,
+  "size": 373,
+  "desc": ""
+ },
+ {
+  "repo": "kshade/AuthenticTantrumNoises",
+  "branch": "main",
+  "stars": 0,
+  "size": 148,
+  "desc": "Makes your Rimworld colonist's tantrums authentically audible."
+ },
+ {
+  "repo": "e-diaz4488/rimworld-newest-menu",
+  "branch": "main",
+  "stars": 0,
+  "size": 4,
+  "desc": "Mr. God's RimWorld Modding Library"
+ },
+ {
+  "repo": "sam-hunt/ArchotechThumb",
+  "branch": "main",
+  "stars": 0,
+  "size": 127,
+  "desc": "A RimWorld mod adding the Archotech Thumb\u2122"
+ },
+ {
+  "repo": "CagierAsh123/-CA-RuleCore",
+  "branch": "main",
+  "stars": 0,
+  "size": 1450,
+  "desc": "\u3010CA\u3011\u6307\u4ee4\u6838\u5fc3 \u2014 RimWorld 1.6 \u901a\u7528\u53cd\u5e94\u5f0f\u81ea\u52a8\u5316\u89c4\u5219\u5f15\u64ce\uff1a\u628a\u6b96\u6c11\u5730\u884c\u4e3a\u5199\u6210\u53ef\u5206\u4eab\u7684\u89c4\u5219\uff0c\u4e0d\u505a\u89c4\u5212\u5668 / A reactive automatio"
+ },
+ {
+  "repo": "khoeos/RimDark-40K-Ranks-Of-The-Imperium",
+  "branch": "main",
+  "stars": 0,
+  "size": 4817,
+  "desc": "Rimworld mod addon for Rimdark 40k"
+ },
+ {
+  "repo": "vn-mods/RimWorldUtilities",
+  "branch": "main",
+  "stars": 0,
+  "size": 195,
+  "desc": "Quality-of-life utilities for RimWorld 1.7: item editing, colonist needs managem"
+ },
+ {
+  "repo": "AW-Koi/archotech-harness",
+  "branch": "main",
+  "stars": 0,
+  "size": 811,
+  "desc": "Script-driven RimWorld 1.7 dev harness: launch into a map, drive the game over a"
+ },
+ {
+  "repo": "vbardales/Rimworld-Creatures-Of-Ki-Teshi-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 49449,
+  "desc": "The teshi from Shooki's Creatures of Ki, brought forward to RimWorld latest vers"
+ },
+ {
+  "repo": "Dragonissa/Nal-s-Eye-Colour-Fix",
+  "branch": "main",
+  "stars": 0,
+  "size": 155,
+  "desc": ""
+ },
+ {
+  "repo": "fluffy-mods/BackupPower",
+  "branch": "1.3",
+  "stars": 0,
+  "size": 1131,
+  "desc": "add control units to generators to automatically switch them on and off when nee"
+ },
+ {
+  "repo": "ChrisF-127/LightMap",
+  "branch": "develop",
+  "stars": 0,
+  "size": 1215,
+  "desc": "A mod for the game RimWorld which adds overlays to display helpful information l"
+ },
+ {
+  "repo": "martinlyra/rw-mod-bogsbogon",
+  "branch": "master",
+  "stars": 0,
+  "size": 343,
+  "desc": ""
+ },
+ {
+  "repo": "1trickPwnyta/HoldTheGrenades",
+  "branch": "master",
+  "stars": 0,
+  "size": 173,
+  "desc": "RimWorld mod"
+ },
+ {
+  "repo": "AbelMGitH/Custom-Colt-Anaconda",
+  "branch": "main",
+  "stars": 0,
+  "size": 1386,
+  "desc": ""
+ },
+ {
+  "repo": "Daria40K/Persona-Bond-Patch-for-FCP-FNV-Laser",
+  "branch": "main",
+  "stars": 0,
+  "size": 119,
+  "desc": "Persona Bond Patch for FCP FNV Laser Weapons"
+ },
+ {
+  "repo": "martinlyra/rw-mod-neocanines",
+  "branch": "master",
+  "stars": 0,
+  "size": 320,
+  "desc": "A race mod for Rimworld, adding tauric genemodifications of humans"
+ },
+ {
+  "repo": "nozwock/Rimworld-Mods",
+  "branch": "main",
+  "stars": 0,
+  "size": 670,
+  "desc": "My mods for Rimworld"
+ },
+ {
+  "repo": "DarkDaskin/RimWorld-SmartFirefight",
+  "branch": "master",
+  "stars": 0,
+  "size": 414,
+  "desc": "RimWorld mod which improves firefighting"
+ },
+ {
+  "repo": "vbardales/Rimworld-Props-In-Use",
+  "branch": "main",
+  "stars": 0,
+  "size": 11350,
+  "desc": "Decorative props that already look like something useful, made to actually be th"
+ },
+ {
+  "repo": "RimWorld-RimMind-Mod/RimWorld-RimMind-Mod-Actions",
+  "branch": "main",
+  "stars": 0,
+  "size": 1088,
+  "desc": "Composite tool call orchestration and high-level mechanism actions for RimMind s"
+ },
+ {
+  "repo": "vbardales/Rimworld-Red-Wolves-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 14690,
+  "desc": "RimWorld 1.6 mod"
+ },
+ {
+  "repo": "FalloutCollaborationProject/FCP-Explosive-Weapons",
+  "branch": "main",
+  "stars": 0,
+  "size": 8675,
+  "desc": ""
+ },
+ {
+  "repo": "pengin0503/Rimworld-Statistics",
+  "branch": "main",
+  "stars": 0,
+  "size": 9267,
+  "desc": ""
+ },
+ {
+  "repo": "faeldray/PawnsPaintRestored",
+  "branch": "master",
+  "stars": 0,
+  "size": 1596,
+  "desc": "Let your pawns paint!"
+ },
+ {
+  "repo": "KongMD-Steam/CrudeBionics",
+  "branch": "master",
+  "stars": 0,
+  "size": 216,
+  "desc": "RimWorld mod that adds mid-tier bionic limbs and weaponized limbs"
+ },
+ {
+  "repo": "QuantumFury/RimworldAnimalExosuit",
+  "branch": "master",
+  "stars": 0,
+  "size": 28,
+  "desc": ""
+ },
+ {
+  "repo": "magneticflux-/RimWorldGlobalTradersMod",
+  "branch": "master",
+  "stars": 0,
+  "size": 28,
+  "desc": "Makes orbital traders accessible from all maps"
+ },
+ {
+  "repo": "nathtest/EatSpoilingFoodFirst",
+  "branch": "master",
+  "stars": 0,
+  "size": 320,
+  "desc": "Eat Spoiling Food First mod for Rimworld."
+ },
+ {
+  "repo": "Luapo/HumanlikeGhoul",
+  "branch": "master",
+  "stars": 0,
+  "size": 1761,
+  "desc": "A rimworld mod which made ghoul can do work,use gear like what human do."
+ },
+ {
+  "repo": "feldoh/Config-Applied-Check",
+  "branch": "main",
+  "stars": 0,
+  "size": 304,
+  "desc": "Config Applied Check Mod for Rimworld"
+ },
+ {
+  "repo": "JoyfulReaper/DivineIntervention",
+  "branch": "main",
+  "stars": 0,
+  "size": 116,
+  "desc": "Mr. God's RimWorld Modding Library: A  High-performance modular framework for bu"
+ },
+ {
+  "repo": "Elengal/Aquila2.0-ValleyRu",
+  "branch": "main",
+  "stars": 0,
+  "size": 1303,
+  "desc": "\ud83e\udd85 \u0420\u0443\u0441\u0441\u043a\u0438\u0439 \u043f\u0435\u0440\u0435\u0432\u043e\u0434 \u043c\u043e\u0434\u0430 Aquila 2.0 Valley \u0434\u043b\u044f RimWorld \u2014 \u0444\u0440\u0430\u043a\u0446\u0438\u0438, \u043c\u0435\u0445\u0430\u043d\u043e\u0438\u0434\u044b \u0421\u0438\u0413\u0443,"
+ },
+ {
+  "repo": "beeeeeeearr/GrowthVatOverclocked_Accelerator_XP_Compat",
+  "branch": "main",
+  "stars": 0,
+  "size": 38,
+  "desc": "Compatibility and balance patch for Growth Accelerator and Growth Vats: Overcloc"
+ },
+ {
+  "repo": "coolnether123/FactionLens",
+  "branch": "main",
+  "stars": 0,
+  "size": 2309,
+  "desc": "Faction Lens makes the world map readable at a glance by adding relationship-col"
+ },
+ {
+  "repo": "AmCh-Q/RimWorldMod_SaveFileCompression",
+  "branch": "main",
+  "stars": 0,
+  "size": 673,
+  "desc": "Use compression to save your RimWorld game."
+ },
+ {
+  "repo": "Akaired/RimworldCourier",
+  "branch": "main",
+  "stars": 0,
+  "size": 3015,
+  "desc": "Rimworld work as a courier mod for 1.6"
+ },
+ {
+  "repo": "tmp-it-play/korim-utility",
+  "branch": "main",
+  "stars": 0,
+  "size": 564,
+  "desc": "\ud55c\uad6d\uc778 \ud50c\ub808\uc774\uc5b4\ub97c \uc704\ud55c \ub9bc\uc6d4\ub4dc \ubaa8\ub4dc: \ud55c\uad6d\uc5b4 \ubc88\uc5ed \ubcf4\uc644, \ud3b8\uc758 \uae30\ub2a5, \uc544\uc774\ud15c\uacfc UI"
+ },
+ {
+  "repo": "Booyaka101/rimsave-xray",
+  "branch": "main",
+  "stars": 0,
+  "size": 12008,
+  "desc": "See inside your RimWorld save: read-only bytes and lag counts per section, per m"
+ },
+ {
+  "repo": "vbardales/Rimworld-Skill-Icons",
+  "branch": "main",
+  "stars": 0,
+  "size": 16525,
+  "desc": "A unified icon retexture for Vanilla Skills Expanded and Alpha Skills."
+ },
+ {
+  "repo": "RimWorld-RimMind-Mod/RimWorld-RimMind-Mod-Personality",
+  "branch": "main",
+  "stars": 0,
+  "size": 926,
+  "desc": "Dynamic personality evaluation & appraisal system injecting thoughts and mood in"
+ },
+ {
+  "repo": "FalloutCollaborationProject/FCP-Melee-Weapons",
+  "branch": "main",
+  "stars": 0,
+  "size": 567,
+  "desc": ""
+ },
+ {
+  "repo": "sam-hunt/PersonaWeaponsUnbound",
+  "branch": "main",
+  "stars": 0,
+  "size": 13014,
+  "desc": "A Rimworld mod expanding accessibility of the Royalty DLC's Bladelink Weapons sy"
+ },
+ {
+  "repo": "SadSeal5/SadRimworld-mod-pack",
+  "branch": "main",
+  "stars": 0,
+  "size": 3226,
+  "desc": "SadSeal's Mega Mod: The ultimate all-in-one RimWorld (1.5, 1.6 & 1.7 CoreCLR) ex"
+ },
+ {
+  "repo": "Dragonissa/Interaction-Spot-On-X",
+  "branch": "main",
+  "stars": 0,
+  "size": 643,
+  "desc": "Allows placing the interaction spot on stone chunks"
+ },
+ {
+  "repo": "AbelMGitH/RIMATWAR-Trench-Shotgun",
+  "branch": "main",
+  "stars": 0,
+  "size": 2989,
+  "desc": ""
+ },
+ {
+  "repo": "gitChaoslord/Bulk-Cooking-Recipes",
+  "branch": "master",
+  "stars": 0,
+  "size": 280,
+  "desc": "A Rimworld mod that changes/adds bulk cooking recipes."
+ },
+ {
+  "repo": "Daria40K/Persona-Bond-Patch-for-Rim-Effect-N7",
+  "branch": "main",
+  "stars": 0,
+  "size": 241,
+  "desc": "Persona Bond Patch for Rim-Effect: N7"
+ },
+ {
+  "repo": "wigravy/Rimworld-translation-by-wigravy",
+  "branch": "master",
+  "stars": 0,
+  "size": 1063,
+  "desc": "\u0421\u0431\u043e\u0440\u043a\u0430 \u043b\u043e\u043a\u0430\u043b\u0438\u0437\u0430\u0446\u0438\u0439 \u043c\u043e\u0434\u043e\u0432 RimWorld"
+ },
+ {
+  "repo": "N3X15/AncientSpeciesInEnglish",
+  "branch": "main",
+  "stars": 0,
+  "size": 1716,
+  "desc": "Elves, now in English."
+ },
+ {
+  "repo": "fl-modding/rimworld-MinifyBiotech",
+  "branch": "main",
+  "stars": 0,
+  "size": 365,
+  "desc": "A simple mod that makes the items added from Biotech minifiable in the game Rimw"
+ },
+ {
+  "repo": "fl-modding/rimworld-MinifyRoyalty",
+  "branch": "main",
+  "stars": 0,
+  "size": 394,
+  "desc": "A simple mod that makes the items added from Royalty minifiable in the game Rimw"
+ },
+ {
+  "repo": "Elengal/Aquila2.0-CoreRu",
+  "branch": "main",
+  "stars": 0,
+  "size": 697,
+  "desc": "\ud83e\udd85 \u0420\u0443\u0441\u0441\u043a\u0438\u0439 \u043f\u0435\u0440\u0435\u0432\u043e\u0434 \u043c\u043e\u0434\u0430 Aquila 2.0 Core \u0434\u043b\u044f RimWorld \u2014 \u0440\u0430\u0441\u0430 \u0410\u043a\u0432\u0438\u043b\u044b, \u0442\u0435\u0445\u043d\u043e\u043b\u043e\u0433\u0438\u0438, \u043e"
+ },
+ {
+  "repo": "269435403/RSMF-Restock-Fix",
+  "branch": "main",
+  "stars": 0,
+  "size": 3413,
+  "desc": "\u4fee\u590d RimSimManagementFramework \u8865\u8d27\u903b\u8f91\uff0c\u663e\u793a\u4ed3\u5e93\u5e93\u5b58\uff0c\u5e76\u652f\u6301\u642c\u8fd0\u673a\u8865\u8d27\u7684 RimWorld 1.6 \u6a21\u7ec4"
+ },
+ {
+  "repo": "dupitydumb/Mechanoid-Extended",
+  "branch": "main",
+  "stars": 0,
+  "size": 103,
+  "desc": "Rimworld Mechanoid Extended"
+ },
+ {
+  "repo": "ivni77/Replimat-Mech",
+  "branch": "main",
+  "stars": 0,
+  "size": 4280,
+  "desc": "Replimat Mech \u2014 RimWorld 1.6 mod: split items into matter, print items and mecha"
+ },
+ {
+  "repo": "IyedBecheikh/AnimalGenetics-BreedingProgram",
+  "branch": "main",
+  "stars": 0,
+  "size": 1778,
+  "desc": "RimWorld 1.6 mod: run a real breeding program on top of Animal Genetics \u2014 studs,"
+ },
+ {
+  "repo": "UrekD/LivingWorld",
+  "branch": "main",
+  "stars": 0,
+  "size": 5606,
+  "desc": "Proof of concept: Dwarf Fortress-style living world simulation mod for RimWorld "
+ },
+ {
+  "repo": "pengin0503/rimworld-Colony-Task-Auditor",
+  "branch": "main",
+  "stars": 0,
+  "size": 310,
+  "desc": ""
+ },
+ {
+  "repo": "FalloutCollaborationProject/FCP-Marked-Men",
+  "branch": "main",
+  "stars": 0,
+  "size": 1287,
+  "desc": ""
+ },
+ {
+  "repo": "FalloutCollaborationProject/FCP-Pre-War-Food",
+  "branch": "main",
+  "stars": 0,
+  "size": 1505,
+  "desc": ""
+ },
+ {
+  "repo": "RimWorld-RimMind-Mod/RimWorld-RimMind-Mod-Extension-ModelService",
+  "branch": "main",
+  "stars": 0,
+  "size": 1555,
+  "desc": "Model service extension for RimMind: multi-provider gateways, OpenCode Go subscr"
+ },
+ {
+  "repo": "Dragonissa/NSFW-Female-Body-Texture-for-Nal",
+  "branch": "main",
+  "stars": 0,
+  "size": 845,
+  "desc": ""
+ },
+ {
+  "repo": "kpqi5858/RWSCompressor",
+  "branch": "master",
+  "stars": 0,
+  "size": 376,
+  "desc": "RimWorld save file compressor mod"
+ },
+ {
+  "repo": "Daria40K/Persona-Bond-Patch-for-Kits-XR-Tech",
+  "branch": "main",
+  "stars": 0,
+  "size": 277,
+  "desc": "Persona Bond Patch for Kit's XR-Tech Weapons"
+ },
+ {
+  "repo": "Daria40K/Persona-Bond-Patch-for-VFE-Vikings",
+  "branch": "main",
+  "stars": 0,
+  "size": 131,
+  "desc": "Persona Bond Patch for Vanilla Factions Expanded - Vikings"
+ },
+ {
+  "repo": "vbardales/Rimworld-Zels-Tools-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 93,
+  "desc": "Zelestial's Zel's Tools, brought forward to RimWorld 1.6. Seven working tools th"
+ },
+ {
+  "repo": "SamV522/GenepackManipulation",
+  "branch": "main",
+  "stars": 0,
+  "size": 5416,
+  "desc": "Manipulate genepacks in rimworld"
+ },
+ {
+  "repo": "Allvoid/support",
+  "branch": "main",
+  "stars": 0,
+  "size": 191,
+  "desc": "Donation and legal pages for Arsound and RimWorld mods"
+ },
+ {
+  "repo": "ilyvion/power-diode",
+  "branch": "main",
+  "stars": 0,
+  "size": 2684,
+  "desc": "Adds a one-way power valve: a pair of buildings that let power flow from one pow"
+ },
+ {
+  "repo": "robopitek/Massivity",
+  "branch": "master",
+  "stars": 0,
+  "size": 49,
+  "desc": "RimWorld mod that adds material mass factors."
+ },
+ {
+  "repo": "Man0175/ModernDroneWarfare",
+  "branch": "main",
+  "stars": 0,
+  "size": 8689,
+  "desc": "Modern Drone Warfare \u2014 a RimWorld mod about how drones really fight. Page and au"
+ },
+ {
+  "repo": "vbardales/Rimworld-Nelim-Props-As-Style",
+  "branch": "main",
+  "stars": 0,
+  "size": 6491,
+  "desc": "Turns furniture and props from other mods into alternative appearances for the v"
+ },
+ {
+  "repo": "sam-hunt/MedicWarcasket",
+  "branch": "main",
+  "stars": 0,
+  "size": 9676,
+  "desc": "A RimWorld mod adding a combat-medic warcasket set for Vanilla Factions Expanded"
+ },
+ {
+  "repo": "1579486875/RimTalk-ET-Prompt-CN",
+  "branch": "main",
+  "stars": 0,
+  "size": 10,
+  "desc": "RimWorld \u6a21\u7ec4\uff1a\u628a RimTalk - Expand Thoughts \u7684\u300c\u5bf9\u8bdd\u7ed3\u675f\u540e\u751f\u6210\u601d\u7eea\u300d\u63d0\u793a\u8bcd\u6362\u6210\u4e2d\u6587\u7248\uff0c\u5e76\u8865\u4e09\u6761\u66f4\u8d34\u5408\u89d2\u8272\u626e\u6f14\u7684\u89c4\u5219\u3002\u7eaf XM"
+ },
+ {
+  "repo": "FalloutCollaborationProject/FCP-Followers-of-the-Apocalypse",
+  "branch": "main",
+  "stars": 0,
+  "size": 950,
+  "desc": ""
+ },
+ {
+  "repo": "FalloutCollaborationProject/FCP-Lore",
+  "branch": "main",
+  "stars": 0,
+  "size": 272,
+  "desc": ""
+ },
+ {
+  "repo": "vbardales/Rimworld-Between-Sus",
+  "branch": "main",
+  "stars": 0,
+  "size": 7940,
+  "desc": "Between Sus: a social-deduction mod for RimWorld (crewmates and impostors on a s"
+ },
+ {
+  "repo": "sam-hunt/HemophageWarcasket",
+  "branch": "main",
+  "stars": 0,
+  "size": 2709,
+  "desc": "A RimWorld mod adding a sanguophage warcasket set for Vanilla Factions Expanded "
+ },
+ {
+  "repo": "fl-modding/rimworld-MetalDontBurn",
+  "branch": "main",
+  "stars": 0,
+  "size": 314,
+  "desc": "Metals don't burn. So, stop it! Bad Rimworld."
+ },
+ {
+  "repo": "MoarDm/IdeologyDoubt",
+  "branch": "master",
+  "stars": 0,
+  "size": 87,
+  "desc": "Mod for RimWorld. Changes how pawn's mood affects dayly certainty gain or loose"
+ },
+ {
+  "repo": "BigDorbo/Music-Manager-Addon-Combat-Glow",
+  "branch": "main",
+  "stars": 0,
+  "size": 831,
+  "desc": "Adds a red glow over the Music Manager seek bar during raids for Rimworld."
+ },
+ {
+  "repo": "lanwoodall423/InsightCanvas",
+  "branch": "main",
+  "stars": 0,
+  "size": 2012,
+  "desc": "Composable, opt-in UI framework and design system for RimWorld 1.6 mod authors."
+ },
+ {
+  "repo": "Allvoid/VoidTouchedNoScarDebuff",
+  "branch": "main",
+  "stars": 0,
+  "size": 324,
+  "desc": "Rimworld mod. Void Touched regenerates scars, breaking scarification rituals. Th"
+ },
+ {
+  "repo": "ilyvion/neural-supercharger-ownership",
+  "branch": "main",
+  "stars": 0,
+  "size": 715,
+  "desc": ""
+ },
+ {
+  "repo": "Ruixin-char113/RX-Shield_Timer",
+  "branch": "main",
+  "stars": 0,
+  "size": 333,
+  "desc": "Show the remaining shield time for RimWorld's skipshield and burnout low-shield."
+ },
+ {
+  "repo": "Jsc5683/RimWorld-Mods",
+  "branch": "main",
+  "stars": 0,
+  "size": 492,
+  "desc": "Enhance your RimWorld experience with this curated collection of gameplay overha"
+ },
+ {
+  "repo": "boreymarf/SplitTheRaid_Rimworld",
+  "branch": "main",
+  "stars": 0,
+  "size": 459,
+  "desc": "A small rimworld mod that allows you to split raids into smaller, separate raids"
+ },
+ {
+  "repo": "Tw1stedGene/colony-doctor",
+  "branch": "main",
+  "stars": 0,
+  "size": 3379,
+  "desc": "Why isn't work getting done? RimWorld 1.6 mod that explains stalled bills, const"
+ },
+ {
+  "repo": "vbardales/Rimworld-Mengwu-Expanded-Animals-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 23770,
+  "desc": "RimWorld 1.6 port, see ATTRIBUTION.md for the source and its author"
+ },
+ {
+  "repo": "RimWorld-RimMind-Mod/RimWorld-RimMind-Mod-Storyteller",
+  "branch": "main",
+  "stars": 0,
+  "size": 1066,
+  "desc": "Dynamic AI storyteller tracking tension, world events and colony history for inc"
+ },
+ {
+  "repo": "beverage/apparel-painter",
+  "branch": "main",
+  "stars": 0,
+  "size": 15983,
+  "desc": "A RimWorld mod: recolor apparel exactly where it is stored and displayed, one ga"
+ },
+ {
+  "repo": "vbardales/Rimworld-Flavor-Text-Extended-Francais",
+  "branch": "main",
+  "stars": 0,
+  "size": 31890,
+  "desc": "Traduction fran\u00e7aise de Flavor Text (hekmo) et de Flavor Text Extended."
+ },
+ {
+  "repo": "vbardales/Rimworld-Ebbbs-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 26038,
+  "desc": "RimWorld 1.6 port, see ATTRIBUTION.md for the source and its authors"
+ },
+ {
+  "repo": "NightKosh/Optimization-Meats-Leather",
+  "branch": "master",
+  "stars": 0,
+  "size": 178,
+  "desc": ""
+ },
+ {
+  "repo": "bbradson/hdpawnrendering",
+  "branch": "main",
+  "stars": 0,
+  "size": 721,
+  "desc": ""
+ },
+ {
+  "repo": "ChrisF-127/BPaNSVariations",
+  "branch": "master",
+  "stars": 0,
+  "size": 1705,
+  "desc": "RimWorld mod which offers differently sized versions of the Biosculpter Pod & Ne"
+ },
+ {
+  "repo": "Void-n-Null/HideYourWealth",
+  "branch": "master",
+  "stars": 0,
+  "size": 2052,
+  "desc": "RimWorld mod adding hidden shelves that exclude stored items from colony wealth,"
+ },
+ {
+  "repo": "rw-mod/Pick-Up-at-Home",
+  "branch": "main",
+  "stars": 0,
+  "size": 98,
+  "desc": "Allow pick up items at home (1.6 Update)"
+ },
+ {
+  "repo": "ArockMSK/ModStructureCheckerApp",
+  "branch": "main",
+  "stars": 0,
+  "size": 1450,
+  "desc": "A utility for RimWorld mod developers to generate mod structure reports for neur"
+ },
+ {
+  "repo": "ctrl256/DevModePlus",
+  "branch": "main",
+  "stars": 0,
+  "size": 54,
+  "desc": "Improved developer mode expirience for RimWorld game"
+ },
+ {
+  "repo": "coolnether123/Spine",
+  "branch": "main",
+  "stars": 0,
+  "size": 10041,
+  "desc": "The shared foundation for CoolNether123 RimWorld mods."
+ },
+ {
+  "repo": "pengin0503/rimworld-VCE-Flour-Patch",
+  "branch": "main",
+  "stars": 0,
+  "size": 315,
+  "desc": ""
+ },
+ {
+  "repo": "UntouchedWagons/MinesSupportForCuprosStones",
+  "branch": "main",
+  "stars": 0,
+  "size": 299,
+  "desc": "Small Rimworld mod to add support for Cupro's Stones to the Mines' mine building"
+ },
+ {
+  "repo": "vbardales/Rimworld-Props-As-Deco",
+  "branch": "main",
+  "stars": 0,
+  "size": 9830,
+  "desc": "Hands decorative props over to the two mods that let colonists decorate by thems"
+ },
+ {
+  "repo": "FalloutCollaborationProject/FCP-Wasteland-Food",
+  "branch": "main",
+  "stars": 0,
+  "size": 2016,
+  "desc": ""
+ },
+ {
+  "repo": "FalloutCollaborationProject/FCP-Unarmed-Weapons",
+  "branch": "main",
+  "stars": 0,
+  "size": 212,
+  "desc": "Unarmed Weapons Mod"
+ },
+ {
+  "repo": "vbardales/Rimworld-Resolve-This-Instead",
+  "branch": "main",
+  "stars": 0,
+  "size": 6730,
+  "desc": "RimWorld 1.6 library: lets mods keep working when a mod they support has been re"
+ },
+ {
+  "repo": "chupakobra6/star-sky-rimworld-mods",
+  "branch": "main",
+  "stars": 0,
+  "size": 44966,
+  "desc": "RimWorld mods, fixes & Russian translations"
+ },
+ {
+  "repo": "vbardales/Rimworld-Colorful-Coats-Megafauna-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 71892,
+  "desc": "Coat variations for 26 of Megafauna's prehistoric animals. Published without the"
+ },
+ {
+  "repo": "vbardales/Rimworld-Fullzoon-Cookies-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 14627,
+  "desc": "A wheat crop and five biscuits baked from it, at either vanilla stove. Published"
+ },
+ {
+  "repo": "Daria40K/RimFantasy-Gemstones-Patch-for-Outposts-Mines",
+  "branch": "main",
+  "stars": 0,
+  "size": 781,
+  "desc": "RimFantasy Gemstones Patch for Vanilla Outposts Expanded Mines"
+ },
+ {
+  "repo": "Daria40K/Persona-Bond-Patch-for-SNS-Ambition-of-the-Cosmic",
+  "branch": "main",
+  "stars": 0,
+  "size": 231,
+  "desc": ""
+ },
+ {
+  "repo": "ChrisF-127/AutoAssignInventoryCaravan",
+  "branch": "master",
+  "stars": 0,
+  "size": 662,
+  "desc": "A RimWorld mod which automatically distributes things carried in the inventory o"
+ },
+ {
+  "repo": "ponomarenko/RimWorld-ColonyMonitor",
+  "branch": "main",
+  "stars": 0,
+  "size": 27,
+  "desc": "A RimWorld mod that adds helpful monitoring tools for your colony management."
+ },
+ {
+  "repo": "realloon/create-rimworld-mod",
+  "branch": "main",
+  "stars": 0,
+  "size": 28,
+  "desc": "A CLI for scaffolding RimWorld mod projects."
+ },
+ {
+  "repo": "MrHydralisk/Tech-Level-Progression",
+  "branch": "master",
+  "stars": 0,
+  "size": 1781,
+  "desc": "Mod for Rimworld, that changing faction's tech level based on progress in the re"
+ },
+ {
+  "repo": "vbardales/Rimworld-Neck-Accessory",
+  "branch": "main",
+  "stars": 0,
+  "size": 10751,
+  "desc": "A RimWorld latest version port of \"NeckAccessory [1.0]\" by Udon."
+ },
+ {
+  "repo": "vbardales/Rimworld-RimScent-Extended",
+  "branch": "main",
+  "stars": 0,
+  "size": 9771,
+  "desc": "RimScent gives part of the game a smell. This mod fixes five bugs in its engine,"
+ },
+ {
+  "repo": "vbardales/Rimworld-RimScent-Extended-Weather-Expansion",
+  "branch": "main",
+  "stars": 0,
+  "size": 9706,
+  "desc": "Weather and disaster you can smell."
+ },
+ {
+  "repo": "RimWorld-RimMind-Mod/RimWorld-RimMind-Mod-Advisor",
+  "branch": "main",
+  "stars": 0,
+  "size": 1111,
+  "desc": "AI-driven colonist advisor: autonomous decision cycle, player approval flow & to"
+ },
+ {
+  "repo": "coolnether123/FilterByExample",
+  "branch": "main",
+  "stars": 0,
+  "size": 14380,
+  "desc": "Select one or more real items, choose Allow or Disallow by example, then click a"
+ },
+ {
+  "repo": "aspctt/ammunition-manufactory",
+  "branch": "main",
+  "stars": 0,
+  "size": 389,
+  "desc": "RimWorld mod that adds a powered workbench making mortar shells and ammo at 5x s"
+ },
+ {
+  "repo": "UrekD/ColonyScale",
+  "branch": "main",
+  "stars": 0,
+  "size": 215,
+  "desc": "Proof of concept: behaviour-preserving performance mod for RimWorld 1.6 large co"
+ },
+ {
+  "repo": "vbardales/Rimworld-Nelim-Props-As-Deco",
+  "branch": "main",
+  "stars": 0,
+  "size": 6919,
+  "desc": "Hands decorative props over to Knick Knacks and Colonists' Deco (RimWorld mod, p"
+ },
+ {
+  "repo": "pengin0503/rimworld-Smart-Apparel-Upgrade",
+  "branch": "main",
+  "stars": 0,
+  "size": 110,
+  "desc": ""
+ },
+ {
+  "repo": "pengin0503/rimworld-petition",
+  "branch": "main",
+  "stars": 0,
+  "size": 157,
+  "desc": ""
+ },
+ {
+  "repo": "leifchristensen/LivingLandscapes",
+  "branch": "main",
+  "stars": 0,
+  "size": 31799,
+  "desc": "A Rimworld mod that brings biologic and geologic rules to map and world generati"
+ },
+ {
+  "repo": "mushroomTW/Artifact-Weapon-Arsenal",
+  "branch": "main",
+  "stars": 0,
+  "size": 6932,
+  "desc": "A RimWorld Anomaly add-on that introduces powerful melee weapons, created as a m"
+ },
+ {
+  "repo": "NovFR/Rimworld-Mods-FR",
+  "branch": "master",
+  "stars": 0,
+  "size": 584,
+  "desc": "Traductions de mods pour Rimworld"
+ },
+ {
+  "repo": "Me1onSeed/Chinese-Simplified-for-Medicine-Plus",
+  "branch": "main",
+  "stars": 0,
+  "size": 20,
+  "desc": "Rimworld Mod localization. For Medicine+(@Atla55 ). Chinese Simplified. Mod: htt"
+ },
+ {
+  "repo": "DevinCarr/Druid-like",
+  "branch": "master",
+  "stars": 0,
+  "size": 13,
+  "desc": "Rimworld mod to add Druid-like Features, Traits, and Alerts."
+ },
+ {
+  "repo": "Official-Husko/Gewehr-41",
+  "branch": "main",
+  "stars": 0,
+  "size": 438,
+  "desc": "Enjoy the rare and experimental Gewehr 41 in crisp 512px resolution and in all k"
+ },
+ {
+  "repo": "SirMashedPotato/Mashed_Lynians-The_Gold_Tribe",
+  "branch": "main",
+  "stars": 0,
+  "size": 2390,
+  "desc": ""
+ },
+ {
+  "repo": "SirMashedPotato/Mashed_Lynians",
+  "branch": "main",
+  "stars": 0,
+  "size": 36197,
+  "desc": ""
+ },
+ {
+  "repo": "fl-modding/rimworld-HardcoreMVMR",
+  "branch": "main",
+  "stars": 0,
+  "size": 364,
+  "desc": "Mod that adjust's the amount of resources you receive when mining vanilla resour"
+ },
+ {
+  "repo": "fl-modding/rimwolrd-TurtleFriendlyRaids",
+  "branch": "main",
+  "stars": 0,
+  "size": 392,
+  "desc": "This mod prevents stock raids from spawning via drop pod, and disables stock sap"
+ },
+ {
+  "repo": "rw-mod/RH2-BCD-First-Aid",
+  "branch": "main",
+  "stars": 0,
+  "size": 8195,
+  "desc": "[RH2] BCD: First Aid"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "stars": 0,
+  "size": 8961,
+  "desc": "RimWorld mod for neolithic storage"
+ },
+ {
+  "repo": "vbardales/Rimworld-RimScent-Extended-Decay-Expansion",
+  "branch": "main",
+  "stars": 0,
+  "size": 12289,
+  "desc": "Corpses smell. RimScent scented the bile puddle but never the body."
+ },
+ {
+  "repo": "vbardales/Rimworld-Weight-Price-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 48,
+  "desc": "RimWorld 1.6 mod"
+ },
+ {
+  "repo": "coolnether123/MechMuster",
+  "branch": "main",
+  "stars": 0,
+  "size": 3345,
+  "desc": "Give each mechanitor a desired number of every controllable mech type. Mech Must"
+ },
+ {
+  "repo": "alan871125/MULTI-Translator",
+  "branch": "main",
+  "stars": 0,
+  "size": 707,
+  "desc": "A universal translation editor designed provide a extensible and modular transla"
+ },
+ {
+  "repo": "vbardales/Rimworld-Poultry-Variety-Pack-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 16773,
+  "desc": "Poultry Variety Pack by SirTalis, brought forward to RimWorld 1.6. Three chicken"
+ },
+ {
+  "repo": "FelipheMP/WildAnimalEmigration",
+  "branch": "main",
+  "stars": 0,
+  "size": 28,
+  "desc": "A RimWorld 1.7 (Waylith) mod that manages wild animal populations through emigra"
+ },
+ {
+  "repo": "FalloutCollaborationProject/FCP-Slavers",
+  "branch": "main",
+  "stars": 0,
+  "size": 472,
+  "desc": ""
+ },
+ {
+  "repo": "nuevosik/UniversalPTBR",
+  "branch": "main",
+  "stars": 0,
+  "size": 5649,
+  "desc": "Tradu\u00e7\u00e3o PT-BR de mods de RimWorld (1.6/1.7): Vanilla Expanded, The Dead Man's S"
+ },
+ {
+  "repo": "vbardales/Rimworld-Funny-Creatures-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 19225,
+  "desc": "RimWorld 1.6 port, see ATTRIBUTION.md for the source and its author"
+ },
+ {
+  "repo": "vbardales/Rimworld-Fox-Lamp-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 19797,
+  "desc": "The Fox Lamp, brought to RimWorld latest version. Published without the original"
+ },
+ {
+  "repo": "amevarashi/Limited-Ideo-Reform",
+  "branch": "master",
+  "stars": 0,
+  "size": 715,
+  "desc": "Updated version of the YAYO's Limited Ideo Reform"
+ },
+ {
+  "repo": "SirMashedPotato/MorrowRim-Telvanni_Technology",
+  "branch": "main",
+  "stars": 0,
+  "size": 15097,
+  "desc": "MorrowRim - Telvanni Technology for RimWorld."
+ },
+ {
+  "repo": "samomezz/Rimworld-Mod_Brainwashing",
+  "branch": "main",
+  "stars": 0,
+  "size": 111,
+  "desc": "Mod for the game, Rimworld"
+ },
+ {
+  "repo": "vbardales/Rimworld-RimScent-Extended-Perfume-Plus-Expansion",
+  "branch": "main",
+  "stars": 0,
+  "size": 4801,
+  "desc": "Makes worn scents actually reach other people's noses."
+ },
+ {
+  "repo": "vbardales/Rimworld-Steves-Loons-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 3724,
+  "desc": "RimWorld 1.6 port, see ATTRIBUTION.md for the source and its author"
+ },
+ {
+  "repo": "coolnether123/CaravanReadiness",
+  "branch": "main",
+  "stars": 0,
+  "size": 22664,
+  "desc": "Caravan Readiness adds a live readiness report to the caravan hitching spot used"
+ },
+ {
+  "repo": "XEonAX/RimworldRobot",
+  "branch": "main",
+  "stars": 0,
+  "size": 538,
+  "desc": "An LLM-driven NPC for RimWorld: a pawn with its own perception, goals, and agenc"
+ },
+ {
+  "repo": "Allvoid/NoFoodVoidTouch",
+  "branch": "main",
+  "stars": 0,
+  "size": 71,
+  "desc": "Rimworld mod. Disables hunger for pawns with VoidTouched (Anomaly DLC)."
+ },
+ {
+  "repo": "vbardales/Rimworld-RimScent-Extended-Farmyard-Expansion",
+  "branch": "main",
+  "stars": 0,
+  "size": 10308,
+  "desc": "Livestock smells, and so does what it leaves behind."
+ },
+ {
+  "repo": "vbardales/Rimworld-Colorful-Coats-Dodos-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 20378,
+  "desc": "Seven coats for the dodos of ReGrowth's Extinct Animals, instead of the one they"
+ },
+ {
+  "repo": "beverage/shift-change",
+  "branch": "main",
+  "stars": 0,
+  "size": 34278,
+  "desc": "A RimWorld mod: colonists change into the right clothes for the room they work i"
+ },
+ {
+  "repo": "vbardales/Rimworld-Firework-Stand",
+  "branch": "main",
+  "stars": 0,
+  "size": 30659,
+  "desc": "Turns telardo's Fireworks into a real recreation source, with a recreation type "
+ },
+ {
+  "repo": "vbardales/Rimworld-French-Grammar-Renew",
+  "branch": "master",
+  "stars": 0,
+  "size": 20920,
+  "desc": "Finishes the French grammar the game already does most of."
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Kel-Tec-Firearms",
+  "branch": "main",
+  "stars": 0,
+  "size": 6170,
+  "desc": ""
+ },
+ {
+  "repo": "xtellaris/Salted-Meat-2.0-zh",
+  "branch": "master",
+  "stars": 0,
+  "size": 443,
+  "desc": "RimWorld \u6a21\u7ec4 Salted-Meat-2.0 \u7684\u6c49\u5316\u5305 | Chinese Language pack for RimWorld Mod Salted"
+ },
+ {
+  "repo": "NiciusB/hardcore-sk-installer",
+  "branch": "main",
+  "stars": 0,
+  "size": 31,
+  "desc": ""
+ },
+ {
+  "repo": "benjaminiserman/MechanoidNightVision",
+  "branch": "master",
+  "stars": 0,
+  "size": 145,
+  "desc": "a Rimworld mod that allows mechanoids to see in the dark"
+ },
+ {
+  "repo": "ChrisF-127/ButcherRotten",
+  "branch": "master",
+  "stars": 0,
+  "size": 486,
+  "desc": "RimWorld mod which makes butchering rotting corpses possible"
+ },
+ {
+  "repo": "JiaRG/RelationsTabLanguage",
+  "branch": "main",
+  "stars": 0,
+  "size": 150,
+  "desc": "A patch to add Rim Languages support in the Relations Tab. And fixed some Relati"
+ },
+ {
+  "repo": "BigDorbo/Now-Playing",
+  "branch": "main",
+  "stars": 0,
+  "size": 782,
+  "desc": "An unobtrusive and noninvasive music display for Rimworld."
+ },
+ {
+  "repo": "ihavespoons/succession",
+  "branch": "main",
+  "stars": 0,
+  "size": 62,
+  "desc": "RimWorld mod + relay server for succession-style multiplayer games"
+ },
+ {
+  "repo": "antoniojmalves/RimMoreMinerals",
+  "branch": "main",
+  "stars": 0,
+  "size": 480,
+  "desc": "Easy-mode RimWorld 1.6 mod: more ore on new maps plus a reworked meteorite syste"
+ },
+ {
+  "repo": "vbardales/Rimworld-Yorkshire-Terrors-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 393,
+  "desc": "RimWorld 1.6 port of Yorkshire Terrors by kagypoo"
+ },
+ {
+  "repo": "vbardales/Rimworld-StuffedDoll-Paintable-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 11,
+  "desc": "RimWorld 1.6 mod"
+ },
+ {
+  "repo": "tr8425/PlayableRecreation",
+  "branch": "PlayableRecreation",
+  "stars": 0,
+  "size": 84022,
+  "desc": "RimWorld 1.6 mod - play the recreation furniture yourself (Team Rostra)"
+ },
+ {
+  "repo": "mrdav30/Rimgate",
+  "branch": "main",
+  "stars": 0,
+  "size": 93869,
+  "desc": "Rimgate is a Stargate inspired mod for Rimworld."
+ },
+ {
+  "repo": "HiDanny666/ThreatLedger",
+  "branch": "main",
+  "stars": 0,
+  "size": 408,
+  "desc": "RimWorld 1.6/1.7 mod: a read-only dashboard that shows exactly why your colony g"
+ },
+ {
+  "repo": "vbardales/Rimworld-More-Storylike-Traits-Francais",
+  "branch": "main",
+  "stars": 0,
+  "size": 12427,
+  "desc": "Fifty-three traits that are people rather than statistics, brought forward from "
+ },
+ {
+  "repo": "1579486875/MiliraKeyComponents",
+  "branch": "main",
+  "stars": 0,
+  "size": 1319,
+  "desc": "RimWorld 1.6 / 1.7 \u6a21\u7ec4\uff1a\u628a\u7c73\u8389\u62c9\u7cfb\u6a21\u7ec4\u91cc\u539f\u672c\u53ea\u80fd\u9760\u5546\u961f\u3001\u5151\u6362\u6216\u62a2\u63a0\u83b7\u5f97\u7684\u5173\u952e\u7269\u54c1\u63a5\u8fdb\u5de5\u4f5c\u53f0 \u2014\u2014 \u8c10\u632f\u5b50\u3001\u592a\u9633\u7194\u7089\u7089\u5fc3\u6a21\u578b\u3001\u516d\u79cd\u804c\u9636\u8bb8\u53ef\u3001\u7075"
+ },
+ {
+  "repo": "vbardales/Rimworld-Crystal-Ball",
+  "branch": "main",
+  "stars": 0,
+  "size": 62188,
+  "desc": "A jade sphere on a clawed stand."
+ },
+ {
+  "repo": "vbardales/Rimworld-Anima-Song",
+  "branch": "main",
+  "stars": 0,
+  "size": 41041,
+  "desc": "Colonists can go and listen to an anima tree sing, as recreation."
+ },
+ {
+  "repo": "jmadkins/hay-forever",
+  "branch": "master",
+  "stars": 0,
+  "size": 3,
+  "desc": "A mod for RimWorld to make hay last act a little more reasonable"
+ },
+ {
+  "repo": "QuantumFury/SmeltableFlakArmour",
+  "branch": "master",
+  "stars": 0,
+  "size": 6,
+  "desc": "A rimworld 1.0 mod that lets you smelt armour into base materials"
+ },
+ {
+  "repo": "TheWhiteCrayon/Quarry",
+  "branch": "master",
+  "stars": 0,
+  "size": 13909,
+  "desc": "Quarry"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-CORE",
+  "branch": "main",
+  "stars": 0,
+  "size": 11572,
+  "desc": ""
+ },
+ {
+  "repo": "imhlq/RimDefence",
+  "branch": "main",
+  "stars": 0,
+  "size": 780,
+  "desc": "A mod for rimworld game"
+ },
+ {
+  "repo": "NightKosh/EnhancedCocoa",
+  "branch": "master",
+  "stars": 0,
+  "size": 20,
+  "desc": ""
+ },
+ {
+  "repo": "Official-Husko/bottle-caps",
+  "branch": "main",
+  "stars": 0,
+  "size": 4601,
+  "desc": "Changes RimWorld Silver to Fallout's Bottle Caps."
+ },
+ {
+  "repo": "vbardales/Rimworld-Vilous-Wildlife-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 421,
+  "desc": "RimWorld 1.6 port of Vilous Wildlife by Ammonite616, set in Vilous by Mick Ono"
+ },
+ {
+  "repo": "vbardales/Rimworld-Tanuki-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 16,
+  "desc": "RimWorld 1.6 mod"
+ },
+ {
+  "repo": "vbardales/Rimworld-The-Ultimate-Insult-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 1564,
+  "desc": "Update of MoFish's \u7ec8\u6781\u4fae\u8fb1 - The Ultimate Insult to RimWorld latest version."
+ },
+ {
+  "repo": "NightKosh/HandyButchering",
+  "branch": "main",
+  "stars": 0,
+  "size": 22,
+  "desc": ""
+ },
+ {
+  "repo": "BigDorbo/Style-Tooltip-Columns",
+  "branch": "main",
+  "stars": 0,
+  "size": 492,
+  "desc": "Displays the style modifier tooltip in four columns for improved readability for"
+ },
+ {
+  "repo": "cxbeq/RimworldRimblings",
+  "branch": "main",
+  "stars": 0,
+  "size": 4309,
+  "desc": "This Rimworld mod adds \"Animalese\" style pawn speech! Think the dialogue in Anim"
+ },
+ {
+  "repo": "Astervolans/StuffablePowerArmor",
+  "branch": "main",
+  "stars": 0,
+  "size": 43,
+  "desc": "RimWorld 1.7 mod: stuffable imperial/mechanitor power armor with configurable ma"
+ },
+ {
+  "repo": "UntouchedWagons/RimefellerResearchTweaks",
+  "branch": "master",
+  "stars": 0,
+  "size": 216,
+  "desc": "This is a simple research tweak mod that makes some of the Rimefeller researches"
+ },
+ {
+  "repo": "pengin0503/rimworld-sigh",
+  "branch": "main",
+  "stars": 0,
+  "size": 4709,
+  "desc": ""
+ },
+ {
+  "repo": "vbardales/Rimworld-RimScent-Extended-Industry-Expansion",
+  "branch": "main",
+  "stars": 0,
+  "size": 12297,
+  "desc": "Work smells like work."
+ },
+ {
+  "repo": "vbardales/Rimworld-Housebroken",
+  "branch": "main",
+  "stars": 0,
+  "size": 24552,
+  "desc": "A trained or intelligent animal makes less mess, and does its business outside i"
+ },
+ {
+  "repo": "FalloutCollaborationProject/FCP-Nuka-Cola",
+  "branch": "main",
+  "stars": 0,
+  "size": 8199,
+  "desc": ""
+ },
+ {
+  "repo": "RimWorks/Rimworld-Quickstarts",
+  "branch": "main",
+  "stars": 0,
+  "size": 1126,
+  "desc": "RimWorld dev quicktest scenarios. Boot straight into a configured colony from th"
+ },
+ {
+  "repo": "vbardales/Rimworld-A-Sloth-Mod-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 43364,
+  "desc": "RimWorld 1.6 port of A Sloth Mod by ThatRubishGamer"
+ },
+ {
+  "repo": "Dragonissa/Time-Since-Save",
+  "branch": "main",
+  "stars": 0,
+  "size": 46,
+  "desc": ""
+ },
+ {
+  "repo": "TabbyMackerel/RatkinRaceHSK-Expended-Redux",
+  "branch": "main",
+  "stars": 0,
+  "size": 725,
+  "desc": "Rimworld Ratkin race mod for Hardcore SK contents expended addon projects"
+ },
+ {
+  "repo": "MasterOfGrey/ATR-Industrial-Automatons",
+  "branch": "main",
+  "stars": 0,
+  "size": 568,
+  "desc": "Submod for Android Tiers Reforged"
+ },
+ {
+  "repo": "StarterCraft/Rimworld-Advanced-Brewery",
+  "branch": "master",
+  "stars": 0,
+  "size": 2815,
+  "desc": "Minor tweaks for beer production: an advanced brewery which allows more efficien"
+ },
+ {
+  "repo": "Daria40K/Persona-Bond-Patch-for-VWE-Coilguns",
+  "branch": "main",
+  "stars": 0,
+  "size": 122,
+  "desc": "Persona Bond Patch for Vanilla Weapons Expanded - Coilguns"
+ },
+ {
+  "repo": "rw-mod/Toggle-Hidden-Conduit-Selectability",
+  "branch": "main",
+  "stars": 0,
+  "size": 1446,
+  "desc": "Toggle Hidden Conduit Selectability"
+ },
+ {
+  "repo": "Lordlony/Configurable-Special-Trees",
+  "branch": "main",
+  "stars": 0,
+  "size": 130,
+  "desc": "Compatibility-conscious RimWorld 1.6 special-tree controls by Lordlony."
+ },
+ {
+  "repo": "vbardales/Rimworld-Tabletop-Dev-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 536,
+  "desc": "RimWorld 1.6 mod"
+ },
+ {
+  "repo": "vbardales/Rimworld-Unruly-Drifter-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 556,
+  "desc": "RimWorld 1.6 mod"
+ },
+ {
+  "repo": "vbardales/Rimworld-Swamp-Monsters-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 1331,
+  "desc": "RimWorld 1.6 port of SwampMonsters by Abrolo"
+ },
+ {
+  "repo": "pengin0503/rimworld-ResourceLedger",
+  "branch": "main",
+  "stars": 0,
+  "size": 1473,
+  "desc": ""
+ },
+ {
+  "repo": "iSkuffed/faith-and-fealty-rw",
+  "branch": "main",
+  "stars": 0,
+  "size": 9420,
+  "desc": "Faith & Fealty is a RimWorld Mod Dedicated to Reworking the Ideology System."
+ },
+ {
+  "repo": "Chrscool8/Peanut-Mod",
+  "branch": "master",
+  "stars": 0,
+  "size": 36937,
+  "desc": "Peanuts (And Peanut Accessories) mod for RimWorld."
+ },
+ {
+  "repo": "HiDanny666/RimWorld-StackPicker",
+  "branch": "main",
+  "stars": 0,
+  "size": 109,
+  "desc": "Stack Picker - RimWorld 1.6/1.7 mod: Alt + Right-click a cell to pick any buildi"
+ },
+ {
+  "repo": "1579486875/LuxandraNeutralRestore",
+  "branch": "master",
+  "stars": 0,
+  "size": 9,
+  "desc": "Luxandra \u4e2d\u7acb\u6212\u5f8b\u8865\u56de \u2014\u2014 \u628a Luxandra Lust 2.0 \u91cc\u88ab\u6ce8\u91ca\u6389\u7684 3 \u4e2a\u300c\u4e2d\u7acb\u300d\u6863\u6212\u5f8b\u91cd\u65b0\u5b9a\u4e49\u56de\u6765\uff08RimWorld 1.6/1.7\uff09"
+ },
+ {
+  "repo": "FalloutCollaborationProject/FCP-Chems",
+  "branch": "main",
+  "stars": 0,
+  "size": 1141,
+  "desc": ""
+ },
+ {
+  "repo": "FalloutCollaborationProject/FCP-Brotherhood-of-Steel",
+  "branch": "main",
+  "stars": 0,
+  "size": 12181,
+  "desc": "FCP Brotherhood of Steel mod"
+ },
+ {
+  "repo": "jtj9817/Quadrunner-mod-rw",
+  "branch": "main",
+  "stars": 0,
+  "size": 3117,
+  "desc": "Personal RimWorld 1.6 mod by jtj9817: utility, rescue and combat robodogs. Core "
+ },
+ {
+  "repo": "vbardales/Rimworld-Ancient-Chinese-Beast-And-Gene-Expanded-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 75177,
+  "desc": "Update of andery233xj, Frolg, DongFang and Ninedaylongbow's \u5c71\u6d77\u5fd7\u602a-\u534e\u590f\u51f6\u517d\u548c\u57fa\u56e0\u6269\u5c55 - Anc"
+ },
+ {
+  "repo": "porohkun/MechanoidRecycling",
+  "branch": "master",
+  "stars": 0,
+  "size": 916,
+  "desc": ""
+ },
+ {
+  "repo": "brisberg/Hivemind",
+  "branch": "master",
+  "stars": 0,
+  "size": 12,
+  "desc": "Hivemind"
+ },
+ {
+  "repo": "Herigony/MapEditTools",
+  "branch": "master",
+  "stars": 0,
+  "size": 2046,
+  "desc": ""
+ },
+ {
+  "repo": "Revolus/RimWorld-Savegame-Compressor",
+  "branch": "master",
+  "stars": 0,
+  "size": 63,
+  "desc": "https://steamcommunity.com/sharedfiles/filedetails/?id=20320"
+ },
+ {
+  "repo": "Daria40K/Alpha-Animals-Patch-for-Outposts-Mines",
+  "branch": "main",
+  "stars": 0,
+  "size": 656,
+  "desc": "Alpha Animals Patch for Vanilla Outposts Expanded Mines "
+ },
+ {
+  "repo": "fl-modding/rimworld-TicksPerSecond",
+  "branch": "main",
+  "stars": 0,
+  "size": 3464,
+  "desc": "Add actual ticks per second to the information display above the pause/speed con"
+ },
+ {
+  "repo": "asemorales/storyteller-dlc-pawns",
+  "branch": "main",
+  "stars": 0,
+  "size": 405,
+  "desc": "A Rimworld mod that adds the storytellers & DLC characters as pawns who can visi"
+ },
+ {
+  "repo": "HiDanny666/RimWorld-AICompute-Public",
+  "branch": "main",
+  "stars": 0,
+  "size": 11933,
+  "desc": "AI Compute Infrastructure - a RimWorld 1.6 mod. Downloads and issue tracker. Sou"
+ },
+ {
+  "repo": "pengin0503/rimworld-Rental-warehouse",
+  "branch": "main",
+  "stars": 0,
+  "size": 450,
+  "desc": ""
+ },
+ {
+  "repo": "vbardales/Rimworld-Props-As-Style",
+  "branch": "main",
+  "stars": 0,
+  "size": 5852,
+  "desc": "Turns furniture and props from other mods into alternative appearances for the v"
+ },
+ {
+  "repo": "sam-hunt/SanguophageLair",
+  "branch": "main",
+  "stars": 0,
+  "size": 450,
+  "desc": "A RimWorld mod adding the sanguophage lair, a rare world quest site"
+ },
+ {
+  "repo": "tekmojo/AutomaticOutfitManager",
+  "branch": "main",
+  "stars": 0,
+  "size": 37517,
+  "desc": "Automatic Outfit Manager is a RimWorld 1.6 mod for area-based work outfits and p"
+ },
+ {
+  "repo": "AlenDio0/MakeYourBulk",
+  "branch": "main",
+  "stars": 0,
+  "size": 2811,
+  "desc": "A RimWorld Mod that lets you create a DIY Bulk Recipe."
+ },
+ {
+  "repo": "vbardales/Rimworld-Many-Happy-Returns",
+  "branch": "main",
+  "stars": 0,
+  "size": 13971,
+  "desc": "Colonists notice their own birthday, and they notice whether anyone else did."
+ },
+ {
+  "repo": "vbardales/Rimworld-Never-Out-Of-Print",
+  "branch": "main",
+  "stars": 0,
+  "size": 25934,
+  "desc": ""
+ },
+ {
+  "repo": "FalloutCollaborationProject/FCP-Wastelanders",
+  "branch": "main",
+  "stars": 0,
+  "size": 16445,
+  "desc": ""
+ },
+ {
+  "repo": "Dragonissa/No-Infestation",
+  "branch": "main",
+  "stars": 0,
+  "size": 304,
+  "desc": ""
+ },
+ {
+  "repo": "vbardales/Rimworld-Folding-Skateboard-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 15015,
+  "desc": "A skateboard that boosts pawn movement speed while in use. Published without the"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "stars": 0,
+  "size": 608,
+  "desc": ""
+ },
+ {
+  "repo": "thakyZ/TrenchCatsNoHate",
+  "branch": "master",
+  "stars": 0,
+  "size": 202,
+  "desc": "Patches the Trench Cats so that they aren't ever xenophobic."
+ },
+ {
+  "repo": "ChrisF-127/SimpleSidearms_SwitchWeapons",
+  "branch": "master",
+  "stars": 0,
+  "size": 519,
+  "desc": "RimWorld mod which extends the Simple Sidearms mod with the ability to quickly s"
+ },
+ {
+  "repo": "swagata0207/RimworldModProjects",
+  "branch": "main",
+  "stars": 0,
+  "size": 95,
+  "desc": "A mod pack for Rimworld (contains several new weapons and a helmet) to make the "
+ },
+ {
+  "repo": "Gesugao-san/RimWorld_PainImplant",
+  "branch": "master",
+  "stars": 0,
+  "size": 304,
+  "desc": ""
+ },
+ {
+  "repo": "Daria40K/Persona-Bond-Patch-for-VFE-Pirates",
+  "branch": "main",
+  "stars": 0,
+  "size": 227,
+  "desc": "Persona Bond Patch for Vanilla Factions Expanded - Pirates"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "stars": 0,
+  "size": 8817,
+  "desc": "usemod for Rimworld affecting miscellaneous textures."
+ },
+ {
+  "repo": "CraftyConsumer05/BrokenWeaponsMod",
+  "branch": "main",
+  "stars": 0,
+  "size": 50,
+  "desc": "This is a Rimworld Mod adding overly broken equipments into the game"
+ },
+ {
+  "repo": "yimicat/RimWorld-Black_Tape_Project_for_Nals_Realistic_Body_zh",
+  "branch": "main",
+  "stars": 0,
+  "size": 199,
+  "desc": "RimWorld mod Black Tape Project for Nal's Realistic Body_zh"
+ },
+ {
+  "repo": "sam-hunt/ArchotechAndroidHardware",
+  "branch": "main",
+  "stars": 0,
+  "size": 1044,
+  "desc": "A RimWorld mod adding archotech-tier body parts for Vanilla Races Expanded - And"
+ },
+ {
+  "repo": "coolnether123/TaskInterrupt",
+  "branch": "main",
+  "stars": 0,
+  "size": 14970,
+  "desc": "Adds a safe Interrupt command for controllable colonists, slaves, children, and "
+ },
+ {
+  "repo": "agung167/rimworld-trainer",
+  "branch": "main",
+  "stars": 0,
+  "size": 27,
+  "desc": "Enables god mode, instant research, and infinite resources for RimWorld."
+ },
+ {
+  "repo": "vbardales/Rimworld-More-Storylike-Traits-Body-and-Mind",
+  "branch": "main",
+  "stars": 0,
+  "size": 18,
+  "desc": "Nineteen traits about what a colonist is made of, and twelve Biotech genes for t"
+ },
+ {
+  "repo": "AmCh-Q/RimWorldMod_ImprovedNeedIndicator",
+  "branch": "main",
+  "stars": 0,
+  "size": 841,
+  "desc": "Adds tooltip text to inform the player how long a pawn has until mood debuffs."
+ },
+ {
+  "repo": "Rickynewts/Unstable-Genetics-And-Xenotypes",
+  "branch": "main",
+  "stars": 0,
+  "size": 2507,
+  "desc": "C#Rimworld Mod"
+ },
+ {
+  "repo": "vbardales/Rimworld-Penguins-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 8146,
+  "desc": "Two penguins for the cold maps. Published without the original author's explicit"
+ },
+ {
+  "repo": "vbardales/Rimworld-Rotmeth-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 9624,
+  "desc": "RimWorld 1.6 mod"
+ },
+ {
+  "repo": "vbardales/Rimworld-Extinguish-Refuelables-Compatibility-Patch-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 10593,
+  "desc": "A latest Rimworld version port of Keshash's Extinguish Refuelables Compatibilty "
+ },
+ {
+  "repo": "Dragonissa/Character-Editor-Skill-Fix",
+  "branch": "main",
+  "stars": 0,
+  "size": 50,
+  "desc": ""
+ },
+ {
+  "repo": "JesterRomut/rimworld-forcerest-mod",
+  "branch": "master",
+  "stars": 0,
+  "size": 2461,
+  "desc": "blessed are the half-cyclers, for their new \"force rest\" button."
+ },
+ {
+  "repo": "ArcticOwl-Dev/DoNotAutoCutTrees",
+  "branch": "master",
+  "stars": 0,
+  "size": 5076,
+  "desc": "a RimWorld  Mod "
+ },
+ {
+  "repo": "SarimSyed/ImprovisedMedicine_Rimworld",
+  "branch": "main",
+  "stars": 0,
+  "size": 9,
+  "desc": "My first attempt at making a Rimworld mod. I always felt like there should be so"
+ },
+ {
+  "repo": "vbardales/Rimworld-Zen-Garden-Plus-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 393,
+  "desc": "Three Japanese drinks with their full chain from crop to bottle - crabapple wine"
+ },
+ {
+  "repo": "vbardales/Rimworld-Moa-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 13381,
+  "desc": "The moa from Halo Reach, brought forward to RimWorld latest version."
+ },
+ {
+  "repo": "vbardales/Rimworld-Precious-Stones-And-Jewelry-Enhanced-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 6169,
+  "desc": "A mood bonus driven by the beauty of the material a colonist's weapon and clothe"
+ },
+ {
+  "repo": "vbardales/Rimworld-Retro-Joy-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 12799,
+  "desc": "RimWorld 1.6 mod"
+ },
+ {
+  "repo": "vbardales/Rimworld-Halloween-Monster-Mash-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 14796,
+  "desc": "Killer_Diller's \"[KD] Halloween Monster Mash\" carried to RimWorld latest version"
+ },
+ {
+  "repo": "IyedBecheikh/AdvancedPlantGenetics",
+  "branch": "main",
+  "stars": 0,
+  "size": 3358,
+  "desc": "RimWorld 1.6 mod: plant genetics as a full progression path, from tribal seed sa"
+ },
+ {
+  "repo": "och1ai/VRE-Android-Overhaul-Patch",
+  "branch": "main",
+  "stars": 0,
+  "size": 3500,
+  "desc": "An expansion for Vanilla Races Expanded - Androids with more options and easier "
+ },
+ {
+  "repo": "ilyvion/new-and-improved-xml-comps",
+  "branch": "main",
+  "stars": 0,
+  "size": 283,
+  "desc": ""
+ },
+ {
+  "repo": "aspctt/rimward-turrets",
+  "branch": "main",
+  "stars": 0,
+  "size": 272,
+  "desc": "RimWorld mod that adds new turrets to your defenses, with Combat Extended and Be"
+ },
+ {
+  "repo": "jdueadev/RimGym",
+  "branch": "main",
+  "stars": 0,
+  "size": 2150,
+  "desc": ""
+ },
+ {
+  "repo": "RimWorld-RimMind-Mod/RimWorld-RimMind-Mod-Memory",
+  "branch": "main",
+  "stars": 0,
+  "size": 989,
+  "desc": "Three-tier memory architecture (Active, Archive, Dark) with temporal context & p"
+ },
+ {
+  "repo": "mushroomTW/RimLLM-Framework",
+  "branch": "main",
+  "stars": 0,
+  "size": 45671,
+  "desc": "A RimWorld mod framework that provides a resilient, provider-agnostic LLM SDK fo"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-1",
+  "branch": "master",
+  "stars": 0,
+  "size": 5312,
+  "desc": ""
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Community",
+  "branch": "main",
+  "stars": 0,
+  "size": 1962,
+  "desc": ""
+ },
+ {
+  "repo": "kathanon/RimWorld-PrisonerUtil",
+  "branch": "main",
+  "stars": 0,
+  "size": 4035,
+  "desc": ""
+ },
+ {
+  "repo": "WVCSergkart/WVC_Core",
+  "branch": "main",
+  "stars": 0,
+  "size": 10920,
+  "desc": ""
+ },
+ {
+  "repo": "GazLloyd/BonsaiBegone",
+  "branch": "master",
+  "stars": 0,
+  "size": 150,
+  "desc": "RimWorld mod that removes the message about bonsai trees rotting"
+ },
+ {
+  "repo": "Geoffery10/RW-Geofferys-Art-Sculptures",
+  "branch": "main",
+  "stars": 0,
+  "size": 2837,
+  "desc": "My First Rimworld Mod"
+ },
+ {
+  "repo": "DaraynLB/DogsDontDie",
+  "branch": "main",
+  "stars": 0,
+  "size": 3595,
+  "desc": ""
+ },
+ {
+  "repo": "JiaRG/CenterMarker",
+  "branch": "main",
+  "stars": 0,
+  "size": 374,
+  "desc": "A widget is used to locate the center point of the current map."
+ },
+ {
+  "repo": "sushuyu/FinnishLongDrink",
+  "branch": "main",
+  "stars": 0,
+  "size": 3081,
+  "desc": "My first mod for RimWorld, including the necessary research and ingredients to m"
+ },
+ {
+  "repo": "Jackylee06/Bloodbound-Covenant",
+  "branch": "main",
+  "stars": 0,
+  "size": 123179,
+  "desc": "Open-source RimWorld 1.6 implant mod centered on blood covenants, sacrifice, and"
+ },
+ {
+  "repo": "mustafa-ans/ExpandedIdeologies",
+  "branch": "master",
+  "stars": 0,
+  "size": 143,
+  "desc": "A respectful, educational RimWorld (Ideology DLC) mod that represents real-world"
+ },
+ {
+  "repo": "vbardales/Rimworld-Zoo-Home-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 185,
+  "desc": "A RimWorld 1.6 port of goldfish's Zoo-Home (alpha 15, 2016): six crops, six juic"
+ },
+ {
+  "repo": "Zokl17/SCP-Foundation-Ouroboros",
+  "branch": "main",
+  "stars": 0,
+  "size": 168899,
+  "desc": "SCP Foundation \u2014 Ouroboros \u0434\u043b\u044f RimWorld 1.6 \u0438 1.7: \u0430\u043d\u043e\u043c\u0430\u043b\u0438\u0438, \u0438\u0441\u0441\u043b\u0435\u0434\u043e\u0432\u0430\u043d\u0438\u044f \u0438 \u0441\u044e\u0436\u0435"
+ },
+ {
+  "repo": "Geoffery10/RW-Sakura-Hair",
+  "branch": "main",
+  "stars": 0,
+  "size": 12942,
+  "desc": "Rimworld Hairstyle Mod"
+ },
+ {
+  "repo": "vbardales/Rimworld-Insects-Have-No-Bones-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 9240,
+  "desc": "A RimWorld 1.6 port of SirMashedPotato and Hiroyan's Insects don't have bones, r"
+ },
+ {
+  "repo": "vbardales/Rimworld-Adaptive-Storage-Neolithic-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 91846,
+  "desc": "Tribal storage for the Adaptive Storage Framework."
+ },
+ {
+  "repo": "vbardales/Rimworld-A-Certain-Series-Creatures-And-Hair-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 61802,
+  "desc": "Two creatures and forty-one hairstyles, taken out of \u67d0\u7cfb\u5217MOD by \u6df7\u6c8c\u306e\u5473\u65b9 and brought"
+ },
+ {
+  "repo": "Mythos/RimWorld-Diseases-Overhauled",
+  "branch": "develop",
+  "stars": 0,
+  "size": 771,
+  "desc": ""
+ },
+ {
+  "repo": "niek1414/HumanStoryteller",
+  "branch": "master",
+  "stars": 0,
+  "size": 2651,
+  "desc": "This is a storymaker for Rimworld! "
+ },
+ {
+  "repo": "ChrisF-127/BodyPartHP",
+  "branch": "master",
+  "stars": 0,
+  "size": 434,
+  "desc": "RimWorld mod through which the hitpoints of each body part used in the game can "
+ },
+ {
+  "repo": "Daria40K/Persona-Bond-Patch-for-ET-Foxys-Armory-2",
+  "branch": "main",
+  "stars": 0,
+  "size": 440,
+  "desc": "Persona Bond Patch for Eccentric Tech - Foxy's Armory 2.0"
+ },
+ {
+  "repo": "onekum/lifter_job_patch",
+  "branch": "main",
+  "stars": 0,
+  "size": 40,
+  "desc": "Patches \"Lifter Plz Do More Jobs\" to make lifters not be able to strip."
+ },
+ {
+  "repo": "BigDorbo/Instant-Terrain-Info",
+  "branch": "main",
+  "stars": 0,
+  "size": 458,
+  "desc": "Resizes the terrain info box for Rimworld."
+ },
+ {
+  "repo": "JoyfulReaper/TheGodsAreReal",
+  "branch": "main",
+  "stars": 0,
+  "size": 509,
+  "desc": "Dynamic deity worship for RimWorld. Earn favor through devotion... or suffer div"
+ },
+ {
+  "repo": "vbardales/Rimworld-Reading-Bonus-and-Bookshelf-Patched",
+  "branch": "main",
+  "stars": 0,
+  "size": 2302,
+  "desc": "Update of Kutake's \u9605\u8bfb\u52a0\u6210\u4e0e\u4e66\u67b6patch (Reading Bonus and Bookshelf Patch) to RimWorld "
+ },
+ {
+  "repo": "vbardales/Rimworld-Tamago-Meshi-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 26,
+  "desc": "Six egg dishes, cooked at either vanilla stove from ordinary ingredients."
+ },
+ {
+  "repo": "UntouchedWagons/MoreGizmos",
+  "branch": "master",
+  "stars": 0,
+  "size": 35,
+  "desc": ""
+ },
+ {
+  "repo": "lenghuan94-lab/SimpleDoorLock",
+  "branch": "main",
+  "stars": 0,
+  "size": 2748,
+  "desc": "\u7b80\u5355\u95e8\u9501 / Simple Door Lock \u2014 permissions, linked presets and bed access for RimWorl"
+ },
+ {
+  "repo": "RGBcript/lodeon-admin-app",
+  "branch": "master",
+  "stars": 0,
+  "size": 177,
+  "desc": "Gestor y diagn\u00f3stico de mods para RimWorld 1.7"
+ },
+ {
+  "repo": "pengin0503/Rimworld-Recruitment",
+  "branch": "main",
+  "stars": 0,
+  "size": 573,
+  "desc": ""
+ },
+ {
+  "repo": "greedy-chapa/UnloadHere-RimWorld-mod",
+  "branch": "master",
+  "stars": 0,
+  "size": 1862,
+  "desc": ""
+ },
+ {
+  "repo": "vbardales/Rimworld-Vanilla-Experimentals-For-Facial-Animation-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 5593,
+  "desc": "Unofficial adaptation of Vanilla Experimentals for Facial Animation by Sunshiney"
+ },
+ {
+  "repo": "vbardales/Rimworld-Perfectly-Generic-Item-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 12296,
+  "desc": "Update of Ogliss' Perfectly Generic Item to RimWorld latest version."
+ },
+ {
+  "repo": "vbardales/Rimworld-RimBabel",
+  "branch": "main",
+  "stars": 0,
+  "size": 11606,
+  "desc": "Translate RimWorld mods once, the same way in every mod, and ship the result as "
+ },
+ {
+  "repo": "UrekD/RimPrison",
+  "branch": "main",
+  "stars": 0,
+  "size": 7792,
+  "desc": "Proof of concept: Prison Architect-style prison management mod for RimWorld 1.7 "
+ },
+ {
+  "repo": "vbardales/Rimworld-Megabees-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 16662,
+  "desc": "RimWorld 1.6 port of Megabees by zoura3025"
+ },
+ {
+  "repo": "Dragonissa/Missing-Resources-Info",
+  "branch": "main",
+  "stars": 0,
+  "size": 207,
+  "desc": ""
+ },
+ {
+  "repo": "vbardales/Rimworld-Nelim-Pickle-Tools",
+  "branch": "main",
+  "stars": 0,
+  "size": 180991,
+  "desc": "Shared Pickle steps and tooling for testing RimWorld mods. Development only, nev"
+ },
+ {
+  "repo": "vbardales/Rimworld-Architect-Studio",
+  "branch": "main",
+  "stars": 0,
+  "size": 37964,
+  "desc": "Organise the Architect menu from inside the game, without restarting."
+ },
+ {
+  "repo": "vbardales/Rimworld-Contented-Livestock",
+  "branch": "main",
+  "stars": 0,
+  "size": 225308,
+  "desc": "This mod makes how you keep an animal decide what it gives you."
+ },
+ {
+  "repo": "Tranberry/Rimworld-Modding",
+  "branch": "master",
+  "stars": 0,
+  "size": 513,
+  "desc": " R2-Series race for RimWorld Humanoid Races mod"
+ },
+ {
+  "repo": "SirMashedPotato/ESCP-Ayleid",
+  "branch": "main",
+  "stars": 0,
+  "size": 2919,
+  "desc": "The Ayleid race for RimWorld. Part of the ESCP."
+ },
+ {
+  "repo": "SirMashedPotato/ESCP-Chimer",
+  "branch": "main",
+  "stars": 0,
+  "size": 2415,
+  "desc": "Chimer race and faction mod for RimWorld, part of the ESCP."
+ },
+ {
+  "repo": "Daria40K/Persona-Bond-Patch-for-GlitterGats",
+  "branch": "main",
+  "stars": 0,
+  "size": 122,
+  "desc": "Persona Bond Patch for [TMC] GlitterGats"
+ },
+ {
+  "repo": "martinlyra/rw-mod-flawless-electronics",
+  "branch": "master",
+  "stars": 0,
+  "size": 216,
+  "desc": ""
+ },
+ {
+  "repo": "Wil-Rimworld-Mods/DietCompliantSurvivalMeals",
+  "branch": "main",
+  "stars": 0,
+  "size": 260,
+  "desc": "Adds vegetarian and carnivorous survival meals."
+ },
+ {
+  "repo": "fl-modding/rimworld-MVMR",
+  "branch": "main",
+  "stars": 0,
+  "size": 364,
+  "desc": "Mod that adjust's the amount of resources you receive when mining vanilla resour"
+ },
+ {
+  "repo": "fl-modding/rimworld-MinifyIdeology",
+  "branch": "main",
+  "stars": 0,
+  "size": 356,
+  "desc": "A simple mod that makes the items added from Ideology minifiable in the game Rim"
+ },
+ {
+  "repo": "MrHydralisk/Layered-Atmosphere-Orbit",
+  "branch": "main",
+  "stars": 0,
+  "size": 4176,
+  "desc": "Adding multi-layered atmosphere and orbit. Adding Luna moon and support for new "
+ },
+ {
+  "repo": "sysrqmagician/RRSS_CE_Compat",
+  "branch": "main",
+  "stars": 0,
+  "size": 3,
+  "desc": "Compatibility patch for Research Reinvented: Stepping Stones and Combat Extended"
+ },
+ {
+  "repo": "Flia/PanaquaticZone",
+  "branch": "main",
+  "stars": 0,
+  "size": 2655,
+  "desc": "A Rimworld mod that adds a standalone aquatic growing zone for water plants."
+ },
+ {
+  "repo": "FalloutCollaborationProject/FCP-Power-Armor",
+  "branch": "main",
+  "stars": 0,
+  "size": 2327,
+  "desc": ""
+ },
+ {
+  "repo": "pengin0503/rimworld-raid-check",
+  "branch": "main",
+  "stars": 0,
+  "size": 169,
+  "desc": ""
+ },
+ {
+  "repo": "vbardales/Rimworld-Processor-Framework-VCE-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 9967,
+  "desc": "Runs Vanilla Cooking Expanded's cheese press, electric pot, stew pot and soy fer"
+ },
+ {
+  "repo": "vbardales/Rimworld-Dalmatians-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 19793,
+  "desc": "One dog. A dalmatian: a medium-sized, spotted, sweet-natured pet that nuzzles, t"
+ },
+ {
+  "repo": "vbardales/Rimworld-Nelim-Animals-Naturally",
+  "branch": "main",
+  "stars": 0,
+  "size": 20665,
+  "desc": "R\u00e9\u00e9quilibre les animaux entre eux sur une base biologique."
+ },
+ {
+  "repo": "vbardales/Rimworld-Bill-Autopilot",
+  "branch": "main",
+  "stars": 0,
+  "size": 26433,
+  "desc": "Say once what a workbench is for, and stop rewriting its bill list."
+ },
+ {
+  "repo": "sam-hunt/OverlordWarcasket",
+  "branch": "main",
+  "stars": 0,
+  "size": 10202,
+  "desc": "A RimWorld mod adding a mechanitor command warcasket set for Vanilla Factions Ex"
+ },
+ {
+  "repo": "jakevose/RimWorldModListing",
+  "branch": "master",
+  "stars": 0,
+  "size": 54,
+  "desc": "List, package, and/or publish the RimWorld mods you're playing."
+ },
+ {
+  "repo": "ScribioTeam/Initiative-Petits-Mods",
+  "branch": "master",
+  "stars": 0,
+  "size": 564,
+  "desc": "French translation of several small mods"
+ },
+ {
+  "repo": "Daria40K/Persona-Bond-Patch-for-Beyond-Ultratech-Smart-Weapons",
+  "branch": "main",
+  "stars": 0,
+  "size": 128,
+  "desc": "Persona Bond Patch for Beyond Ultratech: Smart Weapons"
+ },
+ {
+  "repo": "SirMashedPotato/ESCP-Dunmer",
+  "branch": "main",
+  "stars": 0,
+  "size": 13736,
+  "desc": "Dunmer race and factions for RimWorld. Now part of the ESCP."
+ },
+ {
+  "repo": "AmCh-Q/RimWorldMod_Configurable-Deconstruct-Percentage",
+  "branch": "main",
+  "stars": 0,
+  "size": 193,
+  "desc": "Adds many options to the amount of material returned when a building is deconstr"
+ },
+ {
+  "repo": "ilyvion/retain-strip-on-death",
+  "branch": "main",
+  "stars": 0,
+  "size": 404,
+  "desc": ""
+ },
+ {
+  "repo": "GitHubRise/ColonyKit",
+  "branch": "main",
+  "stars": 0,
+  "size": 24958,
+  "desc": "RimWorld 1.6 \u6b96\u6c11\u5730\u5957\u4ef6\uff1a\u751f\u6d3b\u8bbe\u65bd\u6846\u67b6 + \u536b\u751f / \u7acb\u4f53\u5e93 / \u519c\u4e1a / \u673a\u5668\u4eba / \u84dd\u56fe / \u4fdd\u6e29 / \u6c49\u5316\u3002"
+ },
+ {
+  "repo": "vbardales/Rimworld-Work-Studio",
+  "branch": "main",
+  "stars": 0,
+  "size": 71610,
+  "desc": "Reorganize the Work tab from inside the game, without restarting."
+ },
+ {
+  "repo": "sam-hunt/UniqueMeleeWeapons",
+  "branch": "main",
+  "stars": 0,
+  "size": 23650,
+  "desc": "A RimWorld mod adding Odyssey unique weapon variants and traits to vanilla melee"
+ },
+ {
+  "repo": "sam-hunt/BetterTradersGuild",
+  "branch": "main",
+  "stars": 0,
+  "size": 7479,
+  "desc": "A RimWorld mod enhancing the Odyssey Traders Guild faction"
+ },
+ {
+  "repo": "vbardales/Rimworld-Epona-Instruments-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 24912,
+  "desc": "Unofficial RimWorld 1.6 recreation extraction: bagpipes and accordion. Third-par"
+ },
+ {
+  "repo": "vbardales/Rimworld-For-The-Occasion",
+  "branch": "main",
+  "stars": 0,
+  "size": 14840,
+  "desc": "Colonists get ready for a ceremony instead of turning up to it in work clothes, "
+ },
+ {
+  "repo": "AbelMGitH/GunNut-KRISS-Vector",
+  "branch": "main",
+  "stars": 0,
+  "size": 2956,
+  "desc": ""
+ },
+ {
+  "repo": "ZzZombo/RimWorld-AnimalCage",
+  "branch": "master",
+  "stars": 0,
+  "size": 814,
+  "desc": ""
+ },
+ {
+  "repo": "Caulaflower/CEEE",
+  "branch": "main",
+  "stars": 0,
+  "size": 1233,
+  "desc": "A CE submod adding magazines, small squad tactics and possibly more"
+ },
+ {
+  "repo": "FelipheMP/rimworld_git_mods_installer_updater",
+  "branch": "main",
+  "stars": 0,
+  "size": 66,
+  "desc": "Python scripts for installing/updating RimWorld mods that have public git reposi"
+ },
+ {
+  "repo": "as5611198/PrisonerDiplomacy",
+  "branch": "main",
+  "stars": 0,
+  "size": 11155,
+  "desc": "RimWorld 1.6 Prisoner Diplomacy mod with deterministic negotiations, events, ext"
+ },
+ {
+  "repo": "alztrk/remember-debug-log-auto-open",
+  "branch": "master",
+  "stars": 0,
+  "size": 916,
+  "desc": "RimWorld mod that remembers the Debug Log Auto-open setting between game session"
+ },
+ {
+  "repo": "Mezo1122/RiMCP_hybrid",
+  "branch": "main",
+  "stars": 0,
+  "size": 5197,
+  "desc": "\ud83d\udee0\ufe0f Build a flexible search and navigation tool for RimWorld\u2019s source code and XM"
+ },
+ {
+  "repo": "coolnether123/FilterSignals",
+  "branch": "main",
+  "stars": 0,
+  "size": 1954,
+  "desc": "See what this colony can produce directly inside RimWorld item filters."
+ },
+ {
+  "repo": "coolnether123/SOS2WeaponReadouts",
+  "branch": "main",
+  "stars": 0,
+  "size": 935,
+  "desc": "Adds the missing per-shot information to Save Our Ship 2 weapons without changin"
+ },
+ {
+  "repo": "wtrstylus-331/Rimworld-Explosive-Vests",
+  "branch": "master",
+  "stars": 0,
+  "size": 648,
+  "desc": "A RimWorld mod that adds several types of apparel that can be worn by pawns and "
+ },
+ {
+  "repo": "vbardales/Rimworld-Venus-Touch-Waistlines",
+  "branch": "main",
+  "stars": 0,
+  "size": 786061,
+  "desc": "RimWorld 1.6 add-on to TailorMade: makes the bands garments are fitted into adju"
+ },
+ {
+  "repo": "Allvoid/ItemReroll-Rimworld",
+  "branch": "main",
+  "stars": 0,
+  "size": 133,
+  "desc": "RimWorld mod. Adds a Reroll button to items in development mode: re-rolls weapon"
+ },
+ {
+  "repo": "hnhyhjj-hub/PerfProbe",
+  "branch": "main",
+  "stars": 0,
+  "size": 288,
+  "desc": "RimWorld 1.7 \u8fd0\u884c\u65f6\u6027\u80fd\u63a2\u9488\uff1a\u53ea\u8bfb\u89c2\u5bdf\uff0c\u628a\u6bcf tick \u7684\u5f00\u9500\u5f52\u56e0\u5230\u5177\u4f53\u5efa\u7b51/\u7269\u54c1/\u4eba\u7269/\u7ec4\u4ef6/\u4e8b\u4ef6\u3002\u95ee\u9898\u53cd\u9988\u8bf7\u9644\u300c\u5bfc\u51fa\u53cd\u9988\u5305\u300d\u751f\u6210\u7684 zip\u3002"
+ },
+ {
+  "repo": "RimWorld-RimMind-Mod/RimWorld-RimMind-Mod-Dialogue",
+  "branch": "main",
+  "stars": 0,
+  "size": 1113,
+  "desc": "Dynamic context-aware colonist conversations (Pawn-to-Pawn & Player-to-Pawn) wit"
+ },
+ {
+  "repo": "vbardales/Rimworld-Colorful-Coats-Vanilla-Animals-Expanded-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 57326,
+  "desc": "Coat variations for the pets and wildlife of Vanilla Animals Expanded. Published"
+ },
+ {
+  "repo": "vbardales/Rimworld-Alpha-Mythology-Renew",
+  "branch": "main",
+  "stars": 0,
+  "size": 83129,
+  "desc": "Unofficial RimWorld 1.6 port of Alpha Mythology; no upstream redistribution lice"
+ },
+ {
+  "repo": "thakyZ/nekos-epoe-patch",
+  "branch": "master",
+  "stars": 0,
+  "size": 725,
+  "desc": "EPOE patch. Load under Nekos and EPOE. [Mirror]"
+ },
+ {
+  "repo": "allaryin/rimworld-modlist-sync",
+  "branch": "master",
+  "stars": 0,
+  "size": 21,
+  "desc": "A little command line tool for manipulating RimWorld mod config."
+ },
+ {
+  "repo": "JoyfulReaper/PanicZoneToggler",
+  "branch": "main",
+  "stars": 0,
+  "size": 1464,
+  "desc": "Force RimWorld pawns into the panic zone with the click of a button or press of "
+ },
+ {
+  "repo": "Daria40K/Persona-Bond-Patch-for-Cerberus-Weapons",
+  "branch": "main",
+  "stars": 0,
+  "size": 265,
+  "desc": "Persona Bond Patch for Cerberus Weapons"
+ },
+ {
+  "repo": "thakyZ/powerswitch_patch",
+  "branch": "master",
+  "stars": 0,
+  "size": 16,
+  "desc": "Patch for the RimWorld mod called PowerSwitch"
+ },
+ {
+  "repo": "SirMashedPotato/MorrowRim-Dunmer",
+  "branch": "main",
+  "stars": 0,
+  "size": 8176,
+  "desc": ""
+ },
+ {
+  "repo": "Hazzer/release-script",
+  "branch": "master",
+  "stars": 0,
+  "size": 4,
+  "desc": "Python script for modders. Copy files from development directory to Rimworld mod"
+ },
+ {
+  "repo": "fl-modding/rimworld-TradingSpot",
+  "branch": "main",
+  "stars": 0,
+  "size": 451,
+  "desc": "A designated spot for traders to stop at in the game Rimworld"
+ },
+ {
+  "repo": "onekum/mech_pawn_patch",
+  "branch": "main",
+  "stars": 0,
+  "size": 286,
+  "desc": "patch to make various changes to mech pawns from \"Persona Mechanoid Pawns\""
+ },
+ {
+  "repo": "DaraynLB/SimpleCraftingQuality",
+  "branch": "main",
+  "stars": 0,
+  "size": 960,
+  "desc": ""
+ },
+ {
+  "repo": "yanyu-TAT/Rimworld-Better_Commands",
+  "branch": "main",
+  "stars": 0,
+  "size": 297,
+  "desc": "\u5411\u6e38\u620f\u4e2d\u6dfb\u52a0\u4e86\u7c7b\u4f3cRTS\u6e38\u620f\u7684\u6307\u4ee4\u7684\u73af\u4e16\u754c\u6a21\u7ec4\u3002"
+ },
+ {
+  "repo": "sam-hunt/ShipcrackerWarcasket",
+  "branch": "main",
+  "stars": 0,
+  "size": 12067,
+  "desc": "A RimWorld mod adding a late-game warcasket set for Vanilla Factions Expanded - "
+ },
+ {
+  "repo": "coolnether123/PrisonerInteractionTimer",
+  "branch": "main",
+  "stars": 0,
+  "size": 417,
+  "desc": "Shows the selected prisoner's live vanilla interaction cooldown, next eligible t"
+ },
+ {
+  "repo": "vbardales/Rimworld-Joy-Rescue",
+  "branch": "main",
+  "stars": 0,
+  "size": 8464,
+  "desc": "Makes unusable recreation buildings usable again."
+ },
+ {
+  "repo": "vbardales/Rimworld-Manure-Composting",
+  "branch": "main",
+  "stars": 0,
+  "size": 8303,
+  "desc": "A companion to Burok's Manure that connects it to Dubs Bad Hygiene."
+ },
+ {
+  "repo": "Allvoid/NoMetabolismLimit-Rimworld",
+  "branch": "main",
+  "stars": 0,
+  "size": 30752,
+  "desc": "Removes the -5 metabolism cap from genes (Rimworld, Biotech DLC)"
+ },
+ {
+  "repo": "1579486875/UniversalBedFacilityCompat",
+  "branch": "main",
+  "stars": 0,
+  "size": 873,
+  "desc": "RimWorld 1.6 / 1.7 \u517c\u5bb9\u6a21\u7ec4\uff1a\u6253\u901a\u6a21\u7ec4\u4e4b\u95f4\u300c\u5e8a\u300d\u4e0e\u300c\u5e8a\u94fa\u5bb6\u5177\u300d\u7684\u58c1\u5792 \u2014\u2014 \u8ba9\u6a21\u7ec4\u5e8a\u80fd\u7528\u4e0a\u5176\u4ed6\u6a21\u7ec4\u7684\u8863\u67dc\uff0c\u4e5f\u8ba9\u5176\u4ed6\u6a21\u7ec4\u7684\u8863\u67dc\u80fd\u4f5c\u7528\u4e8e\u6a21\u7ec4\u5e8a\u3002\u7eaf"
+ },
+ {
+  "repo": "FalloutCollaborationProject/FCP-Raiders",
+  "branch": "main",
+  "stars": 0,
+  "size": 8105,
+  "desc": ""
+ },
+ {
+  "repo": "sam-hunt/ToxinWarcasket",
+  "branch": "main",
+  "stars": 0,
+  "size": 14170,
+  "desc": "A RimWorld mod adding a heavy chemical-warfare warcasket set for Vanilla Faction"
+ },
+ {
+  "repo": "vbardales/Rimworld-Fieldwork-Companions",
+  "branch": "main",
+  "stars": 0,
+  "size": 18940,
+  "desc": "Follow master while doing field work functionality."
+ },
+ {
+  "repo": "vbardales/Rimworld-Flavor-Text-Extended",
+  "branch": "main",
+  "stars": 0,
+  "size": 45785,
+  "desc": "Extension of hekmo's Flavor Text mod"
+ },
+ {
+  "repo": "Dragonissa/Rescuee-Joiner-Plus-Language-Fix",
+  "branch": "main",
+  "stars": 0,
+  "size": 82,
+  "desc": ""
+ }
+]

@@ -58,6 +58,21 @@ jobs:
           mkdir -p out
           bash ci/assemble.sh "$PWD/run" > out/assemble.log 2>&1
           python3 ci/make_leak_mod.py --run "$PWD/run" | tee out/leakmod.txt
+          python3 ci/make_multimod.py --run "$PWD/run" --source "$PWD/game/Resources/Textures" | tee out/multimod.txt
+          sed -i 's#<li>waylith.leakrepro</li>#<li>waylith.leakrepro</li>\n    <li>waylith.multileak</li>\n    <li>waylith.ddsprobe</li>#' ci/ModsConfig.leak.xml
+
+          # DDS format fixtures, shipped the way a weapon mod ships them: loose .dds with an inner .png
+          mkdir -p run/Mods/DdsProbe/About run/Mods/DdsProbe/Textures/Things/DdsProbe
+          printf '%s\n' '<?xml version="1.0" encoding="utf-8"?>' '<ModMetaData>' '  <name>DdsProbe</name>' '  <author>ci</author>' '  <packageId>waylith.ddsprobe</packageId>' '  <supportedVersions><li>1.7</li></supportedVersions>' '</ModMetaData>' > run/Mods/DdsProbe/About/About.xml
+          cp ddsfix/bc7.dds  run/Mods/DdsProbe/Textures/Things/DdsProbe/Bc7.dds
+          cp ddsfix/bc5.dds  run/Mods/DdsProbe/Textures/Things/DdsProbe/Bc5.dds
+          cp ddsfix/dxt3.dds run/Mods/DdsProbe/Textures/Things/DdsProbe/Dxt3.dds
+          cp ddsfix/png_only.png run/Mods/DdsProbe/Textures/Things/DdsProbe/PngOnly.png
+          cp ddsfix/shadow.png   run/Mods/DdsProbe/Textures/Things/DdsProbe/Shadow.png
+          cp ddsfix/shadow.dds   run/Mods/DdsProbe/Textures/Things/DdsProbe/Shadow.dds
+          # case fixture: the pack ships "IbexMALE_east", the def asks for "IbexMale_east"
+          cp ddsfix/png_only.png run/Mods/DdsProbe/Textures/Things/DdsProbe/IbexMALE_east.png
+          ls -l run/Mods/DdsProbe/Textures/Things/DdsProbe
 
       - name: "A) control: leak layout without GlyphFix"
         run: |
@@ -67,7 +82,8 @@ jobs:
           cp ci/ModsConfig.leak.xml "$CFG/ModsConfig.xml"
           export DOTNET_STARTUP_HOOKS="$PWD/modcheck/bin/Release/net10.0/ModCheck.dll"
           export MODCHECK_DEF=Gun_Revolver_LeakExt
-          export PROBE_TIMEOUT_MS=120000
+          export PROBE_TIMEOUT_MS=300000
+          export MODCHECK_DDS=1
           cd "$PWD/run"
           ./RimWorld -Headless -SuppressUnityStubs -DisableLogStackTraces > "$PWD/../out/a.log" 2>&1 || echo "exit=$?"
           grep -aE '^\[MODCHECK\]' "$PWD/../out/a.log" | tee "$PWD/../out/a.txt" || true
@@ -87,7 +103,8 @@ jobs:
           cat "$CFG/ModsConfig.xml"
           export DOTNET_STARTUP_HOOKS="$PWD/modcheck/bin/Release/net10.0/ModCheck.dll"
           export MODCHECK_DEF=Gun_Revolver_LeakExt
-          export PROBE_TIMEOUT_MS=120000
+          export PROBE_TIMEOUT_MS=300000
+          export MODCHECK_DDS=1
           cd "$PWD/run"
           ./RimWorld -Headless -SuppressUnityStubs -DisableLogStackTraces > "$PWD/../out/b.log" 2>&1 || echo "exit=$?"
           grep -aE '^\[MODCHECK\]' "$PWD/../out/b.log" | tee "$PWD/../out/b.txt" || true
@@ -100,7 +117,7 @@ jobs:
 
           def read(p):
               txt = open(p, encoding="utf-8", errors="replace").read()
-              m = re.search(r"variants=(\d+) masks=(\d+)", txt)
+              m = re.search(r"fresh variants=(\d+) masks=(\d+)", txt)
               if not m:
                   print(f"FAIL: no variants line in {p}")
                   print(txt[-800:])
@@ -115,6 +132,20 @@ jobs:
           if a != (10, 5):
               print(f"FAIL: control should be variants=10 masks=5, got {a}")
               ok = False
+          def read_multi(p):
+              txt = open(p, encoding="utf-8", errors="replace").read()
+              m = re.search(r"multi path=\S+ resolved=(\d)/4", txt)
+              return int(m.group(1)) if m else None
+
+          ma, mb = read_multi("out/a.txt"), read_multi("out/b.txt")
+          print("multi control:", ma, " with GlyphFix:", mb)
+          if ma != 0:
+              print(f"FAIL: leak layout should resolve 0/4 animal directions, got {ma}")
+              ok = False
+          if mb != 4:
+              print(f"FAIL: with GlyphFix should resolve 4/4 animal directions, got {mb}")
+              ok = False
+
           if b != (5, 0):
               print(f"FAIL: with GlyphFix should be variants=5 masks=0, got {b}")
               ok = False

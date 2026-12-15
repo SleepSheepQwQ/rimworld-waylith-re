@@ -1,0 +1,3562 @@
+[
+ {
+  "repo": "bbradson/Performance-Fish",
+  "branch": "main",
+  "path": "Textures/PerformanceFish/ModIcon.dds"
+ },
+ {
+  "repo": "bbradson/Fishery",
+  "branch": "main",
+  "path": "Textures/FisheryLib/ModIcon.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Framework",
+  "branch": "main",
+  "path": "Textures/AdaptiveStorageFramework/ModIcon.dds"
+ },
+ {
+  "repo": "bbradson/Xenotype-Spawn-Control",
+  "branch": "main",
+  "path": "Textures/XenotypeSpawnControl/ModIcon.dds"
+ },
+ {
+  "repo": "bbradson/BetterLog",
+  "branch": "main",
+  "path": "Textures/BetterLog/ModIcon.dds"
+ },
+ {
+  "repo": "bbradson/BetterLog",
+  "branch": "main",
+  "path": "Textures/LogButton/Log.DDS"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "Mechanoids Extraordinaire (continued)/Textures/Things/Item/Equipment/WeaponRanged/GrenadeLauncher.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "Mechanoids Extraordinaire (continued)/Textures/Things/Item/Equipment/WeaponRanged/InfernoCannonChimera.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "Mechanoids Extraordinaire (continued)/Textures/Things/Pawn/Mechanoid/Chimera/Chimera_east.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "Mechanoids Extraordinaire (continued)/Textures/Things/Pawn/Mechanoid/Chimera/Chimera_north.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "Mechanoids Extraordinaire (continued)/Textures/Things/Pawn/Mechanoid/Chimera/Chimera_south.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "Mechanoids Extraordinaire (continued)/Textures/Things/Pawn/Mechanoid/Goliath/Goliath_east.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "Mechanoids Extraordinaire (continued)/Textures/Things/Pawn/Mechanoid/Goliath/Goliath_north.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "Mechanoids Extraordinaire (continued)/Textures/Things/Pawn/Mechanoid/Goliath/Goliath_south.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "Mechanoids Extraordinaire (continued)/Textures/Things/Pawn/Mechanoid/Hound/Hound_east.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "Mechanoids Extraordinaire (continued)/Textures/Things/Pawn/Mechanoid/Hound/Hound_north.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "Mechanoids Extraordinaire (continued)/Textures/Things/Pawn/Mechanoid/Hound/Hound_south.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "Mechanoids Extraordinaire (continued)/Textures/Things/Pawn/Mechanoid/Kraken/Kraken_east.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "Mechanoids Extraordinaire (continued)/Textures/Things/Pawn/Mechanoid/Kraken/Kraken_north.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "Mechanoids Extraordinaire (continued)/Textures/Things/Pawn/Mechanoid/Kraken/Kraken_south.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "Mechanoids Extraordinaire (continued)/Textures/Things/Pawn/Mechanoid/Vespa/Vespa_east.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "Mechanoids Extraordinaire (continued)/Textures/Things/Pawn/Mechanoid/Vespa/Vespa_north.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "Mechanoids Extraordinaire (continued)/Textures/Things/Pawn/Mechanoid/Vespa/Vespa_south.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "Mechanoids Extraordinaire (continued)/Textures/Things/Projectile/GrenadeSpace.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Buildings/MechanoidSalvagerBench.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Buildings/NaniteForge.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Buildings/SalvagedCoreGen.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Buildings/Turrets/AMW_AutoArtillery.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Buildings/Turrets/AMW_AutoCannon.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Buildings/Turrets/AMW_CryoCannon.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Buildings/Turrets/AMW_HeavyRifle.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Buildings/Turrets/AMW_LotusCannon.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Buildings/Turrets/AMW_RocketCannon.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Buildings/Turrets/AMW_TurretBase.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Equipment/ScrapWeapons/AMW_GaussCannon.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Equipment/ScrapWeapons/AMW_GrenadeShotgun.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Equipment/ScrapWeapons/AMW_HeavyRifle.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Equipment/ScrapWeapons/AMW_IonPistol.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Equipment/ScrapWeapons/AMW_PowerClaw.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Equipment/ScrapWeapons/AMW_SChargeCannon.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Equipment/ScrapWeapons/AMW_SMG.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Equipment/ScrapWeapons/AMW_SNomadRifle.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Equipment/ScrapWeapons/AMW_SSeekersKatana.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Equipment/ScrapWeapons/AMW_SShreder.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Equipment/ScrapWeapons/AMW_SStalkerRifle.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Equipment/ScrapWeapons/AMW_SlugRifle.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Equipment/WeaponRanged/Breacher.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Equipment/WeaponRanged/BuiltIn.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Equipment/WeaponRanged/ChargeCannon.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Equipment/WeaponRanged/IonLense.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Equipment/WeaponRanged/NomadsRifle.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Equipment/WeaponRanged/Projectiles/BreacherGrenade.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Equipment/WeaponRanged/Projectiles/ChargeCannonShot.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Faction/AMW.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Motes/AMW_Cryogen_Explosion.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Motes/AMW_Nova_Explosion.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Converted/Charger_east.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Converted/Charger_north.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Converted/Charger_south.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Converted/Impulse_east.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Converted/Impulse_north.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Converted/Impulse_south.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Converted/MechSpike_east.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Converted/MechSpike_north.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Converted/MechSpike_south.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Converted/MechThrumbo_east.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Converted/MechThrumbo_north.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Converted/MechThrumbo_south.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Converted/Mechfox_east.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Converted/Mechfox_north.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Converted/Mechfox_south.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Humanoids/Nomad_east.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Humanoids/Nomad_north.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Humanoids/Nomad_south.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Humanoids/Seeker_east.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Humanoids/Seeker_north.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Humanoids/Seeker_south.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Humanoids/Spectre_east.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Humanoids/Spectre_north.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Humanoids/Spectre_south.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Humanoids/Stalker_east.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Humanoids/Stalker_north.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Humanoids/Stalker_south.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Insectlike/Anarchist_east.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Insectlike/Anarchist_north.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Insectlike/Anarchist_south.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Insectlike/Headhunter_east.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Insectlike/Headhunter_north.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Insectlike/Headhunter_south.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Insectlike/Purger_east.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Insectlike/Purger_north.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Insectlike/Purger_south.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Insectlike/Reaper_east.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Insectlike/Reaper_north.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Insectlike/Reaper_south.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Modded/Flayer_east.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Modded/Flayer_north.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Modded/Flayer_south.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Modded/MechaDerg_east.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Modded/MechaDerg_north.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Modded/MechaDerg_south.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Modded/Vortex_east.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Modded/Vortex_north.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Modded/Vortex_south.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Modded/Wraith_east.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Modded/Wraith_north.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Suicider/AMW_Blacklight_east.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Suicider/AMW_Blacklight_north.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Suicider/AMW_Blacklight_south.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Suicider/AMW_Frosthound_east.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Suicider/AMW_Frosthound_north.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Suicider/AMW_Frosthound_south.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Suicider/AMW_Supernova_east.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Suicider/AMW_Supernova_north.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Suicider/AMW_Supernova_south.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Suicider/NovaBlossom_east.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Suicider/NovaBlossom_north.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Pawn/Mechanoid/Suicider/NovaBlossom_south.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Scraps/AMW_AGFragments.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Scraps/AMW_ComponentParts.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Scraps/AMW_CoreParts.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Scraps/AMW_IntactMechanites.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Scraps/AMW_NanitePack.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/Scraps/AMW_Plating.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/UI/Abilities/Charge.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/UI/Abilities/Charge_cooldown.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/UI/Abilities/Plasmaoverload.dds"
+ },
+ {
+  "repo": "Rainezean/Rimworld-Patches",
+  "branch": "main",
+  "path": "[RWY]Advanced Mechanoid Warfare (Continued)/Textures/Things/UI/Abilities/Plasmaoverload_coolodwn.dds"
+ },
+ {
+  "repo": "TabbyMackerel/RatkinRaceHSK-Expended",
+  "branch": "main",
+  "path": "Textures/Icon/RK_Rebel.dds"
+ },
+ {
+  "repo": "TabbyMackerel/RatkinRaceHSK-Expended",
+  "branch": "main",
+  "path": "Textures/Icon/RK_Rebel_Unethical.dds"
+ },
+ {
+  "repo": "TabbyMackerel/RatkinRaceHSK-Expended",
+  "branch": "main",
+  "path": "Textures/Icon/RK_RefugeeUnion.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Cool_Icon.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Item/Meal/SoylentGreen/SoylentGreen_a.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Item/Meal/SoylentGreen/SoylentGreen_b.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Item/Meal/SoylentGreen/SoylentGreen_c.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Item/Resource/TSP_MO_DroneBee_Clockwork.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Item/Resource/TSP_MO_QueenBee_Clockwork.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/AhnuldBranch/TSP_Bee_Ahnuld_Chip_Drone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/AhnuldBranch/TSP_Bee_Ahnuld_Chip_Queen.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/AhnuldBranch/TSP_Bee_Ahnuld_Drone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/AhnuldBranch/TSP_Bee_Ahnuld_Queen.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/AlphaAnimalsBranch/TSP_Bee_Hexacore_Drone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/AlphaAnimalsBranch/TSP_Bee_Hexacore_Queen.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/AlphaCraftsBranch/TSP_Bee_Gravy_Drone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/AlphaCraftsBranch/TSP_Bee_Gravy_Queen.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/AlphaCraftsBranch/TSP_Bee_Soap_Drone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/AlphaCraftsBranch/TSP_Bee_Soap_Queen.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/ArkBranch/TSP_Bee_ArkLiquid_Drone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/ArkBranch/TSP_Bee_ArkLiquid_Queen.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/ArkBranch/TSP_Bee_Ark_Base.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/Bee_Templates/HoneycombBase2.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/Bee_Templates/MantodeanLarva.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/Bee_Templates/TSP_Bee_DahomeyDrone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/Bee_Templates/TSP_Bee_DahomeyQueen.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/Bee_Templates/TSP_Bee_GigaChad.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/Bee_Templates/TSP_Bee_GigaChad_Queen.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/Bee_Templates/TSP_Bee_HeadScarf.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/Bee_Templates/TSP_Bee_HeadScarf2.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/Bee_Templates/ViviLarva.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/Beesearch/CyberdyneJournal.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/Beesearch/Idr_adbo.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/Beesearch/Idr_adbo2.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/Beesearch/YellowJournal.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/BlearyBranch/TSP_B_DIDDY_Drone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/BlearyBranch/TSP_B_DIDDY_Queen.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/BlearyBranch/TSP_Bee_Bleary_Drone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/BlearyBranch/TSP_Bee_Bleary_Queen.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/Honeycombs/HoneycombBase.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/Honeycombs/TSP_RB_Ahnuld_Honeycomb.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/Honeycombs/TSP_RB_BlearyBee_Honeycomb.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/Honeycombs/TSP_RB_Cheese_Honeycomb.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/Honeycombs/TSP_RB_CompressedCookie_Honeycomb.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/Honeycombs/TSP_RB_DiddyBee_Honeycomb.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/Honeycombs/TSP_RB_Fruit_Honeycomb.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/Honeycombs/TSP_RB_Hexacore_Honeycomb.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/Honeycombs/TSP_RB_Honeycomb_Fork.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/Honeycombs/TSP_RB_Honeycomb_Fork_m.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/Honeycombs/TSP_RB_Mantodean_Egg_Honeycomb.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/Honeycombs/TSP_RB_Mantodean_RoyalJelly_Honeycomb.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/Honeycombs/TSP_RB_Mantodean_VariousJelly_Honeycomb.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/Honeycombs/TSP_RB_Necropini_Honeycomb.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/Honeycombs/TSP_RB_Necropini_Honeycomb_m.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/Honeycombs/TSP_RB_OrientalBee_Honeycomb.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/Honeycombs/TSP_RB_SlaverBee_Honeycomb.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/Honeycombs/TSP_RB_Soap_Honeycomb.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/Honeycombs/TSP_RB_Wine_Honeycomb.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/OdysseyBranch/TSP_Bee_Drone_GravityPanel.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/OdysseyBranch/TSP_Bee_Drone_Vacstone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/OdysseyBranch/TSP_Bee_Queen_GravityPanel.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/OdysseyBranch/TSP_Bee_Queen_Vacstone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/OrientalBranch/TSP_Bee_ChinaCompressedCookie_Drone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/OrientalBranch/TSP_Bee_ChinaCompressedCookie_Queen.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/OrientalBranch/TSP_Bee_Oriental_Drone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/OrientalBranch/TSP_Bee_Oriental_Queen.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/OtherBranch/TSP_Bee_Asbestos_Drone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/OtherBranch/TSP_Bee_Asbestos_Queen.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/OtherBranch/TSP_Bee_Fruit_Drone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/OtherBranch/TSP_Bee_Fruit_Queen.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/OtherBranch/TSP_Bee_GoJuice_Drone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/OtherBranch/TSP_Bee_GoJuice_Queen.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/OtherBranch/TSP_Bee_Wine_Drone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/OtherBranch/TSP_Bee_Wine_Queen.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/ST_Bee_east.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/ST_Bee_east2.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/ST_Bee_north.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/ST_Bee_south.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/ST_Bee_south2.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_Dahomey_Adamas_Drone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_Dahomey_Adamas_Queen.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_Dahomey_Apini_Drone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_Dahomey_Apini_Queen.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_Dahomey_CKAPP_Drone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_Dahomey_CKAPP_Queen.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_Dahomey_Haplo_Drone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_Dahomey_Haplo_Queen.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_Dahomey_Mantodean_Black_Drone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_Dahomey_Mantodean_Black_Queen.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_Dahomey_Mantodean_ColorJelly_Drone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_Dahomey_Mantodean_ColorJelly_Drone_m.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_Dahomey_Mantodean_ColorJelly_Queen.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_Dahomey_Mantodean_ColorJelly_Queen_m.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_Dahomey_Mantodean_Component_Drone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_Dahomey_Mantodean_Component_Queen.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_Dahomey_Mantodean_Corrupted_Drone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_Dahomey_Mantodean_Corrupted_Queen.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_Dahomey_Mantodean_Drone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_Dahomey_Mantodean_Egg_Drone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_Dahomey_Mantodean_Egg_Queen.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_Dahomey_Mantodean_Mutaphid_Drone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_Dahomey_Mantodean_Mutaphid_Queen.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_Dahomey_Mantodean_Queen.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_Dahomey_Mantodean_Silk_Drone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_Dahomey_Mantodean_Silk_Drone2.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_Dahomey_Mantodean_Silk_Queen.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_Dahomey_Necropini_Drone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_Dahomey_Necropini_Queen.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_GigaChad_Apini_Royal_Drone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_GigaChad_Apini_Royal_Queen.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_GigaChad_Mantodean_RoyalJelly_Drone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_GigaChad_Mantodean_RoyalJelly_Queen.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_GigaChad_Megabee_Drone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_GigaChad_Megabee_Queen.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_GigaChad_Megabee_Salve_Drone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_GigaChad_Megabee_Salve_Queen.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_GigaChad_Vivi_Drone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_GigaChad_Vivi_Queen.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_GigaChad_Vivi_Royal_Drone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_GigaChad_Vivi_Royal_Queen.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_GigaChad_Vivicream_Drone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_GigaChad_Vivicream_Queen.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_Slaver_Drone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlaverBranch/TSP_Bee_Slaver_Queen.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlurryBranch/RB_Bee_Slurry_Drone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlurryBranch/RB_Bee_Slurry_Queen.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlurryBranch/TSP_Bee_AncientHydroponic_Drone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlurryBranch/TSP_Bee_AncientHydroponic_Queen.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlurryBranch/TSP_Bee_SoylentGreen_Drone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/SlurryBranch/TSP_Bee_SoylentGreen_Queen.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/TSP_Bee_Drone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/TSP_Bee_Queen.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/VFE_CookBranch/TSP_Bee_Cheese_Drone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/VFE_CookBranch/TSP_Bee_Cheese_Queen.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/VFE_CookBranch/TSP_Bee_GigaChad_Baker_Drone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/VFE_CookBranch/TSP_Bee_GigaChad_Baker_Queen.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/WaterBranch/TSP_Bee_Water_Drone.dds"
+ },
+ {
+  "repo": "TurtleShroom/TSP_Beelievers",
+  "branch": "master",
+  "path": "Textures/Things/Pawn/Animal/Bug_Types/Bee/WaterBranch/TSP_Bee_Water_Queen.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Item/Equipment/WeaponMelee/WH_Bolo.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Item/Equipment/WeaponMelee/WH_Machete.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Item/Equipment/WeaponMelee/WH_Macuahuitl.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Apparel/WH_Bandana/Bandana_east.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Apparel/WH_Bandana/Bandana_north.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Apparel/WH_Bandana/Bandana_south.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Apparel/WH_DemonMask/DemonMask.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Apparel/WH_DemonMask/DemonMask_east.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Apparel/WH_DemonMask/DemonMask_north.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Apparel/WH_DemonMask/DemonMask_south.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Apparel/WH_FeatherHeaddress/FeatherHeaddress_east.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Apparel/WH_FeatherHeaddress/FeatherHeaddress_north.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Apparel/WH_FeatherHeaddress/FeatherHeaddress_south.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Apparel/WH_Poncho/Poncho.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Apparel/WH_Poncho/Poncho_Fat_east.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Apparel/WH_Poncho/Poncho_Fat_north.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Apparel/WH_Poncho/Poncho_Fat_south.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Apparel/WH_Poncho/Poncho_Female_east.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Apparel/WH_Poncho/Poncho_Female_north.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Apparel/WH_Poncho/Poncho_Female_south.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Apparel/WH_Poncho/Poncho_Hulk_east.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Apparel/WH_Poncho/Poncho_Hulk_north.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Apparel/WH_Poncho/Poncho_Hulk_south.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Apparel/WH_Poncho/Poncho_Male_east.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Apparel/WH_Poncho/Poncho_Male_north.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Apparel/WH_Poncho/Poncho_Male_south.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Apparel/WH_Poncho/Poncho_Thin_east.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Apparel/WH_Poncho/Poncho_Thin_north.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Apparel/WH_Poncho/Poncho_Thin_south.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Bodies/WH_SukiradaeBody/Fat_east.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Bodies/WH_SukiradaeBody/Fat_north.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Bodies/WH_SukiradaeBody/Fat_south.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Bodies/WH_SukiradaeBody/Female_east.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Bodies/WH_SukiradaeBody/Female_north.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Bodies/WH_SukiradaeBody/Female_south.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Bodies/WH_SukiradaeBody/Hulk_east.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Bodies/WH_SukiradaeBody/Hulk_north.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Bodies/WH_SukiradaeBody/Hulk_south.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Bodies/WH_SukiradaeBody/Male_east.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Bodies/WH_SukiradaeBody/Male_north.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Bodies/WH_SukiradaeBody/Male_south.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Bodies/WH_SukiradaeBody/Thin_east.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Bodies/WH_SukiradaeBody/Thin_north.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Bodies/WH_SukiradaeBody/Thin_south.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/BodyAttachments/WH_CurledTail/CurledTail_east.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/BodyAttachments/WH_CurledTail/CurledTail_north.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/BodyAttachments/WH_CurledTail/CurledTail_south.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/HeadAttachments/WH_StraightHorns/StraightHorns_east.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/HeadAttachments/WH_StraightHorns/StraightHorns_north.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/HeadAttachments/WH_StraightHorns/StraightHorns_south.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Tattoos/WH_Body_Roulette/Body_Roulette_east.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Tattoos/WH_Body_Roulette/Body_Roulette_north.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/Things/Pawn/Humanlike/Tattoos/WH_Body_Roulette/Body_Roulette_south.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/UI/Cultures/WH_Western.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/UI/Icons/Abilities/WH_ImplantGeneticPearl.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/UI/Icons/Genes/WH_CurledTail.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/UI/Icons/Genes/WH_DesertAdaptation.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/UI/Icons/Genes/WH_Farsighted.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/UI/Icons/Genes/WH_HandTalons.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/UI/Icons/Genes/WH_Saprovore.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/UI/Icons/Genes/WH_StraightHorns.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/UI/Icons/Genes/WH_SukiradaeBody.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/UI/Icons/Genes/WH_SukiradaeReproduction.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/UI/Icons/Genes/WH_Uncanny Valley.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/UI/Icons/Genes/WH_UncannyValley.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/UI/Icons/Xenotypes/WH_Sukiradae.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/UI/StyleCategories/WH_Western.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Sukiradae-Xenotype",
+  "branch": "main",
+  "path": "Common/Textures/World/WorldObjects/Expanding/WH_Pueblo.dds"
+ },
+ {
+  "repo": "Dragonissa/Optimization-Leathers---C-Edition---Continued",
+  "branch": "main",
+  "path": "Textures/Things/Item/Resource/Chitin/Chitin_A.dds"
+ },
+ {
+  "repo": "Dragonissa/Optimization-Leathers---C-Edition---Continued",
+  "branch": "main",
+  "path": "Textures/Things/Item/Resource/Chitin/Chitin_B.dds"
+ },
+ {
+  "repo": "Dragonissa/Optimization-Leathers---C-Edition---Continued",
+  "branch": "main",
+  "path": "Textures/Things/Item/Resource/Chitin/Chitin_C.dds"
+ },
+ {
+  "repo": "Dragonissa/Optimization-Leathers---C-Edition---Continued",
+  "branch": "main",
+  "path": "Textures/Things/Item/Resource/Hardscale/Hardscale_A.dds"
+ },
+ {
+  "repo": "Dragonissa/Optimization-Leathers---C-Edition---Continued",
+  "branch": "main",
+  "path": "Textures/Things/Item/Resource/Hardscale/Hardscale_B.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-2",
+  "branch": "master",
+  "path": "Textures/Ammo/M3E1/HE.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-2",
+  "branch": "master",
+  "path": "Textures/Ammo/M3E1/HEAT.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-2",
+  "branch": "master",
+  "path": "Textures/Ammo/M3E1/HEAT_Bullet.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-2",
+  "branch": "master",
+  "path": "Textures/Ammo/M3E1/HE_Bullet.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-2",
+  "branch": "master",
+  "path": "Textures/Ammo/Neopup/AmmoIcon.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-2",
+  "branch": "master",
+  "path": "Textures/Ammo/Neopup/CaliberIcon.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-2",
+  "branch": "master",
+  "path": "Textures/Ammo/Neopup/EMP/EMP_a.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-2",
+  "branch": "master",
+  "path": "Textures/Ammo/Neopup/EMP/EMP_b.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-2",
+  "branch": "master",
+  "path": "Textures/Ammo/Neopup/EMP/EMP_c.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-2",
+  "branch": "master",
+  "path": "Textures/Ammo/Neopup/HE/HE_a.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-2",
+  "branch": "master",
+  "path": "Textures/Ammo/Neopup/HE/HE_b.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-2",
+  "branch": "master",
+  "path": "Textures/Ammo/Neopup/HE/HE_c.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-2",
+  "branch": "master",
+  "path": "Textures/Ammo/Neopup/SMK/SMK_a.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-2",
+  "branch": "master",
+  "path": "Textures/Ammo/Neopup/SMK/SMK_b.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-2",
+  "branch": "master",
+  "path": "Textures/Ammo/Neopup/SMK/SMK_c.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-2",
+  "branch": "master",
+  "path": "Textures/Things/Projectile/Rocket/HRK_AT4.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-2",
+  "branch": "master",
+  "path": "Textures/Things/Weapons/HRK_ASVAL.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-2",
+  "branch": "master",
+  "path": "Textures/Things/Weapons/HRK_AShTwelve.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-2",
+  "branch": "master",
+  "path": "Textures/Things/Weapons/HRK_GMSix.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-2",
+  "branch": "master",
+  "path": "Textures/Things/Weapons/HRK_GThirtySix.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-2",
+  "branch": "master",
+  "path": "Textures/Things/Weapons/HRK_HKGL.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-2",
+  "branch": "master",
+  "path": "Textures/Things/Weapons/HRK_MThreeEOne.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-2",
+  "branch": "master",
+  "path": "Textures/Things/Weapons/HRK_Neopup.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-2",
+  "branch": "master",
+  "path": "Textures/Things/Weapons/HRK_PNinety.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-2",
+  "branch": "master",
+  "path": "Textures/Things/Weapons/HRK_SKS.dds"
+ },
+ {
+  "repo": "Dragonissa/NSFW-Female-Body-Texture-for-Nal",
+  "branch": "main",
+  "path": "Textures/Things/Pawn/Humanlike/Bodies/Naked_Female_east.dds"
+ },
+ {
+  "repo": "Dragonissa/NSFW-Female-Body-Texture-for-Nal",
+  "branch": "main",
+  "path": "Textures/Things/Pawn/Humanlike/Bodies/Naked_Female_south.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/Basket/BasketBase.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/Basket/BasketBase_UI_Icon.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/Basket/BasketFabric.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/Basket/BasketFabric_UI_Icon.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/Basket/BasketFabric_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/ChunkStorage/StoneChunksStage1_east.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/ChunkStorage/StoneChunksStage1_north.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/ChunkStorage/StoneChunksStage1_south.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/ChunkStorage/StoneChunksStage2_east.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/ChunkStorage/StoneChunksStage2_north.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/ChunkStorage/StoneChunksStage2_south.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/ChunkStorage/StoneChunksStage3_east.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/ChunkStorage/StoneChunksStage3_north.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/ChunkStorage/StoneChunksStage3_south.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/HayPile/HayPileStage1.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/HayPile/HayPileStage1_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/HayPile/HayPileStage2.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/HayPile/HayPileStage2_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/HayPile/HayPileStage3.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/HayPile/HayPileStage3_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/HayPile/HayPile_UI_Icon.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotAgave_Full.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotAgave_Full_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotAgave_HalfFull.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotAgave_HalfFull_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotBase.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotBaseStone.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotBerries_Full.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotBerries_Full_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotBerries_HalfFull.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotBerries_HalfFull_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotCorn_Full.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotCorn_Full_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotCorn_HalfFull.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotCorn_HalfFull_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotEgg_Full.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotEgg_Full_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotEgg_HalfFull.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotEgg_HalfFull_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotFungus_Full.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotFungus_Full_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotFungus_HalfFull.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotFungus_HalfFull_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotHumanMeat_Full.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotHumanMeat_Full_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotHumanMeat_HalfFull.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotHumanMeat_HalfFull_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotInsectMeat_Full.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotInsectMeat_Full_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotInsectMeat_HalfFull.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotInsectMeat_HalfFull_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotJelly_Full.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotJelly_Full_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotJelly_HalfFull.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotJelly_HalfFull_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotKibble_Full.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotKibble_Full_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotKibble_HalfFull.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotKibble_HalfFull_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotMeat_Full.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotMeat_Full_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotMeat_HalfFull.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotMeat_HalfFull_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotMilk_Full.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotMilk_Full_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotMilk_HalfFull.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotMilk_HalfFull_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotMixed.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotMixedStone.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotPemmican_Full.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotPemmican_Full_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotPemmican_HalfFull.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotPemmican_HalfFull_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotPotato_Full.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotPotato_Full_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotPotato_HalfFull.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotPotato_HalfFull_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotRice_Full.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotRice_Full_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotRice_HalfFull.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotRice_HalfFull_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneAgave_Full.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneAgave_Full_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneAgave_HalfFull.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneAgave_HalfFull_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneBerries_Full.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneBerries_Full_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneBerries_HalfFull.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneBerries_HalfFull_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneCorn_Full.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneCorn_Full_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneCorn_HalfFull.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneCorn_HalfFull_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneEgg_Full.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneEgg_Full_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneEgg_HalfFull.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneEgg_HalfFull_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneFungus_Full.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneFungus_Full_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneFungus_HalfFull.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneFungus_HalfFull_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneHumanMeat_Full.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneHumanMeat_Full_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneHumanMeat_HalfFull.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneHumanMeat_HalfFull_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneInsectMeat_Full.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneInsectMeat_Full_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneInsectMeat_HalfFull.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneInsectMeat_HalfFull_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneJelly_Full.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneJelly_Full_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneJelly_HalfFull.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneJelly_HalfFull_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneKibble_Full.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneKibble_Full_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneKibble_HalfFull.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneKibble_HalfFull_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneMeat_Full.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneMeat_Full_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneMeat_HalfFull.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneMeat_HalfFull_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneMilk_Full.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneMilk_Full_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneMilk_HalfFull.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneMilk_HalfFull_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStonePemmican_Full.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStonePemmican_Full_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStonePemmican_HalfFull.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStonePemmican_HalfFull_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStonePotato_Full.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStonePotato_Full_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStonePotato_HalfFull.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStonePotato_HalfFull_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneRice_Full.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneRice_Full_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneRice_HalfFull.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneRice_HalfFull_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneToxiPotato_Full.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneToxiPotato_Full_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneToxiPotato_HalfFull.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotStoneToxiPotato_HalfFull_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotToxiPotato_Full.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotToxiPotato_Full_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotToxiPotato_HalfFull.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/LargePot/LargePotToxiPotato_HalfFull_m.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/MealShelf/MealShelf.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/MealShelf/MealShelf_UI_Icon.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/ModIcon.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/Plinth/StonePlinth.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/Plinth/WoodenPlinth.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/TextileBundle/TextileBundleFabric_UI_Icon.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/TextileBundle/TextileBundleFabrica_east.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/TextileBundle/TextileBundleFabrica_south.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/TextileBundle/TextileBundleFabricb_east.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/TextileBundle/TextileBundleFabricb_south.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/TextileBundle/TextileBundleFabricc_east.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/TextileBundle/TextileBundleFabricc_south.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/TextileBundle/TextileBundleLeather_UI_Icon.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/TextileBundle/TextileBundleLeathera_east.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/TextileBundle/TextileBundleLeathera_south.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/TextileBundle/TextileBundleLeatherb_east.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/TextileBundle/TextileBundleLeatherb_south.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/TextileBundle/TextileBundleLeatherc_east.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/TextileBundle/TextileBundleLeatherc_south.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/WoodPile/WoodPile_UI_Icon.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/WoodPile/WoodPilea_east.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/WoodPile/WoodPilea_south.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/WoodPile/WoodPileb_east.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/WoodPile/WoodPileb_south.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/WoodPile/WoodPilec_east.dds"
+ },
+ {
+  "repo": "bbradson/Adaptive-Storage-Neolithic-Module",
+  "branch": "main",
+  "path": "Textures/ASNeolithic/WoodPile/WoodPilec_south.dds"
+ },
+ {
+  "repo": "TabbyMackerel/RatkinRaceHSK-Expended-Redux",
+  "branch": "main",
+  "path": "Textures/Icon/RK_Rebel.dds"
+ },
+ {
+  "repo": "TabbyMackerel/RatkinRaceHSK-Expended-Redux",
+  "branch": "main",
+  "path": "Textures/Icon/RK_Rebel_Unethical.dds"
+ },
+ {
+  "repo": "TabbyMackerel/RatkinRaceHSK-Expended-Redux",
+  "branch": "main",
+  "path": "Textures/Icon/RK_RefugeeUnion.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/AnimalGenetics.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/AutoSeller.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/CharacterEditor.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/ColonyLeadership.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/DaysMatter.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/DrugResponse.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/DubsOptimizer.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/Empire.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/FactionManager.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/FloraTab.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/Hospitality.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/InventoryTab.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/ItemList.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/ListEverything.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/Manager.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/Mechs.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/MedicalTab.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/MercenariesForMe.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/MiscRobots.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/ModButtons.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/Numbers.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/Pawnmorpher.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/Pharmacist.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/Prisoners.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/RIMMSqolCuM.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/RIMMSqolDD1.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/RIMMSqolDD2.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/RIMMSqolDD3.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/RIMMSqolMods.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/RIMMSqolStoryteller.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/RIMMSqolWtF.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/RJW.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/RPGStyleLevelUp.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/RimWar.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/Rimocracy.DDS"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/Rimpedia.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/RocketMan.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/Slaves.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/TalesAndNews.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/Tenant.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/WeaponStats.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/WeaponsTab.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/WhatTheHack.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/WikiRim.dds"
+ },
+ {
+  "repo": "bbradson/Main-Button-Icons-for-Vanilla-Textures-Expanded",
+  "branch": "main",
+  "path": "Textures/UI/Buttons/MainButtons/WorksController.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Building/AnimalTrap.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Building/Misc/IncenseBurner_Acrid/IncenseBurner_Acrid.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Building/Misc/IncenseBurner_Acrid/IncenseBurner_Acrid_m.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Building/Misc/IncenseBurner_Soothing/IncenseBurner_Soothing.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Building/Misc/IncenseBurner_Soothing/IncenseBurner_Soothing_m.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Item/Resource/IncenseSticks_Acrid/IncenseSticks_Acrid_a.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Item/Resource/IncenseSticks_Acrid/IncenseSticks_Acrid_b.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Item/Resource/IncenseSticks_Acrid/IncenseSticks_Acrid_c.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Item/Resource/IncenseSticks_Acrid/IncenseSticks_Acrid_d.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Item/Resource/IncenseSticks_Acrid/IncenseSticks_Acrid_e.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Item/Resource/IncenseSticks_Soothing/IncenseSticks_Soothing_a.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Item/Resource/IncenseSticks_Soothing/IncenseSticks_Soothing_b.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Item/Resource/IncenseSticks_Soothing/IncenseSticks_Soothing_c.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Item/Resource/IncenseSticks_Soothing/IncenseSticks_Soothing_d.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Item/Resource/IncenseSticks_Soothing/IncenseSticks_Soothing_e.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Pawn/Humanlike/Apparel/PlateArmor/PlateArmor.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Pawn/Humanlike/Apparel/PlateArmor/PlateArmor_Fat_east.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Pawn/Humanlike/Apparel/PlateArmor/PlateArmor_Fat_north.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Pawn/Humanlike/Apparel/PlateArmor/PlateArmor_Fat_south.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Pawn/Humanlike/Apparel/PlateArmor/PlateArmor_Female_east.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Pawn/Humanlike/Apparel/PlateArmor/PlateArmor_Female_north.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Pawn/Humanlike/Apparel/PlateArmor/PlateArmor_Female_south.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Pawn/Humanlike/Apparel/PlateArmor/PlateArmor_Hulk_east.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Pawn/Humanlike/Apparel/PlateArmor/PlateArmor_Hulk_north.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Pawn/Humanlike/Apparel/PlateArmor/PlateArmor_Hulk_south.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Pawn/Humanlike/Apparel/PlateArmor/PlateArmor_Male_east.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Pawn/Humanlike/Apparel/PlateArmor/PlateArmor_Male_north.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Pawn/Humanlike/Apparel/PlateArmor/PlateArmor_Male_south.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Pawn/Humanlike/Apparel/PlateArmor/PlateArmor_Thin_east.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Pawn/Humanlike/Apparel/PlateArmor/PlateArmor_Thin_north.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Pawn/Humanlike/Apparel/PlateArmor/PlateArmor_Thin_south.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Pawn/Humanlike/Apparel/SimpleHelmet/SimpleHelmet.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Pawn/Humanlike/Apparel/SimpleHelmet/SimpleHelmet_east.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Pawn/Humanlike/Apparel/SimpleHelmet/SimpleHelmet_north.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Pawn/Humanlike/Apparel/SimpleHelmet/SimpleHelmet_south.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Pawn/Humanlike/Apparel/WarMask/WarMask_east.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Pawn/Humanlike/Apparel/WarMask/WarMask_north.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Pawn/Humanlike/Apparel/WarMask/WarMask_south.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Pawn/Humanlike/ApparelStyles/HelmetMarineAnimalist/HelmetMarineAnimalist.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Pawn/Humanlike/ApparelStyles/HelmetMarineAnimalist/HelmetMarineAnimalist_east.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Pawn/Humanlike/ApparelStyles/HelmetMarineAnimalist/HelmetMarineAnimalist_north.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Pawn/Humanlike/ApparelStyles/HelmetMarineAnimalist/HelmetMarineAnimalist_south.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Pawn/Humanlike/ApparelStyles/HelmetSimpleRustic/HelmetSimpleRustic.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Pawn/Humanlike/ApparelStyles/HelmetSimpleRustic/HelmetSimpleRustic_east.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Pawn/Humanlike/ApparelStyles/HelmetSimpleRustic/HelmetSimpleRustic_north.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Pawn/Humanlike/ApparelStyles/HelmetSimpleRustic/HelmetSimpleRustic_south.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Pawn/Humanlike/ApparelStyles/WarMaskAnimalist/WarMaskAnimalist.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Pawn/Humanlike/ApparelStyles/WarMaskAnimalist/WarMaskAnimalist_east.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Pawn/Humanlike/ApparelStyles/WarMaskAnimalist/WarMaskAnimalist_north.dds"
+ },
+ {
+  "repo": "WyseHeller/-WH-Miscellaneous-Retextures",
+  "branch": "main",
+  "path": "Textures/Things/Pawn/Humanlike/ApparelStyles/WarMaskAnimalist/WarMaskAnimalist_south.dds"
+ },
+ {
+  "repo": "vbardales/Rimworld-Zen-Garden-Plus-Renew",
+  "branch": "main",
+  "path": "Mod/Textures/Things/Building/Art/VBY_BonsaiPlain.DDS"
+ },
+ {
+  "repo": "vbardales/Rimworld-Zen-Garden-Plus-Renew",
+  "branch": "main",
+  "path": "Mod/Textures/Things/Building/Art/VBY_BonsaiSquare.DDS"
+ },
+ {
+  "repo": "vbardales/Rimworld-Zen-Garden-Plus-Renew",
+  "branch": "main",
+  "path": "Mod/Textures/Things/Item/Drug/VBY_CrabappleWine/VBY_CrabappleWine_a.DDS"
+ },
+ {
+  "repo": "vbardales/Rimworld-Zen-Garden-Plus-Renew",
+  "branch": "main",
+  "path": "Mod/Textures/Things/Item/Drug/VBY_CrabappleWine/VBY_CrabappleWine_b.DDS"
+ },
+ {
+  "repo": "vbardales/Rimworld-Zen-Garden-Plus-Renew",
+  "branch": "main",
+  "path": "Mod/Textures/Things/Item/Drug/VBY_CrabappleWine/VBY_CrabappleWine_c.DDS"
+ },
+ {
+  "repo": "vbardales/Rimworld-Zen-Garden-Plus-Renew",
+  "branch": "main",
+  "path": "Mod/Textures/Things/Item/Drug/VBY_Shochu/VBY_Shochu_a.DDS"
+ },
+ {
+  "repo": "vbardales/Rimworld-Zen-Garden-Plus-Renew",
+  "branch": "main",
+  "path": "Mod/Textures/Things/Item/Drug/VBY_Shochu/VBY_Shochu_b.DDS"
+ },
+ {
+  "repo": "vbardales/Rimworld-Zen-Garden-Plus-Renew",
+  "branch": "main",
+  "path": "Mod/Textures/Things/Item/Drug/VBY_Shochu/VBY_Shochu_c.DDS"
+ },
+ {
+  "repo": "vbardales/Rimworld-Zen-Garden-Plus-Renew",
+  "branch": "main",
+  "path": "Mod/Textures/Things/Item/Drug/VBY_Umeshu/VBY_Umeshu_a.DDS"
+ },
+ {
+  "repo": "vbardales/Rimworld-Zen-Garden-Plus-Renew",
+  "branch": "main",
+  "path": "Mod/Textures/Things/Item/Drug/VBY_Umeshu/VBY_Umeshu_b.DDS"
+ },
+ {
+  "repo": "vbardales/Rimworld-Zen-Garden-Plus-Renew",
+  "branch": "main",
+  "path": "Mod/Textures/Things/Item/Drug/VBY_Umeshu/VBY_Umeshu_c.DDS"
+ },
+ {
+  "repo": "vbardales/Rimworld-Zen-Garden-Plus-Renew",
+  "branch": "main",
+  "path": "Mod/Textures/Things/Item/Resource/PlantFoodRaw/VBY_UmePlum/VBY_UmePlum_a.DDS"
+ },
+ {
+  "repo": "vbardales/Rimworld-Zen-Garden-Plus-Renew",
+  "branch": "main",
+  "path": "Mod/Textures/Things/Item/Resource/PlantFoodRaw/VBY_UmePlum/VBY_UmePlum_b.DDS"
+ },
+ {
+  "repo": "vbardales/Rimworld-Zen-Garden-Plus-Renew",
+  "branch": "main",
+  "path": "Mod/Textures/Things/Item/Resource/VBY_Crabapple_Slurry.DDS"
+ },
+ {
+  "repo": "vbardales/Rimworld-Zen-Garden-Plus-Renew",
+  "branch": "main",
+  "path": "Mod/Textures/Things/Item/Resource/VBY_ShochuMash.DDS"
+ },
+ {
+  "repo": "vbardales/Rimworld-Zen-Garden-Plus-Renew",
+  "branch": "main",
+  "path": "Mod/Textures/Things/Plant/CherryBonsai/VBY_CherryBonsaiB.DDS"
+ },
+ {
+  "repo": "vbardales/Rimworld-Zen-Garden-Plus-Renew",
+  "branch": "main",
+  "path": "Mod/Textures/Things/Plant/Cypress/VBY_CypressA.DDS"
+ },
+ {
+  "repo": "vbardales/Rimworld-Zen-Garden-Plus-Renew",
+  "branch": "main",
+  "path": "Mod/Textures/Things/Plant/Leafless/VBY_CherryLeafless/VBY_CherryLeafless.DDS"
+ },
+ {
+  "repo": "vbardales/Rimworld-Zen-Garden-Plus-Renew",
+  "branch": "main",
+  "path": "Mod/Textures/Things/Plant/Leafless/VBY_MapleLeafless/VBY_MapleLeafless.DDS"
+ },
+ {
+  "repo": "vbardales/Rimworld-Zen-Garden-Plus-Renew",
+  "branch": "main",
+  "path": "Mod/Textures/Things/Plant/MapleBonsai/VBY_MapleBonsaiX.DDS"
+ },
+ {
+  "repo": "vbardales/Rimworld-Zen-Garden-Plus-Renew",
+  "branch": "main",
+  "path": "Mod/Textures/Things/Plant/VBY_Ume_Fruit/VBY_Ume_FruitA.DDS"
+ },
+ {
+  "repo": "vbardales/Rimworld-Zen-Garden-Plus-Renew",
+  "branch": "main",
+  "path": "Mod/Textures/Things/Plant/VBY_Ume_Fruit/VBY_Ume_FruitB.DDS"
+ },
+ {
+  "repo": "vbardales/Rimworld-Zen-Garden-Plus-Renew",
+  "branch": "main",
+  "path": "Mod/Textures/Things/Plant/VBY_Ume_Leafless/VBY_Ume_Leafless.DDS"
+ },
+ {
+  "repo": "vbardales/Rimworld-Zen-Garden-Plus-Renew",
+  "branch": "main",
+  "path": "Mod/Textures/Things/Plant/VBY_Ume_Pink/VBY_Ume_PinkA.DDS"
+ },
+ {
+  "repo": "vbardales/Rimworld-Zen-Garden-Plus-Renew",
+  "branch": "main",
+  "path": "Mod/Textures/Things/Plant/VBY_Ume_Pink/VBY_Ume_PinkB.DDS"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-1",
+  "branch": "master",
+  "path": "Textures/Things/Weapons/HRK_ABArmsR700SR/HRK_ABArmsR700SR_Black.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-1",
+  "branch": "master",
+  "path": "Textures/Things/Weapons/HRK_ABArmsR700SR/HRK_ABArmsR700SR_Tan.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-1",
+  "branch": "master",
+  "path": "Textures/Things/Weapons/HRK_ABArmsR700SR/HRK_ABArmsR700SR_White.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-1",
+  "branch": "master",
+  "path": "Textures/Things/Weapons/HRK_AKOneOFive.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-1",
+  "branch": "master",
+  "path": "Textures/Things/Weapons/HRK_AKOneOThree.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-1",
+  "branch": "master",
+  "path": "Textures/Things/Weapons/HRK_ArchangelM1A/HRK_ArchangelM1A_Black.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-1",
+  "branch": "master",
+  "path": "Textures/Things/Weapons/HRK_ArchangelM1A/HRK_ArchangelM1A_Tan.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-1",
+  "branch": "master",
+  "path": "Textures/Things/Weapons/HRK_ArchangelM1A/HRK_ArchangelM1A_White.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-1",
+  "branch": "master",
+  "path": "Textures/Things/Weapons/HRK_BullpupPKP.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-1",
+  "branch": "master",
+  "path": "Textures/Things/Weapons/HRK_BullpupPKP/HRK_BullpupPKP_Black.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-1",
+  "branch": "master",
+  "path": "Textures/Things/Weapons/HRK_GlockSeventeen.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-1",
+  "branch": "master",
+  "path": "Textures/Things/Weapons/HRK_M4CQR/HRK_M4CQR_Black.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-1",
+  "branch": "master",
+  "path": "Textures/Things/Weapons/HRK_M4CQR/HRK_M4CQR_Tan.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-1",
+  "branch": "master",
+  "path": "Textures/Things/Weapons/HRK_M4CQR/HRK_M4CQR_White.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-1",
+  "branch": "master",
+  "path": "Textures/Things/Weapons/HRK_MFourAOne.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-1",
+  "branch": "master",
+  "path": "Textures/Things/Weapons/HRK_MOneA.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-1",
+  "branch": "master",
+  "path": "Textures/Things/Weapons/HRK_MPSevenAOne.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-1",
+  "branch": "master",
+  "path": "Textures/Things/Weapons/HRK_MagpulAKM/HRK_MagpulAKM_Black.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-1",
+  "branch": "master",
+  "path": "Textures/Things/Weapons/HRK_MagpulAKM/HRK_MagpulAKM_Tan.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-1",
+  "branch": "master",
+  "path": "Textures/Things/Weapons/HRK_MagpulAKM/HRK_MagpulAKM_White.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-1",
+  "branch": "master",
+  "path": "Textures/Things/Weapons/HRK_NTW20C/HRK_NTW20C_Black.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-1",
+  "branch": "master",
+  "path": "Textures/Things/Weapons/HRK_PMSaiga12K/HRK_PMSaiga12K_Black.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-1",
+  "branch": "master",
+  "path": "Textures/Things/Weapons/HRK_RSevenHundred.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-1",
+  "branch": "master",
+  "path": "Textures/Things/Weapons/HRK_SAFiftyEight.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-1",
+  "branch": "master",
+  "path": "Textures/Things/Weapons/HRK_SaigaTwelveK.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-1",
+  "branch": "master",
+  "path": "Textures/Things/Weapons/HRK_ZevTechGlock/HRK_ZevTechGlock_Black.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-1",
+  "branch": "master",
+  "path": "Textures/Things/Weapons/HRK_ZevTechGlock/HRK_ZevTechGlock_Gold.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-1",
+  "branch": "master",
+  "path": "Textures/Things/Weapons/HRK_ZevTechGlock/HRK_ZevTechGlock_Tan.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Chapter-1",
+  "branch": "master",
+  "path": "Textures/Things/Weapons/HRK_ZevTechGlock/HRK_ZevTechGlock_White.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Community",
+  "branch": "main",
+  "path": "Textures/Things/Ammo/PulseRifle/FMJ/FMJ_a.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Community",
+  "branch": "main",
+  "path": "Textures/Things/Ammo/PulseRifle/FMJ/FMJ_b.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Community",
+  "branch": "main",
+  "path": "Textures/Things/Ammo/PulseRifle/HE/HE_a.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Community",
+  "branch": "main",
+  "path": "Textures/Things/Ammo/PulseRifle/HE/HE_b.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Community",
+  "branch": "main",
+  "path": "Textures/Things/Ammo/PulseRifle/Incendiary/Incendiary_a.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Community",
+  "branch": "main",
+  "path": "Textures/Things/Ammo/PulseRifle/Incendiary/Incendiary_b.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Community",
+  "branch": "main",
+  "path": "Textures/Things/Projectile/Rocket/AT4.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Community",
+  "branch": "main",
+  "path": "Textures/Things/Weapons/HRK_AATwelve.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Community",
+  "branch": "main",
+  "path": "Textures/Things/Weapons/HRK_ATFour.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Community",
+  "branch": "main",
+  "path": "Textures/Things/Weapons/HRK_GalilACE.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Community",
+  "branch": "main",
+  "path": "Textures/Things/Weapons/HRK_GlockFLUX.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Community",
+  "branch": "main",
+  "path": "Textures/Things/Weapons/HRK_GreyHawk.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Community",
+  "branch": "main",
+  "path": "Textures/Things/Weapons/HRK_M16AFour.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Community",
+  "branch": "main",
+  "path": "Textures/Things/Weapons/HRK_M202F.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Community",
+  "branch": "main",
+  "path": "Textures/Things/Weapons/HRK_M240B.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Community",
+  "branch": "main",
+  "path": "Textures/Things/Weapons/HRK_M2HB.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Community",
+  "branch": "main",
+  "path": "Textures/Things/Weapons/HRK_M4US.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Community",
+  "branch": "main",
+  "path": "Textures/Things/Weapons/HRK_M56SG.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Community",
+  "branch": "main",
+  "path": "Textures/Things/Weapons/HRK_MGThree.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Community",
+  "branch": "main",
+  "path": "Textures/Things/Weapons/HRK_MGThreeOld.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Community",
+  "branch": "main",
+  "path": "Textures/Things/Weapons/HRK_PulseRifle.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Community",
+  "branch": "main",
+  "path": "Textures/Things/Weapons/HRK_SRTwentyFive.dds"
+ },
+ {
+  "repo": "AbelMGitH/GunNut-Community",
+  "branch": "main",
+  "path": "Textures/Things/Weapons/HRK_StGFortyFourOld.dds"
+ }
+]

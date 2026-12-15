@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  DG-SCAN-05 / C: minimal shape of the mod/patch mistake.
+  The XML loader creates a GraphicData with graphicClass = null when this node is
+  parsed as a concrete ThingDef (no parent supplies a class). GraphicData.Init
+  then returns null; ThingDef.PostLoad assigns null and dereferences it.
+  This file is a static fixture only. It is never loaded by the game in this task.
+-->
+<Defs>
+  <ThingDef>
+    <defName>DG_MissingGraphicClass</defName>
+    <label>DG missing graphicClass</label>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <graphicData>
+      <texPath>Things/Item/Resource/Steel</texPath>
+      <shaderType>Cutout</shaderType>
+    </graphicData>
+  </ThingDef>
+</Defs>
