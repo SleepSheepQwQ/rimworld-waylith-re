@@ -410,8 +410,8 @@ namespace AgentTouchFix
             {
                 Add("Verse.Widgets.ToggleInvisibleDraggable", () => Refl.M(Refl.TPrefer("Assembly-CSharp", "Verse.Widgets"), "ToggleInvisibleDraggable"),
                     TogglePrefix(), null, -1, ref ok, ref skipped, ref failed);
-                Add("Verse.Widgets.ButtonInvisible", () => ButtonInvisibleTarget(),
-                    ButtonInvisiblePrefix(), null, -1, ref ok, ref skipped, ref failed);
+                Add("Verse.Widgets.CheckboxLabeled", () => Refl.M(Refl.TPrefer("Assembly-CSharp", "Verse.Widgets"), "CheckboxLabeled"),
+                    CheckboxLabeledPrefix(), CheckboxLabeledPostfix(), -1, ref ok, ref skipped, ref failed);
             }
 
 
@@ -498,12 +498,9 @@ namespace AgentTouchFix
         /// time, so ToggleFixPatches.ToggleInvisibleDraggable_Prefix&lt;T&gt; is closed over the live
         /// parameter type here and really takes '(Rect, ref bool, bool, bool)'.
         /// </summary>
-        /// <summary>
-        /// v25: Verse.Widgets.ButtonInvisible(Rect) -> bool (the GUI.Button path used by the options
-        /// window). Closed over the live Rect parameter type so the mod keeps no compile-time
-        /// UnityEngine reference.
-        /// </summary>
-        private static MethodInfo ButtonInvisibleTarget()
+        /// <summary>Resolve the 3-parameter CheckboxLabeled overload (the options-window path);
+        /// Refl.M alone may pick the 8-parameter overload.</summary>
+        private static MethodInfo ResolveCheckboxLabeled3()
         {
             try
             {
@@ -512,35 +509,65 @@ namespace AgentTouchFix
                 MethodInfo[] all = t.GetMethods(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.DeclaredOnly);
                 for (int i = 0; i < all.Length; i++)
                 {
-                    if (all[i].Name != "ButtonInvisible") continue;
+                    if (all[i].Name != "CheckboxLabeled") continue;
                     ParameterInfo[] ps = all[i].GetParameters();
-                    if (ps.Length == 1) return all[i];   // 1-arg overload: the options-window path
+                    if (ps.Length == 3) return all[i];
                 }
                 return null;
             }
             catch { return null; }
         }
 
-        private static MethodInfo ButtonInvisiblePrefix()
+        /// <summary>
+        /// v26 diagnostic: Verse.Widgets.CheckboxLabeled(Rect, string, ref bool) -> void (the
+        /// GUI.Button path used by the options window). Closed over the live Rect parameter type so
+        /// the mod keeps no compile-time UnityEngine reference. Refl.M resolves the 3-arg overload
+        /// (declared first), which is the options-window path.
+        /// </summary>
+        private static MethodInfo CheckboxLabeledPrefix()
         {
             try
             {
-                MethodInfo target = ButtonInvisibleTarget();
+                MethodInfo target = ResolveCheckboxLabeled3();
                 if (target == null) return null;
                 ParameterInfo[] ps = target.GetParameters();
-                if (ps.Length != 1) return null;
-                MethodInfo open = typeof(ToggleFixPatches).GetMethod("ButtonInvisible_Prefix",
+                if (ps.Length != 3) return null;
+                MethodInfo open = typeof(ToggleFixPatches).GetMethod("CheckboxLabeled_Prefix",
                     BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static);
                 if (open == null || !open.IsGenericMethodDefinition)
                 {
-                    Refl.Warn("button invisible prefix method missing or not generic - GUI.Button snap-back fix not installed");
+                    Refl.Warn("checkbox labeled diagnostic prefix missing or not generic");
                     return null;
                 }
                 return open.MakeGenericMethod(ps[0].ParameterType);
             }
             catch (Exception e)
             {
-                Refl.Warn("button invisible prefix could not be built: " + e.Message);
+                Refl.Warn("checkbox labeled diagnostic prefix could not be built: " + e.Message);
+                return null;
+            }
+        }
+
+        private static MethodInfo CheckboxLabeledPostfix()
+        {
+            try
+            {
+                MethodInfo target = ResolveCheckboxLabeled3();
+                if (target == null) return null;
+                ParameterInfo[] ps = target.GetParameters();
+                if (ps.Length != 3) return null;
+                MethodInfo open = typeof(ToggleFixPatches).GetMethod("CheckboxLabeled_Postfix",
+                    BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static);
+                if (open == null || !open.IsGenericMethodDefinition)
+                {
+                    Refl.Warn("checkbox labeled diagnostic postfix missing or not generic");
+                    return null;
+                }
+                return open.MakeGenericMethod(ps[0].ParameterType);
+            }
+            catch (Exception e)
+            {
+                Refl.Warn("checkbox labeled diagnostic postfix could not be built: " + e.Message);
                 return null;
             }
         }

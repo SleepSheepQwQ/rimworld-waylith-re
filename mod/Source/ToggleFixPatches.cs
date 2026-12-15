@@ -5,25 +5,22 @@ using System.Reflection;
 namespace AgentTouchFix
 {
     /// <summary>
-    /// v25: checkbox snap-back fix, deduped by RECT VALUE at BOTH checkbox choke points.
+    /// v26: keep the one fix that is definitely correct (ToggleInvisibleDraggable dedup) and add
+    /// DIAGNOSTICS to the GUI.Button path so the next device tap tells us the real snap-back cause.
     ///
-    /// ROOT CAUSE (confirmed on device + CI + sub-agents): ImguiDispatch runs a mouseDown pass and a
-    /// mouseUp pass in the SAME frame, and ButtonControl.BeginFrame() clears the down/up edge flags
-    /// only once per frame, so both passes see the click. The checkbox entry point returns Pressed
-    /// on BOTH passes -> checkOn flips twice -> snap-back.
+    /// What we know for sure:
+    ///  - ToggleInvisibleDraggable (Draggable path) reads GetMouseButtonDown/Up edge flags, which are
+    ///    true on BOTH the mouseDown pass and the mouseUp pass in one frame -> returns Pressed twice
+    ///    -> checkOn flips twice -> snap-back. Dedup here is CORRECT (sub-agent confirmed from stubs).
+    ///  - ButtonInvisible -> GUI.Button reads Event.current with a down->up STATE MACHINE
+    ///    (_buttonDownRect/_buttonDownButton/_buttonDownActive): mouseDown pass returns false, mouseUp
+    ///    pass returns true -> returns true EXACTLY ONCE per click. It does NOT double-fire
+    ///    (sub-agent confirmed from UnityStubs ButtonImpl). So deduping ButtonInvisible was based on a
+    ///    FALSE premise (v25) -> removed.
     ///
-    /// There are TWO checkbox families, and the OPTIONS WINDOW uses the GUI.Button one:
-    ///  - GUI.Button family: Listing.CheckboxLabeled -> Widgets.CheckboxLabeled(Rect,string,ref bool)
-    ///    @5008 -> ButtonInvisible -> GUI.Button. This is what Dialog_Options uses (sub-agent confirmed).
-    ///  - Draggable family: Widgets.Checkbox / CheckboxLabeled(paintable) -> ToggleInvisibleDraggable
-    ///    -> ButtonInvisibleDraggable -> GetMouseButtonDown.
-    ///
-    /// v24 only patched the Draggable family -> wrong layer for the options window. v25 patches BOTH:
-    /// ButtonInvisible (GUI.Button path) and ToggleInvisibleDraggable (Draggable path), sharing one
-    /// rect+frame dedup. Dedup key = Rect VALUE (Equals), not GetHashCode int (hash collisions).
-    ///
-    /// Safety: if Time.frameCount cannot be reflected, dedup is DISABLED (every press passes through)
-    /// instead of silently returning frame 0 and permanently suppressing.
+    /// If the options-window snap-back is on the GUI.Button path, it is NOT double-fire; the cause is
+    /// elsewhere (checkOn written twice / Prefs sync / render). v26 logs every CheckboxLabeled call
+    /// (frame + rect + checkOn before/after) so one device tap yields the ground truth.
     /// </summary>
     internal static class ToggleFixPatches
     {
@@ -50,35 +47,54 @@ namespace AgentTouchFix
             try { return (int)_frameCount.GetValue(null); } catch { return 0; }
         }
 
-        /// <summary>Prefix on UnityEngine-adjacent Verse.Widgets.ButtonInvisible(Rect): the GUI.Button
-        /// path used by the options window. A second call for the same rect in the same frame is the
-        /// snap-back double-toggle; skip it so checkOn flips once.</summary>
-        internal static bool ButtonInvisible_Prefix<T>(T butRect)
+        private static string RectStr(object rect)
         {
-            return Dedup(butRect);
+            try
+            {
+                object x = rect.GetType().GetProperty("x").GetValue(rect, null);
+                object y = rect.GetType().GetProperty("y").GetValue(rect, null);
+                object w = rect.GetType().GetProperty("width").GetValue(rect, null);
+                object h = rect.GetType().GetProperty("height").GetValue(rect, null);
+                return "(" + x + "," + y + "," + w + "," + h + ")";
+            }
+            catch { return rect == null ? "null" : rect.ToString(); }
         }
 
-        /// <summary>Prefix on Verse.Widgets.ToggleInvisibleDraggable: the Draggable path. Same dedup.</summary>
+        /// <summary>Prefix on Verse.Widgets.ToggleInvisibleDraggable: dedup (correct) + log.</summary>
         internal static bool ToggleInvisibleDraggable_Prefix<T>(T rect, ref bool checkOn, bool doMouseoverSound, bool paintable)
         {
-            return Dedup(rect);
-        }
-
-        private static bool Dedup<T>(T key)
-        {
-            if (!_dedupEnabled) return true;
             int frame = CurrentFrame();
-            if (frame != _seenFrame)
+            if (_dedupEnabled && frame != _seenFrame)
             {
                 _seenFrame = frame;
                 _handledThisFrame.Clear();
             }
-            for (int i = 0; i < _handledThisFrame.Count; i++)
+            object key = rect;
+            bool skip = false;
+            if (_dedupEnabled)
             {
-                if (_handledThisFrame[i].Equals(key)) return false;   // same rect this frame -> skip
+                for (int i = 0; i < _handledThisFrame.Count; i++)
+                {
+                    if (_handledThisFrame[i].Equals(key)) { skip = true; break; }
+                }
             }
-            _handledThisFrame.Add(key);
+            Refl.Info("TOGGLE frame=" + frame + " rect=" + RectStr(rect) + " skip=" + skip + " checkOn=" + checkOn);
+            if (skip) return false;
+            if (_dedupEnabled) _handledThisFrame.Add(key);
             return true;
+        }
+
+        /// <summary>Diagnostic prefix on Verse.Widgets.CheckboxLabeled(Rect,string,ref bool): log the
+        /// GUI.Button-path checkbox entry (frame + rect + checkOn before).</summary>
+        internal static void CheckboxLabeled_Prefix<T>(T rect, string label, ref bool checkOn)
+        {
+            Refl.Info("CBLABEL frame=" + CurrentFrame() + " rect=" + RectStr(rect) + " label=" + label + " before=" + checkOn);
+        }
+
+        /// <summary>Diagnostic postfix: log checkOn after, so before/after per call is visible.</summary>
+        internal static void CheckboxLabeled_Postfix<T>(T rect, string label, ref bool checkOn)
+        {
+            Refl.Info("CBLABEL frame=" + CurrentFrame() + " rect=" + RectStr(rect) + " after=" + checkOn);
         }
     }
 }
