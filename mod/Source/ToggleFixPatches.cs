@@ -5,30 +5,31 @@ using System.Reflection;
 namespace AgentTouchFix
 {
     /// <summary>
-    /// v22: checkbox snap-back fix, deduped per-widget by control id (not a global frame flag).
+    /// v24: checkbox snap-back fix, deduped at ToggleInvisibleDraggable by RECT VALUE.
     ///
-    /// ROOT CAUSE (confirmed on device): ImguiDispatch runs a mouseDown pass and a mouseUp pass in
-    /// the SAME frame, and ButtonControl.BeginFrame() clears the down/up edge flags only once per
-    /// frame, so both passes see GetMouseButtonDown(0) true. For a quick tap the mouseUp edge is also
-    /// set in that frame, so ButtonInvisibleDraggable re-arms its active control on BOTH passes and
-    /// returns DraggableResult.Pressed on BOTH -> ToggleInvisibleDraggable flips checkOn twice ->
-    /// snap-back.
+    /// ROOT CAUSE (confirmed on device + CI + three sub-agents): ImguiDispatch runs a mouseDown pass
+    /// and a mouseUp pass in the SAME frame, and ButtonControl.BeginFrame() clears the down/up edge
+    /// flags only once per frame, so both passes see GetMouseButtonDown(0) and GetMouseButtonUp(0)
+    /// true. ButtonInvisibleDraggable re-arms its active control on BOTH passes and returns Pressed
+    /// on BOTH -> ToggleInvisibleDraggable flips checkOn twice -> snap-back.
     ///
-    /// v20 consumed GetMouseButtonDown once per press GLOBALLY, which starved every other widget
-    /// that called it before the checkbox in the same frame -> the click did nothing.
-    /// v21 deduped with one global frame flag, which wrongly collapsed a second checkbox in the
-    /// same frame and faked the widget return value.
+    /// Why this layer (not ButtonInvisibleDraggable, not Input):
+    ///  - Input layer: a global consume starves other widgets (v20, device-confirmed no response).
+    ///  - ButtonInvisibleDraggable layer: faking its return value also hits 4 non-checkbox callers
+    ///    (ButtonTextDraggable etc.) - v23's weakness (sub-agent confirmed).
+    ///  - ToggleInvisibleDraggable is checkbox-only, so deduping here touches nothing but checkboxes.
     ///
-    /// v22 patches GUIUtility.GetControlID(FocusType, Rect) to remember the id a widget just got, then
-    /// collapses a second Pressed for THAT SAME control id back to Idle. Each checkbox is keyed by
-    /// its own control id, so two checkboxes pressed in the same frame never interfere, and no
-    /// global state is faked.
+    /// Dedup key = the Rect VALUE (value equality, not GetHashCode int which collides). The same
+    /// checkbox draws on the same Rect every frame; two different checkboxes have different rects.
+    ///
+    /// Safety: if Time.frameCount cannot be reflected, dedup is DISABLED (every press passes through)
+    /// instead of silently returning frame 0 and permanently suppressing (v23's failure mode).
     /// </summary>
     internal static class ToggleFixPatches
     {
-        private static int _lastControlId;
+        private static bool _dedupEnabled;
         private static int _seenFrame = -1;
-        private static readonly HashSet<int> _pressedThisFrame = new HashSet<int>();
+        private static readonly List<object> _handledThisFrame = new List<object>();
         private static PropertyInfo _frameCount;   // UnityEngine.Time.frameCount (reflection only)
 
         internal static void Bind()
@@ -37,41 +38,36 @@ namespace AgentTouchFix
             {
                 Type t = Refl.T("UnityEngine.Time");
                 if (t != null) _frameCount = t.GetProperty("frameCount", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static);
+                _dedupEnabled = _frameCount != null;
+                if (!_dedupEnabled) Refl.Warn("toggle fix: Time.frameCount not reflected - dedup DISABLED (snap-back may persist)");
             }
-            catch { }
+            catch { _dedupEnabled = false; }
         }
 
         private static int CurrentFrame()
         {
-            if (_frameCount == null) return 0;
+            if (!_dedupEnabled) return 0;
             try { return (int)_frameCount.GetValue(null); } catch { return 0; }
         }
 
-        /// <summary>Postfix on UnityEngine.GUIUtility.GetControlID(FocusType, Rect): remember the id
-        /// this widget just received, so the widget postfix can key on it.</summary>
-        internal static void GetControlID_Postfix(int __result)
+        /// <summary>Prefix on Verse.Widgets.ToggleInvisibleDraggable: a second call for the same rect
+        /// in the same frame is the snap-back double-toggle; skip it so checkOn flips once.</summary>
+        internal static bool ToggleInvisibleDraggable_Prefix<T>(T rect, ref bool checkOn, bool doMouseoverSound, bool paintable)
         {
-            _lastControlId = __result;
-        }
-
-        /// <summary>Postfix on Verse.Widgets.ButtonInvisibleDraggable: a second Pressed for the same
-        /// control id in the same frame is the snap-back double-toggle; collapse it to Idle.</summary>
-        internal static void ButtonInvisibleDraggable_Postfix<T>(T butRect, bool doMouseoverSound, ref Verse.Widgets.DraggableResult __result)
-        {
-            if (__result != Verse.Widgets.DraggableResult.Pressed) return;
+            if (!_dedupEnabled) return true;
             int frame = CurrentFrame();
             if (frame != _seenFrame)
             {
                 _seenFrame = frame;
-                _pressedThisFrame.Clear();
+                _handledThisFrame.Clear();
             }
-            int id = _lastControlId;
-            if (_pressedThisFrame.Contains(id))
+            object key = rect;
+            for (int i = 0; i < _handledThisFrame.Count; i++)
             {
-                __result = Verse.Widgets.DraggableResult.Idle;
-                return;
+                if (_handledThisFrame[i].Equals(key)) return false;   // same rect this frame -> skip
             }
-            _pressedThisFrame.Add(id);
+            _handledThisFrame.Add(key);
+            return true;
         }
     }
 }
