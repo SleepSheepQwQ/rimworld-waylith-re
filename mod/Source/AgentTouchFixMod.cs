@@ -405,7 +405,7 @@ namespace AgentTouchFix
             MethodInfo _downTarget = Refl.M(Refl.TPrefer("UnityStubs", "UnityEngine.Input"), "GetMouseButtonDown");
             ToggleFixPatches.Bind(_downTarget);
             bool _toggleKilled = false;
-            try { _toggleKilled = File.Exists(ToggleKillPath); } catch { }
+            try { _toggleKilled = File.Exists(Refl.ToggleKillPath); } catch { }
             if (!_toggleKilled)
             {
                 Add("UnityEngine.Input.GetMouseButtonDown", () => _downTarget,
