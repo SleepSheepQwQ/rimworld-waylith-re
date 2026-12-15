@@ -1,0 +1,26 @@
+name: analyze-input
+on:
+  workflow_dispatch:
+  push:
+    branches: [ analysis/045 ]
+    paths:
+      - 'dlls/UnityStubs.dll'
+      - '.github/workflows/analyze-input.yml'
+
+jobs:
+  input-source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: '10.0.x' }
+      - name: Install ilspycmd
+        run: dotnet tool install --global ilspycmd 2>&1 | tail -2
+      - name: Decompile UnityEngine.Input
+        run: |
+          ilspycmd -t UnityEngine.Input dlls/UnityStubs.dll > /tmp/input.cs 2>/tmp/input.err || true
+          echo "=== exit: $? ==="
+          echo "=== INPUT CLASS SOURCE ==="
+          cat /tmp/input.cs 2>/dev/null | head -200
+          echo "=== ERR ==="
+          cat /tmp/input.err 2>/dev/null | head -20
