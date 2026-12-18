@@ -55,7 +55,8 @@ jobs:
                    Brutal.Core.Collections.dll Brutal.Core.Common.dll Brutal.Core.Logging.dll \
                    Brutal.Core.Numerics.dll Brutal.Core.Strings.dll Brutal.Core.Memory.dll \
                    Brutal.Stb.dll Brutal.Vulkan.dll Brutal.Vulkan.Abstractions.dll \
-                   Brutal.Vulkan.Vma.dll Brutal.Texture.dll Brutal.Slang.dll; do
+                   Brutal.Vulkan.Vma.dll Brutal.Texture.dll Brutal.Slang.dll \
+                   Waylith.Windowing.dll; do
             if [ ! -s "dlls/$f" ]; then
               curl -sSL -o "dlls/$f" \
                 "https://github.com/$DLLS_REPO/releases/download/$TAG/$f"
