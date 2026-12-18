@@ -152,6 +152,38 @@ namespace AgentTouchFix
             catch { }
         }
 
+        /// <summary>
+        /// v11: 0.0.47 routes touch through PortUI.MobileTouchInput.Enqueue(int eventCode, float x,
+        /// float y) instead of RwHost.ClassicTouchControls.OnTouch(MotionEvent). Map the Android
+        /// action codes the eventCode carries onto the same down/up/pointer-up semantics.
+        /// </summary>
+        internal static void Note(int eventCode)
+        {
+            try
+            {
+                long now = Now();
+                _lastEventMs = now;
+                if (eventCode == 0)                       // ACTION_DOWN
+                {
+                    _down = true;
+                    _downMs = now;
+                    _releasedAfterHold = false;
+                }
+                else if (eventCode == 1 || eventCode == 3)   // ACTION_UP / ACTION_CANCEL
+                {
+                    if (_down) _releasedAfterHold = now - _downMs >= HoldMs;
+                    _down = false;
+                    _releaseMs = now;
+                    _lastTapMs = now;
+                }
+                else if (eventCode == 6)                  // ACTION_POINTER_UP
+                {
+                    _lastTapMs = now;
+                }
+            }
+            catch { }
+        }
+
         /// <summary>True while the finger is down and has been down for at least HoldMs.</summary>
         internal static bool Holding()
         {
@@ -428,12 +460,18 @@ namespace AgentTouchFix
             }
         }
 
-        /// <summary>Timestamp source for the second (classic) touch chain. No behaviour change.</summary>
+        /// <summary>
+        /// v11: 0.0.47 touch entry is PortUI.MobileTouchInput.Enqueue(int eventCode, ...). Read the
+        /// boxed int eventCode and feed the same down/up timing as the old MotionEvent path.
+        /// </summary>
         internal static bool Touch_Prefix(object[] __args)
         {
             try
             {
-                if (__args != null && __args.Length > 0) TouchActivity.Note(__args[0]);
+                if (__args == null || __args.Length == 0) return true;
+                object a = __args[0];
+                if (a is int) TouchActivity.Note((int)a);
+                else if (a != null) TouchActivity.Note(a);   // legacy MotionEvent path
             }
             catch (Exception e) { Refl.Err("touch stamp prefix: " + e.Message); }
             return true;

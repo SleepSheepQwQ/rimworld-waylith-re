@@ -343,9 +343,9 @@ namespace AgentTouchFix
             Add("LudeonTK.DebugTool.DebugToolOnGUI", () => Refl.M(Refl.TPrefer("Assembly-CSharp", "LudeonTK.DebugTool"), "DebugToolOnGUI"),
                 MI(typeof(ToolPatches), "DebugToolOnGUI_Prefix"), null, -1, ref ok, ref skipped, ref failed);
 
-            // NOTE: Ports1de.TouchGestureEngine exists in BOTH RwHost.dll and PortUI.dll
-            // (same source compiled twice, PortUI's copy unused). PointerPatches.EngineType()
-            // pins the RwHost copy - the one TouchControls actually drives.
+            // v11: 0.0.47 dropped RwHost.dll; Ports1de.TouchGestureEngine now lives only in
+            // PortUI.dll. PointerPatches.EngineType() pins the PortUI copy (PinEngine falls back to
+            // a global lookup when RwHost.TouchControls is absent).
             Add("Ports1de.TouchGestureEngine.SecondUp", () => Refl.M(PointerPatches.EngineType(), "SecondUp"),
                 null, MI(typeof(PointerPatches), "SecondUp_Postfix"), -1, ref ok, ref skipped, ref failed);
 
@@ -353,10 +353,10 @@ namespace AgentTouchFix
                 MI(typeof(PointerPatches), "OnTouch_Prefix"), MI(typeof(PointerPatches), "OnTouch_Postfix"),
                 -1, ref ok, ref skipped, ref failed);
 
-            // v6: the classic chain (mobile-controls.txt without bit 2) never reaches the patch
-            // above, so the tooltip suppressor would never see a touch there. v9 also parks the
-            // cursor from the postfix, because the classic chain pushes its own Click() last.
-            Add("RwHost.ClassicTouchControls.OnTouch", () => Refl.M(Refl.TPrefer("RwHost", "RwHost.ClassicTouchControls"), "OnTouch"),
+            // v11: 0.0.47 dropped RwHost entirely; touch now flows through
+            // PortUI.MobileTouchInput.Enqueue(int eventCode, float, float). The tooltip suppressor
+            // reads the boxed int eventCode (Touch_Prefix handles both int and legacy MotionEvent).
+            Add("PortUI.MobileTouchInput.Enqueue", () => Refl.M(Refl.TPrefer("PortUI", "PortUI.MobileTouchInput"), "Enqueue"),
                 MI(typeof(TooltipPatches), "Touch_Prefix"), MI(typeof(TooltipPatches), "Touch_Postfix"),
                 -1, ref ok, ref skipped, ref failed);
 
