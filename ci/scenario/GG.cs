@@ -41,7 +41,8 @@ internal static class GG
     public static Vector3 SectionCount(MapDrawer d) => (Vector3)Get(d, "SectionCount");
     public static Section[,] Sections(MapDrawer d) => (Section[,])Get(d, "sections");
     public static void SetSections(MapDrawer d, Section[,] v) => Set(d, "sections", v);
-    public static ColorComp color(CompUniqueWeapon c) => (ColorComp)Get(c, "color");
+    public static object color(CompUniqueWeapon c) => Get(c, "color");
+    public static string ColorDefName(CompUniqueWeapon c) { var o = Get(c, "color"); return o == null ? "" : o.GetType().GetProperty("defName", BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic)?.GetValue(o) as string ?? ""; }
     public static List<Trait> traits(CompUniqueWeapon c) => (List<Trait>)Get(c, "traits");
-    public static void SetColor(CompUniqueWeapon c, ColorComp v) => Set(c, "color", v);
+    public static void SetColor(CompUniqueWeapon c, object v) => Set(c, "color", v);
 }

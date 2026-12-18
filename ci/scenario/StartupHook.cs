@@ -618,7 +618,7 @@ internal static class StartupHook
             Thing probe = ThingMaker.MakeThing(_target);
             ThingWithComps twc = probe as ThingWithComps;
             CompUniqueWeapon cuw = twc == null ? null : twc.TryGetComp<CompUniqueWeapon>();
-            string naturalColorDef = cuw == null || GG.color(cuw) == null ? "" : GG.color(cuw).defName;
+            string naturalColorDef = cuw == null ? "" : GG.ColorDefName(cuw);
             Color naturalDraw = probe.DrawColor;
             Console.Error.WriteLine($"{T} color.made thingID={probe.thingIDNumber} type={probe.GetType().Name} " +
                                     $"cuw={(cuw == null ? "<null>" : "present")} naturalColorDef={(naturalColorDef == "" ? "<null>" : naturalColorDef)} " +
