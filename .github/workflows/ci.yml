@@ -107,7 +107,9 @@ jobs:
           set -euo pipefail
           DLL=dist/AgentTouchFix/Assemblies/AgentTouchFix.dll
 
-          for bad in PortUI RwHost Mono.Android UnityEngine Waylith Microsoft.Maui; do
+          # UnityEngine is allowed: the settings UI (TouchFixSettingsMod) uses
+          # UnityEngine.Rect + Verse.Widgets. Game-specific assemblies below stay blocked.
+          for bad in PortUI RwHost Mono.Android Waylith Microsoft.Maui; do
             if strings -a "$DLL" | grep -qx "$bad"; then
               echo "ERROR: mod DLL carries an assembly reference to $bad"; exit 1
             fi
