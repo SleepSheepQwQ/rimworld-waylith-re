@@ -31,6 +31,37 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: enable swap (avoid OOM on IL analysis of 15MB Assembly-CSharp)
+        run: |
+          sudo fallocate -l 4G /swapfile 2>/dev/null || true
+          sudo chmod 600 /swapfile 2>/dev/null || true
+          sudo mkswap /swapfile 2>/dev/null || true
+          sudo swapon /swapfile 2>/dev/null || true
+          free -h
+
+      # DLLs are fetched from the released rimworld-waylith-dlls repo (v0.0.47),
+      # not committed here, so cloning this repo stays cheap.
+      - name: Restore DLL cache
+        uses: actions/cache@v4
+        with:
+          path: dlls
+          key: dlls-v0.0.47
+          restore-keys: dlls-v0.0.47-
+      - name: Fetch runtime DLLs from release (only missing ones)
+        run: |
+          set -euo pipefail
+          DLLS_REPO=SleepSheepQwQ/rimworld-waylith-dlls
+          TAG=v0.0.47
+          mkdir -p dlls
+          for f in 0Harmony.dll AndroidCompat.dll Assembly-CSharp.dll ModCompatibility.dll \
+                   PortUI.dll RimWorld.dll UnityStubs.dll Waylith.dll; do
+            if [ ! -s "dlls/$f" ]; then
+              curl -sSL -o "dlls/$f" \
+                "https://github.com/$DLLS_REPO/releases/download/$TAG/$f"
+            fi
+          done
+          ls -l dlls
+
 
       - uses: actions/setup-dotnet@v4
         with:
@@ -178,6 +209,37 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: enable swap (avoid OOM on IL analysis of 15MB Assembly-CSharp)
+        run: |
+          sudo fallocate -l 4G /swapfile 2>/dev/null || true
+          sudo chmod 600 /swapfile 2>/dev/null || true
+          sudo mkswap /swapfile 2>/dev/null || true
+          sudo swapon /swapfile 2>/dev/null || true
+          free -h
+
+      # DLLs are fetched from the released rimworld-waylith-dlls repo (v0.0.47),
+      # not committed here, so cloning this repo stays cheap.
+      - name: Restore DLL cache
+        uses: actions/cache@v4
+        with:
+          path: dlls
+          key: dlls-v0.0.47
+          restore-keys: dlls-v0.0.47-
+      - name: Fetch runtime DLLs from release (only missing ones)
+        run: |
+          set -euo pipefail
+          DLLS_REPO=SleepSheepQwQ/rimworld-waylith-dlls
+          TAG=v0.0.47
+          mkdir -p dlls
+          for f in 0Harmony.dll AndroidCompat.dll Assembly-CSharp.dll ModCompatibility.dll \
+                   PortUI.dll RimWorld.dll UnityStubs.dll Waylith.dll; do
+            if [ ! -s "dlls/$f" ]; then
+              curl -sSL -o "dlls/$f" \
+                "https://github.com/$DLLS_REPO/releases/download/$TAG/$f"
+            fi
+          done
+          ls -l dlls
+
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
