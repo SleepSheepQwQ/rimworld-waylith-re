@@ -118,6 +118,12 @@ jobs:
             || { echo "ERROR: engine pin marker missing from the DLL"; exit 1; }
           strings -el "$DLL" | grep -q 'Ports1de.TouchGestureEngine' \
             || { echo "ERROR: engine patch target literal missing from the DLL"; exit 1; }
+          # v11: 0.0.47 touch layer was re-pointed at PortUI's new entry points. Assert the
+          # new target literals are referenced so a regression can't silently drop them.
+          for t in PortUI.MobileTouchInput PortUI.MobileSelectionController Ports1de.TouchGestureEngine.SecondUp Ports1de.TouchGestureEngine.Up; do
+            strings -el "$DLL" | grep -q "$t" \
+              || { echo "ERROR: touch-layer patch target '$t' missing from the DLL"; exit 1; }
+          done
           echo "reference check OK"
 
           if [ -e mod/Source/GovernorPatches.cs ]; then
