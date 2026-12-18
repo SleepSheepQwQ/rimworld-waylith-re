@@ -73,7 +73,7 @@ internal static class GraphicTree
         Graphic outer = def.graphic;
         Graphic inner = Child(outer);
         var coll = inner as Graphic_Collection;
-        int n = coll == null || coll.subGraphics == null ? 0 : coll.subGraphics.Length;
+        int n = coll == null || GG.SubGraphics(coll) == null ? 0 : GG.SubGraphics(coll).Length;
 
         Say($"tree.def={def.defName} xml.graphicClass={def.graphicData.graphicClass.Name} xml.texPath={def.graphicData.texPath} " +
             $"xml.shaderType={(def.graphicData.shaderType == null ? "<null>" : def.graphicData.shaderType.defName)} " +
@@ -99,7 +99,7 @@ internal static class GraphicTree
         int ext = 0, missing = 0, maskInTable = 0, underFolder = 0;
         for (int i = 0; i < n; i++)
         {
-            Graphic sg = coll.subGraphics[i];
+            Graphic sg = GG.SubGraphics(coll)[i];
             string path = Str(sg, "path");
             string leaf = Leaf(path);
 

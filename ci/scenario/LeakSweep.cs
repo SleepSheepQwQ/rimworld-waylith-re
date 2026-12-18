@@ -94,7 +94,7 @@ internal static class LeakSweep
         Graphic outer = def.graphic;
         Graphic inner = Child(outer) ?? outer;
         var coll = inner as Graphic_Collection;
-        int n = coll == null || coll.subGraphics == null ? 0 : coll.subGraphics.Length;
+        int n = coll == null || GG.SubGraphics(coll) == null ? 0 : GG.SubGraphics(coll).Length;
 
         var names = new List<string>();
         Console.Error.WriteLine($"{T} leak.tree def={def.defName} xml.graphicClass={def.graphicData?.graphicClass?.Name} " +
@@ -102,7 +102,7 @@ internal static class LeakSweep
                                 $"subGraphics={n}");
         for (int i = 0; i < n; i++)
         {
-            Graphic sg = coll.subGraphics[i];
+            Graphic sg = GG.SubGraphics(coll)[i];
             string path = Str(sg, "path");
             string texName = Name(sg);
             Stats st = Measure(Tex(sg));

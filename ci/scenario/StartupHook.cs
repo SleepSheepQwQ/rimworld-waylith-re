@@ -316,13 +316,13 @@ internal static class StartupHook
             // expected name. If the folder were masks or placeholders these would not resolve.
             var resolved = new List<string>();
             Graphic_Collection coll = Collection(_target);
-            int collCount = coll == null ? 0 : coll.subGraphics.Length;
+            int collCount = coll == null ? 0 : GG.SubGraphics(coll).Length;
             for (int i = 0; i < collCount; i++)
             {
                 Texture2D vt = null;
                 try
                 {
-                    Material vm = coll.subGraphics[i].MatSingle;
+                    Material vm = GG.SubGraphics(coll)[i].MatSingle;
                     vt = vm == null ? null : vm.mainTexture as Texture2D;
                 }
                 catch { }
@@ -438,16 +438,16 @@ internal static class StartupHook
         {
             MapDrawer drawer = map.mapDrawer;
             if (drawer == null) return "no-drawer";
-            int sx = drawer.SectionCount.x, sz = drawer.SectionCount.z;
+            int sx = GG.SectionCount(drawer).x, sz = GG.SectionCount(drawer).z;
             int total = sx * sz;
-            Section[,] secs = drawer.sections;
+            Section[,] secs = GG.Sections(drawer);
             int built = 0;
             if (secs != null)
                 for (int i = 0; i < sx; i++)
                     for (int j = 0; j < sz; j++)
                         if (secs[i, j] != null) built++;
             if (secs != null && built == total) return $"complete({built}/{total})";
-            drawer.sections = null;
+            GG.SetSections(drawer, null);
             return $"incomplete({built}/{total})->null";
         }
         catch (Exception ex)
@@ -482,7 +482,7 @@ internal static class StartupHook
     private static Graphic_Collection Collection(ThingDef def)
     {
         Graphic g = def.graphic;
-        if (g is Graphic_RandomRotated) g = ((Graphic_RandomRotated)g).subGraphic;
+        if (g is Graphic_RandomRotated) g = GG.SubGraphic((Graphic_RandomRotated)g);
         return g as Graphic_Collection;
     }
 
@@ -493,10 +493,10 @@ internal static class StartupHook
         try
         {
             Graphic g = def.graphic;
-            if (g is Graphic_RandomRotated) g = ((Graphic_RandomRotated)g).subGraphic;
+            if (g is Graphic_RandomRotated) g = GG.SubGraphic((Graphic_RandomRotated)g);
             if (g is Graphic_Collection)
             {
-                foreach (Graphic sg in ((Graphic_Collection)g).subGraphics)
+                foreach (Graphic sg in GG.SubGraphics((Graphic_Collection)g))
                 {
                     string n = null;
                     try { n = sg.MatSingle == null || sg.MatSingle.mainTexture == null ? null : sg.MatSingle.mainTexture.name; }
@@ -618,11 +618,11 @@ internal static class StartupHook
             Thing probe = ThingMaker.MakeThing(_target);
             ThingWithComps twc = probe as ThingWithComps;
             CompUniqueWeapon cuw = twc == null ? null : twc.TryGetComp<CompUniqueWeapon>();
-            string naturalColorDef = cuw == null || cuw.color == null ? "" : cuw.color.defName;
+            string naturalColorDef = cuw == null || GG.color(cuw) == null ? "" : GG.color(cuw).defName;
             Color naturalDraw = probe.DrawColor;
             Console.Error.WriteLine($"{T} color.made thingID={probe.thingIDNumber} type={probe.GetType().Name} " +
                                     $"cuw={(cuw == null ? "<null>" : "present")} naturalColorDef={(naturalColorDef == "" ? "<null>" : naturalColorDef)} " +
-                                    $"naturalDraw={C(naturalDraw)} traits={(cuw == null || cuw.traits == null ? 0 : cuw.traits.Count)}");
+                                    $"naturalDraw={C(naturalDraw)} traits={(cuw == null || GG.traits(cuw) == null ? 0 : GG.traits(cuw).Count)}");
 
             IntVec3 cell;
             if (!CellFinder.TryFindRandomCellNear(map.Center, map, 30, c => c.Standable(map), out cell)) cell = map.Center;
@@ -655,7 +655,7 @@ internal static class StartupHook
             List<string> masks = MaskNames(_target);
 
             // (a) same thing with the comp colour removed: plain def graphic path.
-            cuw.color = null;
+            GG.SetColor(cuw, null);
             probe.Notify_ColorChanged();
             Color whiteDraw = probe.DrawColor;
             bool white = whiteDraw.IndistinguishableFrom(Color.white);
@@ -673,7 +673,7 @@ internal static class StartupHook
                                     $"subMasks={string.Join("|", wci.SubMask)}");
 
             // (b) same thing, forced non-white DrawColor exactly as CompUniqueWeapon.ForceColor does.
-            cuw.color = forcedDef;
+            GG.SetColor(cuw, forcedDef);
             probe.Notify_ColorChanged();
             Color tintedDraw = probe.DrawColor;
             bool tinted = Close(tintedDraw, forced, 0.01f);
@@ -845,18 +845,18 @@ internal static class StartupHook
         if (g == null) return info;
         info.Type = g.GetType().Name;
         Graphic inner = g;
-        if (inner is Graphic_RandomRotated rr) inner = rr.subGraphic;
+        if (inner is Graphic_RandomRotated rr) inner = GG.SubGraphic(rr);
         Graphic_Collection coll = inner as Graphic_Collection;
         if (coll == null) return info;
         info.Path = coll.path ?? "<null>";
-        info.Count = coll.subGraphics == null ? 0 : coll.subGraphics.Length;
+        info.Count = GG.SubGraphics(coll) == null ? 0 : GG.SubGraphics(coll).Length;
         info.SubPaths = new string[Math.Max(0, info.Count)];
         info.SubTex = new string[Math.Max(0, info.Count)];
         info.SubMask = new string[Math.Max(0, info.Count)];
         info.SubColors = new Color[Math.Max(0, info.Count)];
         for (int i = 0; i < info.Count; i++)
         {
-            Graphic sg = coll.subGraphics[i];
+            Graphic sg = GG.SubGraphics(coll)[i];
             info.SubPaths[i] = sg == null ? "<null>" : (sg.path ?? "<null>");
             Material m = null;
             try { m = sg == null ? null : sg.MatSingle; } catch { }
