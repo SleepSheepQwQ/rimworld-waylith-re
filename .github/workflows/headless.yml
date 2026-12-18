@@ -47,11 +47,15 @@ jobs:
           DLLS_REPO=SleepSheepQwQ/rimworld-waylith-dlls
           TAG=v0.0.47
           mkdir -p dlls
-          # Pull every .dll asset from the release (modding DLLs + the game's own
-          # Brutal.* engine core that 0.0.47's Program.Main depends on).
-          for f in $(gh api "repos/$DLLS_REPO/releases/tags/$TAG" \
-              --jq '.assets[] | select(.name | endswith(".dll")) | .name' \
-              2>/dev/null || true); do
+          # Hardcoded list: gh api is unreliable in CI (auth/rate-limit), so list the
+          # .dll assets explicitly. Includes the game's own Brutal.* engine core that
+          # 0.0.47's Program.Main depends on (uploaded to the v0.0.47 release).
+          for f in 0Harmony.dll AndroidCompat.dll Assembly-CSharp.dll ModCompatibility.dll \
+                   PortUI.dll RimWorld.dll UnityStubs.dll Waylith.dll \
+                   Brutal.Core.Collections.dll Brutal.Core.Common.dll Brutal.Core.Logging.dll \
+                   Brutal.Core.Numerics.dll Brutal.Core.Strings.dll Brutal.Core.Memory.dll \
+                   Brutal.Stb.dll Brutal.Vulkan.dll Brutal.Vulkan.Abstractions.dll \
+                   Brutal.Vulkan.Vma.dll Brutal.Texture.dll Brutal.Slang.dll; do
             if [ ! -s "dlls/$f" ]; then
               curl -sSL -o "dlls/$f" \
                 "https://github.com/$DLLS_REPO/releases/download/$TAG/$f"
