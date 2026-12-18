@@ -55,6 +55,15 @@ jobs:
             fi
           done
           ls -l dlls
+          # 0.0.47's Program.Main depends on Microsoft.Extensions.Logging.Console (10.0.0.0),
+          # a .NET runtime assembly not shipped in the game dlls. Pull it from NuGet.
+          if [ ! -s dlls/Microsoft.Extensions.Logging.Console.dll ]; then
+            curl -sSL -o /tmp/mle.nupkg \
+              "https://www.nuget.org/api/v2/package/Microsoft.Extensions.Logging.Console/10.0.0"
+            python3 -c "import zipfile; z=zipfile.ZipFile('/tmp/mle.nupkg'); z.extract('lib/net10.0/Microsoft.Extensions.Logging.Console.dll','/tmp/mlex')"
+            cp /tmp/mlex/lib/net10.0/Microsoft.Extensions.Logging.Console.dll dlls/
+          fi
+          ls -l dlls/Microsoft.Extensions.Logging.Console.dll
 
       - uses: actions/setup-dotnet@v4
         with:
