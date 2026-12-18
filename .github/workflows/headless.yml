@@ -47,8 +47,11 @@ jobs:
           DLLS_REPO=SleepSheepQwQ/rimworld-waylith-dlls
           TAG=v0.0.47
           mkdir -p dlls
-          for f in 0Harmony.dll AndroidCompat.dll Assembly-CSharp.dll ModCompatibility.dll \
-                   PortUI.dll RimWorld.dll UnityStubs.dll Waylith.dll; do
+          # Pull every .dll asset from the release (modding DLLs + the game's own
+          # Brutal.* engine core that 0.0.47's Program.Main depends on).
+          for f in $(gh api "repos/$DLLS_REPO/releases/tags/$TAG" \
+              --jq '.assets[] | select(.name | endswith(".dll")) | .name' \
+              2>/dev/null || true); do
             if [ ! -s "dlls/$f" ]; then
               curl -sSL -o "dlls/$f" \
                 "https://github.com/$DLLS_REPO/releases/download/$TAG/$f"
