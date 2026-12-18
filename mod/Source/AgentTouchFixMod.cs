@@ -349,6 +349,11 @@ namespace AgentTouchFix
             Add("Ports1de.TouchGestureEngine.SecondUp", () => Refl.M(PointerPatches.EngineType(), "SecondUp"),
                 null, MI(typeof(PointerPatches), "SecondUp_Postfix"), -1, ref ok, ref skipped, ref failed);
 
+            // v11: no RwHost.TouchControls.OnTouch(MotionEvent) anymore; re-arm the remaining finger
+            // from TouchGestureEngine.Up(float,float,long) using the engine's own position.
+            Add("Ports1de.TouchGestureEngine.Up", () => Refl.M(PointerPatches.EngineType(), "Up"),
+                null, MI(typeof(PointerPatches), "Up_Postfix"), -1, ref ok, ref skipped, ref failed);
+
             Add("RwHost.TouchControls.OnTouch", () => Refl.M(PointerPatches.ControlsType(), "OnTouch"),
                 MI(typeof(PointerPatches), "OnTouch_Prefix"), MI(typeof(PointerPatches), "OnTouch_Postfix"),
                 -1, ref ok, ref skipped, ref failed);

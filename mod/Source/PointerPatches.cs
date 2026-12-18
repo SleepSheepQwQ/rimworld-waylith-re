@@ -326,6 +326,63 @@ namespace AgentTouchFix
         }
 
         /// <summary>
+        /// v11: 0.0.47 has no RwHost.TouchControls.OnTouch(MotionEvent) to re-arm the remaining
+        /// finger after a two-finger gesture. TouchGestureEngine.Up(float x, float y, long time)
+        /// is the new single-finger-lift entry; when it fires with the engine still parked in a
+        /// two-finger state, re-arm the remaining finger from the engine's own x/y so it keeps
+        /// emitting a pan instead of going dead until the finger is lifted and pressed again.
+        /// </summary>
+        internal static void Up_Postfix(object __instance, object[] __args)
+        {
+            if (!TouchFixSettingsMod.GestureFixEnabled) return;
+            Resolve();
+            try
+            {
+                if (__instance == null) return;
+                int before = StateNum(__instance);
+                // only act when a two-finger gesture is ending (state Two/Ignore/Pan-with-two)
+                if (before != StatePan && before != 4 && before != 5) return;
+
+                float x = 0f, y = 0f; long time = 0L;
+                if (__args != null && __args.Length >= 2)
+                {
+                    try { x = Convert.ToSingle(__args[0]); } catch { }
+                    try { y = Convert.ToSingle(__args[1]); } catch { }
+                }
+                if (__args != null && __args.Length >= 3)
+                {
+                    try { time = Convert.ToInt64(__args[2]); } catch { }
+                }
+                // fall back to the engine's last known position if the args were not floats
+                if (x == 0f && y == 0f && _fX != null)
+                {
+                    try { x = (float)_fX.GetValue(__instance); } catch { }
+                    try { y = (float)_fY.GetValue(__instance); } catch { }
+                }
+
+                object engine = __instance;
+                RearmSingle(engine, x, y, time);
+                Refl.Info("Up after two-finger gesture: remaining finger re-armed as pan (state " + before + ")");
+            }
+            catch (Exception e)
+            {
+                Refl.Err("Up postfix: " + e.Message);
+            }
+        }
+
+        private static int StateNum(object engine)
+        {
+            try
+            {
+                if (_fState == null || engine == null) return -1;
+                object v = _fState.GetValue(engine);
+                if (v == null) return -1;
+                return Convert.ToInt32(v);
+            }
+            catch { return -1; }
+        }
+
+        /// <summary>
         /// Belt and braces: SecondUp() always leaves state = Ignore, which no other branch of
         /// the state machine handles. Force a clean Idle and drop the pinch baseline.
         /// </summary>
