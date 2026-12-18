@@ -438,7 +438,7 @@ internal static class StartupHook
         {
             MapDrawer drawer = map.mapDrawer;
             if (drawer == null) return "no-drawer";
-            int sx = GG.SectionCount(drawer).x, sz = GG.SectionCount(drawer).z;
+            int sx = (int)GG.SectionCount(drawer).x, sz = (int)GG.SectionCount(drawer).z;
             int total = sx * sz;
             Section[,] secs = GG.Sections(drawer);
             int built = 0;
@@ -1117,7 +1117,7 @@ internal static class StartupHook
     }
 
     /// <summary>Writes Texture2D.GetPixels32() (bottom-up, Unity convention) as a top-down RGBA8 PNG.</summary>
-    private static void WritePng(string path, int w, int h, Color32[] pixels)
+    internal static void WritePng(string path, int w, int h, Color32[] pixels)
     {
         var raw = new byte[h * (1 + w * 4)];
         int o = 0;
