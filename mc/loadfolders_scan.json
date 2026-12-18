@@ -1,0 +1,2595 @@
+[
+ {
+  "repo": "edbmods/EdBPrepareCarefully",
+  "lf": "Resources/LoadFolders.xml",
+  "dir": "Resources",
+  "nfolders": 16,
+  "folders": [
+   [
+    "v1.1",
+    "Common",
+    {}
+   ],
+   [
+    "v1.1",
+    "Pre1.5",
+    {}
+   ],
+   [
+    "v1.1",
+    "1.2",
+    {}
+   ],
+   [
+    "v1.2",
+    "Common",
+    {}
+   ],
+   [
+    "v1.2",
+    "Pre1.5",
+    {}
+   ],
+   [
+    "v1.2",
+    "1.2",
+    {}
+   ],
+   [
+    "v1.3",
+    "Common",
+    {}
+   ],
+   [
+    "v1.3",
+    "Pre1.5",
+    {}
+   ],
+   [
+    "v1.3",
+    "1.3",
+    {}
+   ],
+   [
+    "v1.4",
+    "Common",
+    {}
+   ],
+   [
+    "v1.4",
+    "Pre1.5",
+    {}
+   ],
+   [
+    "v1.4",
+    "1.4",
+    {}
+   ],
+   [
+    "v1.5",
+    "Common",
+    {}
+   ],
+   [
+    "v1.5",
+    "1.5",
+    {}
+   ],
+   [
+    "v1.6",
+    "Common",
+    {}
+   ],
+   [
+    "v1.6",
+    "1.6",
+    {}
+   ]
+  ],
+  "root_tex": 0,
+  "has_root_entry": false,
+  "root_tex_sample": []
+ },
+ {
+  "repo": "erdelf/AlienRaces",
+  "lf": "loadFolders.xml",
+  "dir": "",
+  "nfolders": 23,
+  "folders": [
+   [
+    "v1.0",
+    "/",
+    {}
+   ],
+   [
+    "v1.0",
+    "1.0",
+    {}
+   ],
+   [
+    "v1.1",
+    "/",
+    {}
+   ],
+   [
+    "v1.1",
+    "1.1",
+    {}
+   ],
+   [
+    "v1.2",
+    "/",
+    {}
+   ],
+   [
+    "v1.2",
+    "1.2",
+    {}
+   ],
+   [
+    "v1.3",
+    "/",
+    {}
+   ],
+   [
+    "v1.3",
+    "1.3",
+    {}
+   ],
+   [
+    "v1.3",
+    "1.3/Mods/Ideology",
+    {
+     "IfModActive": "Ludeon.RimWorld.Ideology"
+    }
+   ],
+   [
+    "v1.4",
+    "/",
+    {}
+   ],
+   [
+    "v1.4",
+    "1.4",
+    {}
+   ],
+   [
+    "v1.4",
+    "1.4/Mods/Ideology",
+    {
+     "IfModActive": "Ludeon.RimWorld.Ideology"
+    }
+   ],
+   [
+    "v1.5",
+    "/",
+    {}
+   ],
+   [
+    "v1.5",
+    "1.5",
+    {}
+   ],
+   [
+    "v1.5",
+    "1.5/Mods/Ideology",
+    {
+     "IfModActive": "Ludeon.RimWorld.Ideology"
+    }
+   ],
+   [
+    "v1.6",
+    "/",
+    {}
+   ],
+   [
+    "v1.6",
+    "1.6",
+    {}
+   ],
+   [
+    "v1.6",
+    "1.6/Mods/Ideology",
+    {
+     "IfModActive": "Ludeon.RimWorld.Ideology"
+    }
+   ],
+   [
+    "v1.6",
+    "1.6/Mods/Odyssey",
+    {
+     "IfModActive": "Ludeon.RimWorld.Odyssey"
+    }
+   ],
+   [
+    "v1.7",
+    "/",
+    {}
+   ]
+  ],
+  "root_tex": 12,
+  "has_root_entry": true,
+  "root_tex_sample": [
+   "Textures/AlienRace/HARModIcon.png",
+   "Textures/AlienRace/UI/AlienIconActive.png",
+   "Textures/AlienRace/UI/AlienIconInactive.png"
+  ]
+ },
+ {
+  "repo": "Neceros/SRTS-Expanded",
+  "lf": "LoadFolders.xml",
+  "dir": "",
+  "nfolders": 7,
+  "folders": [
+   [
+    "v1.1",
+    "/",
+    {}
+   ],
+   [
+    "v1.1",
+    "v1.1",
+    {}
+   ],
+   [
+    "v1.1",
+    "v1.2",
+    {}
+   ],
+   [
+    "v1.3",
+    "/",
+    {}
+   ],
+   [
+    "v1.3",
+    "v1.3",
+    {}
+   ],
+   [
+    "v1.4",
+    "/",
+    {}
+   ],
+   [
+    "v1.4",
+    "v1.4",
+    {}
+   ]
+  ],
+  "root_tex": 33,
+  "has_root_entry": true,
+  "root_tex_sample": [
+   "Textures/Albatross_east.png",
+   "Textures/Albatross_north.png",
+   "Textures/Albatross_south.png"
+  ]
+ },
+ {
+  "repo": "pardeike/Zombieland",
+  "lf": "LoadFolders.xml",
+  "dir": "",
+  "nfolders": 2,
+  "folders": [
+   [
+    "v1.4",
+    "1.4",
+    {}
+   ],
+   [
+    "v1.6",
+    "1.6",
+    {}
+   ]
+  ],
+  "root_tex": 0,
+  "has_root_entry": false,
+  "root_tex_sample": []
+ },
+ {
+  "repo": "pardeike/HarmonyRimWorld",
+  "lf": "LoadFolders.xml",
+  "dir": "",
+  "nfolders": 12,
+  "folders": [
+   [
+    "v1.2",
+    "/",
+    {}
+   ],
+   [
+    "v1.2",
+    "1.4",
+    {}
+   ],
+   [
+    "v1.3",
+    "/",
+    {}
+   ],
+   [
+    "v1.3",
+    "1.4",
+    {}
+   ],
+   [
+    "v1.4",
+    "/",
+    {}
+   ],
+   [
+    "v1.4",
+    "1.4",
+    {}
+   ],
+   [
+    "v1.5",
+    "/",
+    {}
+   ],
+   [
+    "v1.5",
+    "1.5",
+    {}
+   ],
+   [
+    "v1.6",
+    "/",
+    {}
+   ],
+   [
+    "v1.6",
+    "1.6",
+    {}
+   ],
+   [
+    "v1.7",
+    "/",
+    {}
+   ],
+   [
+    "v1.7",
+    "1.7",
+    {}
+   ]
+  ],
+  "root_tex": 0,
+  "has_root_entry": true,
+  "root_tex_sample": []
+ },
+ {
+  "repo": "n-fisher/cookiecutter-rimworld-mod-development",
+  "lf": "LoadFolders.xml",
+  "dir": "",
+  "nfolders": 1,
+  "folders": [
+   [
+    "v1.1",
+    "Common",
+    {}
+   ]
+  ],
+  "root_tex": 0,
+  "has_root_entry": false,
+  "root_tex_sample": []
+ },
+ {
+  "repo": "quicksilverfox/RimworldMods",
+  "lf": "HousekeeperAssistanceCat/loadFolders.xml",
+  "dir": "HousekeeperAssistanceCat",
+  "nfolders": 24,
+  "folders": [
+   [
+    "v1.0",
+    "/",
+    {}
+   ],
+   [
+    "v1.0",
+    "1.0",
+    {}
+   ],
+   [
+    "v1.1",
+    "/",
+    {}
+   ],
+   [
+    "v1.1",
+    "1.1",
+    {}
+   ],
+   [
+    "v1.2",
+    "/",
+    {}
+   ],
+   [
+    "v1.2",
+    "1.2",
+    {}
+   ],
+   [
+    "v1.2",
+    "Pawnmorpher/1.2",
+    {
+     "IfModActive": "tachyonite.pawnmorpherpublic"
+    }
+   ],
+   [
+    "v1.3",
+    "/",
+    {}
+   ],
+   [
+    "v1.3",
+    "1.3",
+    {}
+   ],
+   [
+    "v1.3",
+    "Pawnmorpher/1.3",
+    {
+     "IfModActive": "tachyonite.pawnmorpherpublic"
+    }
+   ],
+   [
+    "v1.4",
+    "/",
+    {}
+   ],
+   [
+    "v1.4",
+    "1.4",
+    {}
+   ],
+   [
+    "v1.4",
+    "Pawnmorpher/1.4",
+    {
+     "IfModActive": "tachyonite.pawnmorpherpublic"
+    }
+   ],
+   [
+    "v1.5",
+    "/",
+    {}
+   ],
+   [
+    "v1.5",
+    "1.5",
+    {}
+   ],
+   [
+    "v1.5",
+    "Pawnmorpher/1.5",
+    {
+     "IfModActive": "tachyonite.pawnmorpherpublic"
+    }
+   ],
+   [
+    "v1.6",
+    "/",
+    {}
+   ],
+   [
+    "v1.6",
+    "1.6",
+    {}
+   ],
+   [
+    "v1.6",
+    "Pawnmorpher/1.6",
+    {
+     "IfModActive": "tachyonite.pawnmorpherpublic"
+    }
+   ],
+   [
+    "v1.6",
+    "Biotech/1.6",
+    {
+     "IfModActive": "Ludeon.RimWorld.Biotech"
+    }
+   ]
+  ],
+  "root_tex": 12,
+  "has_root_entry": true,
+  "root_tex_sample": [
+   "HousekeeperAssistanceCat/Textures/Parts/Nekomata/Nekomata_Tail_Biotech_east.png",
+   "HousekeeperAssistanceCat/Textures/Parts/Nekomata/Nekomata_Tail_Biotech_north.png",
+   "HousekeeperAssistanceCat/Textures/Parts/Nekomata/Nekomata_Tail_Biotech_south.png"
+  ]
+ },
+ {
+  "repo": "quicksilverfox/RimworldMods",
+  "lf": "Leeani/LoadFolders.xml",
+  "dir": "Leeani",
+  "nfolders": 11,
+  "folders": [
+   [
+    "v1.4",
+    "/",
+    {}
+   ],
+   [
+    "v1.4",
+    "1.4",
+    {}
+   ],
+   [
+    "v1.4",
+    "1.4/Compat/ProcFrame",
+    {
+     "IfModActive": "syrchalis.processor.framework"
+    }
+   ],
+   [
+    "v1.5",
+    "/",
+    {}
+   ],
+   [
+    "v1.5",
+    "1.5",
+    {}
+   ],
+   [
+    "v1.5",
+    "1.5/Compat/ProcFrame",
+    {
+     "IfModActive": "syrchalis.processor.framework"
+    }
+   ],
+   [
+    "v1.5",
+    "1.5/Compat/ProcFrame",
+    {
+     "IfModActive": "zal.processorframework"
+    }
+   ],
+   [
+    "v1.6",
+    "/",
+    {}
+   ],
+   [
+    "v1.6",
+    "1.6",
+    {}
+   ],
+   [
+    "v1.6",
+    "1.6/Compat/ProcFrame",
+    {
+     "IfModActive": "syrchalis.processor.framework"
+    }
+   ],
+   [
+    "v1.6",
+    "1.6/Compat/ProcFrame",
+    {
+     "IfModActive": "zal.processorframework"
+    }
+   ]
+  ],
+  "root_tex": 65,
+  "has_root_entry": true,
+  "root_tex_sample": [
+   "Leeani/Textures/Gear/Quarterstaff.png",
+   "Leeani/Textures/Gear/RobinHood.png",
+   "Leeani/Textures/Gear/RobinHood_east.png"
+  ]
+ },
+ {
+  "repo": "quicksilverfox/RimworldMods",
+  "lf": "SmartSubcores/loadFolders.xml",
+  "error": "<urlopen error [Errno 104] Connection reset by peer>"
+ },
+ {
+  "repo": "Ratysz/RT_Fuse",
+  "lf": "LoadFolders.xml",
+  "dir": "",
+  "nfolders": 12,
+  "folders": [
+   [
+    "v1.1",
+    "/",
+    {}
+   ],
+   [
+    "v1.1",
+    "v1.1",
+    {}
+   ],
+   [
+    "v1.2",
+    "/",
+    {}
+   ],
+   [
+    "v1.2",
+    "v1.2",
+    {}
+   ],
+   [
+    "v1.3",
+    "/",
+    {}
+   ],
+   [
+    "v1.3",
+    "v1.3",
+    {}
+   ],
+   [
+    "v1.4",
+    "/",
+    {}
+   ],
+   [
+    "v1.4",
+    "v1.4",
+    {}
+   ],
+   [
+    "v1.5",
+    "/",
+    {}
+   ],
+   [
+    "v1.5",
+    "v1.5",
+    {}
+   ],
+   [
+    "v1.6",
+    "/",
+    {}
+   ],
+   [
+    "v1.6",
+    "v1.6",
+    {}
+   ]
+  ],
+  "root_tex": 4,
+  "has_root_entry": true,
+  "root_tex_sample": [
+   "Textures/RT_Buildings/Building_RTCircuitBreaker_east.png",
+   "Textures/RT_Buildings/Building_RTCircuitBreaker_north.png",
+   "Textures/RT_Buildings/Building_RTCircuitBreaker_south.png"
+  ]
+ },
+ {
+  "repo": "Ratysz/MadSkills",
+  "lf": "LoadFolders.xml",
+  "dir": "",
+  "nfolders": 12,
+  "folders": [
+   [
+    "v1.1",
+    "/",
+    {}
+   ],
+   [
+    "v1.1",
+    "v1.1",
+    {}
+   ],
+   [
+    "v1.2",
+    "/",
+    {}
+   ],
+   [
+    "v1.2",
+    "v1.2",
+    {}
+   ],
+   [
+    "v1.3",
+    "/",
+    {}
+   ],
+   [
+    "v1.3",
+    "v1.3",
+    {}
+   ],
+   [
+    "v1.4",
+    "/",
+    {}
+   ],
+   [
+    "v1.4",
+    "v1.4",
+    {}
+   ],
+   [
+    "v1.5",
+    "/",
+    {}
+   ],
+   [
+    "v1.5",
+    "v1.5",
+    {}
+   ],
+   [
+    "v1.6",
+    "/",
+    {}
+   ],
+   [
+    "v1.6",
+    "v1.6",
+    {}
+   ]
+  ],
+  "root_tex": 0,
+  "has_root_entry": true,
+  "root_tex_sample": []
+ },
+ {
+  "repo": "Ratysz/RT_SolarFlareShield",
+  "lf": "LoadFolders.xml",
+  "dir": "",
+  "nfolders": 12,
+  "folders": [
+   [
+    "v1.1",
+    "/",
+    {}
+   ],
+   [
+    "v1.1",
+    "v1.1",
+    {}
+   ],
+   [
+    "v1.2",
+    "/",
+    {}
+   ],
+   [
+    "v1.2",
+    "v1.2",
+    {}
+   ],
+   [
+    "v1.3",
+    "/",
+    {}
+   ],
+   [
+    "v1.3",
+    "v1.3",
+    {}
+   ],
+   [
+    "v1.4",
+    "/",
+    {}
+   ],
+   [
+    "v1.4",
+    "v1.4",
+    {}
+   ],
+   [
+    "v1.5",
+    "/",
+    {}
+   ],
+   [
+    "v1.5",
+    "v1.5",
+    {}
+   ],
+   [
+    "v1.6",
+    "/",
+    {}
+   ],
+   [
+    "v1.6",
+    "v1.6",
+    {}
+   ]
+  ],
+  "root_tex": 3,
+  "has_root_entry": true,
+  "root_tex_sample": [
+   "Textures/RT_Buildings/Building_RTMagneticShield.png",
+   "Textures/RT_Buildings/Building_RTMagneticShield_Top.png",
+   "Textures/RT_UI/Building_RTMagneticShield_UI.png"
+  ]
+ },
+ {
+  "repo": "alextd/RimWorld-ReplaceStuff",
+  "lf": "LoadFolders.xml",
+  "dir": "",
+  "nfolders": 27,
+  "folders": [
+   [
+    "v1.1",
+    "/",
+    {}
+   ],
+   [
+    "v1.1",
+    "1.1",
+    {}
+   ],
+   [
+    "v1.2",
+    "/",
+    {}
+   ],
+   [
+    "v1.2",
+    "1.1",
+    {}
+   ],
+   [
+    "v1.2",
+    "1.2",
+    {}
+   ],
+   [
+    "v1.3",
+    "/",
+    {}
+   ],
+   [
+    "v1.3",
+    "1.1",
+    {}
+   ],
+   [
+    "v1.3",
+    "1.2",
+    {}
+   ],
+   [
+    "v1.3",
+    "1.3",
+    {}
+   ],
+   [
+    "v1.3.3311",
+    "/",
+    {}
+   ],
+   [
+    "v1.3.3311",
+    "1.1",
+    {}
+   ],
+   [
+    "v1.3.3311",
+    "1.2",
+    {}
+   ],
+   [
+    "v1.3.3311",
+    "1.3",
+    {}
+   ],
+   [
+    "v1.3.3311",
+    "1.3.3311",
+    {}
+   ],
+   [
+    "v1.4",
+    "/",
+    {}
+   ],
+   [
+    "v1.4",
+    "1.1",
+    {}
+   ],
+   [
+    "v1.4",
+    "1.2",
+    {}
+   ],
+   [
+    "v1.4",
+    "1.3",
+    {}
+   ],
+   [
+    "v1.4",
+    "1.3.3311",
+    {}
+   ],
+   [
+    "v1.4",
+    "1.4",
+    {}
+   ]
+  ],
+  "root_tex": 29,
+  "has_root_entry": true,
+  "root_tex_sample": [
+   "Textures/BlueprintOverRockToggle.png",
+   "Textures/Cooler_Over2W_east.png",
+   "Textures/Cooler_Over2W_north.png"
+  ]
+ },
+ {
+  "repo": "Ogliss/AdMechArmoury",
+  "lf": "LoadFolders.xml",
+  "error": "<urlopen error [Errno 104] Connection reset by peer>"
+ },
+ {
+  "repo": "lukakama/rimworld-mod-real-fow",
+  "lf": "LoadFolders.xml",
+  "dir": "",
+  "nfolders": 1,
+  "folders": [
+   [
+    "default",
+    "/",
+    {}
+   ]
+  ],
+  "root_tex": 2,
+  "has_root_entry": true,
+  "root_tex_sample": [
+   "Textures/Things/Buildings/SurveillanceCamera.png",
+   "Textures/Things/Buildings/WatchTower.png"
+  ]
+ },
+ {
+  "repo": "MaxZiCode/ZiTools",
+  "lf": "ZiTools/LoadFolders.xml",
+  "dir": "ZiTools",
+  "nfolders": 8,
+  "folders": [
+   [
+    "v1.1",
+    "/",
+    {}
+   ],
+   [
+    "v1.1",
+    "v1.1",
+    {}
+   ],
+   [
+    "v1.2",
+    "/",
+    {}
+   ],
+   [
+    "v1.2",
+    "v1.2",
+    {}
+   ],
+   [
+    "v1.3",
+    "/",
+    {}
+   ],
+   [
+    "v1.3",
+    "v1.3",
+    {}
+   ],
+   [
+    "v1.4",
+    "/",
+    {}
+   ],
+   [
+    "v1.4",
+    "v1.4",
+    {}
+   ]
+  ],
+  "root_tex": 5,
+  "has_root_entry": true,
+  "root_tex_sample": [
+   "ZiTools/Textures/Designations/ObjectSeeker Mark.png",
+   "ZiTools/Textures/UI/All Button.png",
+   "ZiTools/Textures/UI/Favourite Button.png"
+  ]
+ },
+ {
+  "repo": "DJeck12/Ponies-of-the-Rim",
+  "lf": "LoadFolders.xml",
+  "dir": "",
+  "nfolders": 54,
+  "folders": [
+   [
+    "v1.5",
+    "/",
+    {}
+   ],
+   [
+    "v1.5",
+    "1.5",
+    {}
+   ],
+   [
+    "v1.5",
+    "1.5/Mods/Ideology",
+    {
+     "IfModActive": "Ludeon.RimWorld.Ideology"
+    }
+   ],
+   [
+    "v1.5",
+    "1.5/Mods/Biotech",
+    {
+     "IfModActive": "Ludeon.RimWorld.Biotech"
+    }
+   ],
+   [
+    "v1.5",
+    "ModPatches/Alpha Genes",
+    {
+     "IfModActive": "sarg.alphagenes"
+    }
+   ],
+   [
+    "v1.5",
+    "ModPatches/Vanilla Races Expanded - Highmate",
+    {
+     "IfModActive": "vanillaracesexpanded.highmate"
+    }
+   ],
+   [
+    "v1.5",
+    "ModPatches/Vanilla Races Expanded - Phytokin",
+    {
+     "IfModActive": "vanillaracesexpanded.phytokin"
+    }
+   ],
+   [
+    "v1.5",
+    "ModPatches/Vanilla Races Expanded - Archon",
+    {
+     "IfModActive": "vanillaracesexpanded.archon"
+    }
+   ],
+   [
+    "v1.5",
+    "ModPatches/Vanilla Races Expanded - Lycanthrope",
+    {
+     "IfModActive": "vanillaracesexpanded.lycanthrope"
+    }
+   ],
+   [
+    "v1.5",
+    "ModPatches/Vanilla Races Expanded - Saurid",
+    {
+     "IfModActive": "vanillaracesexpanded.saurid"
+    }
+   ],
+   [
+    "v1.5",
+    "ModPatches/Vanilla Races Expanded - Insector",
+    {
+     "IfModActive": "vanillaracesexpanded.insector"
+    }
+   ],
+   [
+    "v1.5",
+    "ModPatches/Vanilla Races Expanded - Waster",
+    {
+     "IfModActive": "vanillaracesexpanded.waster"
+    }
+   ],
+   [
+    "v1.5",
+    "ModPatches/Vanilla Races Expanded - Android",
+    {
+     "IfModActive": "vanillaracesexpanded.android"
+    }
+   ],
+   [
+    "v1.5",
+    "ModPatches/Rimbound - Novakin Xenotype",
+    {
+     "IfModActive": "Airo.RimboundNovakinXenotype"
+    }
+   ],
+   [
+    "v1.5",
+    "ModPatches/Expanded Prosthetics and Organ Engineering - Forked",
+    {
+     "IfModActive": "vat.epoeforked"
+    }
+   ],
+   [
+    "v1.5",
+    "ModPatches/RBSE",
+    {
+     "IfModActive": "Rah.RBSE,Rah.RBSEHC"
+    }
+   ],
+   [
+    "v1.5",
+    "ModPatches/[FSF] Vanilla Bionics Expansion",
+    {
+     "IfModActive": "FrozenSnowFox.VanillaBionicsExpansion"
+    }
+   ],
+   [
+    "v1.5",
+    "ModPatches/[FSF] Advanced Bionics Expansion",
+    {
+     "IfModActive": "FrozenSnowFox.AdvancedBionicsExpansion"
+    }
+   ],
+   [
+    "v1.5",
+    "ModPatches/Combat Bionics (Continued)",
+    {
+     "IfModActive": "Mlie.CombatBionics"
+    }
+   ],
+   [
+    "v1.5",
+    "ModPatches/Combat Extended",
+    {
+     "IfModActive": "CETeam.CombatExtended"
+    }
+   ]
+  ],
+  "root_tex": 1110,
+  "has_root_entry": true,
+  "root_tex_sample": [
+   "Textures/Motes/Gem.png",
+   "Textures/Motes/Glimpse.png",
+   "Textures/Motes/Star.png"
+  ]
+ },
+ {
+  "repo": "alextd/RimWorld-UseBedrolls",
+  "lf": "LoadFolders.xml",
+  "dir": "",
+  "nfolders": 27,
+  "folders": [
+   [
+    "v1.1",
+    "/",
+    {}
+   ],
+   [
+    "v1.1",
+    "1.1",
+    {}
+   ],
+   [
+    "v1.2",
+    "/",
+    {}
+   ],
+   [
+    "v1.2",
+    "1.1",
+    {}
+   ],
+   [
+    "v1.2",
+    "1.2",
+    {}
+   ],
+   [
+    "v1.3",
+    "/",
+    {}
+   ],
+   [
+    "v1.3",
+    "1.1",
+    {}
+   ],
+   [
+    "v1.3",
+    "1.2",
+    {}
+   ],
+   [
+    "v1.3",
+    "1.3",
+    {}
+   ],
+   [
+    "v1.3.3311",
+    "/",
+    {}
+   ],
+   [
+    "v1.3.3311",
+    "1.1",
+    {}
+   ],
+   [
+    "v1.3.3311",
+    "1.2",
+    {}
+   ],
+   [
+    "v1.3.3311",
+    "1.3",
+    {}
+   ],
+   [
+    "v1.3.3311",
+    "1.3.3311",
+    {}
+   ],
+   [
+    "v1.4",
+    "/",
+    {}
+   ],
+   [
+    "v1.4",
+    "1.1",
+    {}
+   ],
+   [
+    "v1.4",
+    "1.2",
+    {}
+   ],
+   [
+    "v1.4",
+    "1.3",
+    {}
+   ],
+   [
+    "v1.4",
+    "1.3.3311",
+    {}
+   ],
+   [
+    "v1.4",
+    "1.4",
+    {}
+   ]
+  ],
+  "root_tex": 2,
+  "has_root_entry": true,
+  "root_tex_sample": [
+   "Textures/OnCaravanDemo.png",
+   "Textures/TDUseBedrollsIcon.png"
+  ]
+ },
+ {
+  "repo": "Turnovus/communityframework",
+  "lf": "loadFolders.xml",
+  "dir": "",
+  "nfolders": 7,
+  "folders": [
+   [
+    "v1.2",
+    "Common",
+    {}
+   ],
+   [
+    "v1.2",
+    "1.3",
+    {}
+   ],
+   [
+    "v1.3",
+    "Common",
+    {}
+   ],
+   [
+    "v1.3",
+    "1.3",
+    {}
+   ],
+   [
+    "v1.4",
+    "1.4",
+    {}
+   ],
+   [
+    "v1.5",
+    "1.5",
+    {}
+   ],
+   [
+    "v1.6",
+    "Common",
+    {}
+   ]
+  ],
+  "root_tex": 0,
+  "has_root_entry": false,
+  "root_tex_sample": []
+ },
+ {
+  "repo": "LocoNeko/RoadsOfTheRim",
+  "lf": "LoadFolders.xml",
+  "dir": "",
+  "nfolders": 2,
+  "folders": [
+   [
+    "v1.1",
+    "/",
+    {}
+   ],
+   [
+    "v1.1",
+    "v1.1",
+    {}
+   ]
+  ],
+  "root_tex": 24,
+  "has_root_entry": true,
+  "root_tex_sample": [
+   "Textures/Buildings/AISR2G.png",
+   "Textures/Buildings/ISR2G.png",
+   "Textures/Terrain/Surfaces/AsphaltRecent.jpg"
+  ]
+ },
+ {
+  "repo": "kearril/RimSearcher",
+  "lf": "RimSearcher_DataMod/LoadFolders.xml",
+  "dir": "RimSearcher_DataMod",
+  "nfolders": 4,
+  "folders": [
+   [
+    "v1.6",
+    "/",
+    {}
+   ],
+   [
+    "v1.6",
+    "1.6",
+    {}
+   ],
+   [
+    "v1.7",
+    "/",
+    {}
+   ],
+   [
+    "v1.7",
+    "1.7",
+    {}
+   ]
+  ],
+  "root_tex": 0,
+  "has_root_entry": true,
+  "root_tex_sample": []
+ },
+ {
+  "repo": "DoctorVanGogh/ModSwitch",
+  "lf": "LoadFolders.xml",
+  "dir": "",
+  "nfolders": 2,
+  "folders": [
+   [
+    "v1.1",
+    "/",
+    {}
+   ],
+   [
+    "v1.1",
+    "v1.1",
+    {}
+   ]
+  ],
+  "root_tex": 11,
+  "has_root_entry": true,
+  "root_tex_sample": [
+   "Textures/UI/Apply.png",
+   "Textures/UI/ContentSources/SteamCopy.png",
+   "Textures/UI/Debug.png"
+  ]
+ },
+ {
+  "repo": "Ratysz/RT_PowerSwitch",
+  "lf": "LoadFolders.xml",
+  "dir": "",
+  "nfolders": 12,
+  "folders": [
+   [
+    "v1.1",
+    "/",
+    {}
+   ],
+   [
+    "v1.1",
+    "v1.1",
+    {}
+   ],
+   [
+    "v1.2",
+    "/",
+    {}
+   ],
+   [
+    "v1.2",
+    "v1.2",
+    {}
+   ],
+   [
+    "v1.3",
+    "/",
+    {}
+   ],
+   [
+    "v1.3",
+    "v1.3",
+    {}
+   ],
+   [
+    "v1.4",
+    "/",
+    {}
+   ],
+   [
+    "v1.4",
+    "v1.4",
+    {}
+   ],
+   [
+    "v1.5",
+    "/",
+    {}
+   ],
+   [
+    "v1.5",
+    "v1.5",
+    {}
+   ],
+   [
+    "v1.6",
+    "/",
+    {}
+   ],
+   [
+    "v1.6",
+    "v1.6",
+    {}
+   ]
+  ],
+  "root_tex": 1,
+  "has_root_entry": true,
+  "root_tex_sample": [
+   "Textures/RT_UI/EmergencyPower.png"
+  ]
+ },
+ {
+  "repo": "Refzlund/haulers-dream",
+  "lf": "LoadFolders.xml",
+  "error": "<urlopen error [Errno 104] Connection reset by peer>"
+ },
+ {
+  "repo": "Epicguru/AntimatterAnnihilation",
+  "lf": "LoadFolders.xml",
+  "error": "<urlopen error [Errno 104] Connection reset by peer>"
+ },
+ {
+  "repo": "Weilbyte/RWRichPresence",
+  "lf": "dist/About/LoadFolders.xml",
+  "dir": "dist/About",
+  "nfolders": 3,
+  "folders": [
+   [
+    "v1.1",
+    "1.1",
+    {}
+   ],
+   [
+    "v1.2",
+    "1.2",
+    {}
+   ],
+   [
+    "v1.3",
+    "1.3",
+    {}
+   ]
+  ],
+  "root_tex": 0,
+  "has_root_entry": false,
+  "root_tex_sample": []
+ },
+ {
+  "repo": "BalaurBohemianBroken/Math",
+  "lf": "LoadFolders.xml",
+  "dir": "",
+  "nfolders": 4,
+  "folders": [
+   [
+    "v1.3",
+    "/",
+    {}
+   ],
+   [
+    "v1.3",
+    "v1.3",
+    {}
+   ],
+   [
+    "v1.4",
+    "/",
+    {}
+   ],
+   [
+    "v1.4",
+    "v1.4",
+    {}
+   ]
+  ],
+  "root_tex": 8,
+  "has_root_entry": true,
+  "root_tex_sample": [
+   "Textures/BWM_BestStockpile.png",
+   "Textures/BWM_BreakLink.png",
+   "Textures/BWM_DropOnFloor.png"
+  ]
+ },
+ {
+  "repo": "Vanilla-Expanded/VanillaTraitsExpanded",
+  "lf": "loadFolders.xml",
+  "dir": "",
+  "nfolders": 6,
+  "folders": [
+   [
+    "v1.5",
+    "/",
+    {}
+   ],
+   [
+    "v1.5",
+    "1.5",
+    {}
+   ],
+   [
+    "v1.6",
+    "/",
+    {}
+   ],
+   [
+    "v1.6",
+    "1.6",
+    {}
+   ],
+   [
+    "v1.7",
+    "/",
+    {}
+   ],
+   [
+    "v1.7",
+    "1.7",
+    {}
+   ]
+  ],
+  "root_tex": 0,
+  "has_root_entry": true,
+  "root_tex_sample": []
+ },
+ {
+  "repo": "voult2/BetterPawnControl",
+  "lf": "LoadFolders.xml",
+  "dir": "",
+  "nfolders": 10,
+  "folders": [
+   [
+    "v1.2",
+    "Common",
+    {}
+   ],
+   [
+    "v1.2",
+    "v1.2",
+    {}
+   ],
+   [
+    "v1.3",
+    "Common",
+    {}
+   ],
+   [
+    "v1.3",
+    "v1.3",
+    {}
+   ],
+   [
+    "v1.4",
+    "Common",
+    {}
+   ],
+   [
+    "v1.4",
+    "v1.4",
+    {}
+   ],
+   [
+    "v1.5",
+    "Common",
+    {}
+   ],
+   [
+    "v1.5",
+    "v1.5",
+    {}
+   ],
+   [
+    "v1.6",
+    "Common",
+    {}
+   ],
+   [
+    "v1.6",
+    "v1.6",
+    {}
+   ]
+  ],
+  "root_tex": 0,
+  "has_root_entry": false,
+  "root_tex_sample": []
+ },
+ {
+  "repo": "burak-aydin/SatisfiedStorage",
+  "lf": "loadfolders.xml",
+  "dir": "",
+  "nfolders": 10,
+  "folders": [
+   [
+    "v1.2",
+    "1.2",
+    {}
+   ],
+   [
+    "v1.2",
+    "/",
+    {}
+   ],
+   [
+    "v1.3",
+    "1.3",
+    {}
+   ],
+   [
+    "v1.3",
+    "/",
+    {}
+   ],
+   [
+    "v1.4",
+    "1.4",
+    {}
+   ],
+   [
+    "v1.4",
+    "/",
+    {}
+   ],
+   [
+    "v1.5",
+    "1.5",
+    {}
+   ],
+   [
+    "v1.5",
+    "/",
+    {}
+   ],
+   [
+    "v1.6",
+    "1.6",
+    {}
+   ],
+   [
+    "v1.6",
+    "/",
+    {}
+   ]
+  ],
+  "root_tex": 0,
+  "has_root_entry": true,
+  "root_tex_sample": []
+ },
+ {
+  "repo": "CatCraftYT/stargate-mod",
+  "lf": "loadFolders.xml",
+  "dir": "",
+  "nfolders": 9,
+  "folders": [
+   [
+    "v1.3",
+    "/",
+    {}
+   ],
+   [
+    "v1.3",
+    "1.3",
+    {}
+   ],
+   [
+    "v1.4",
+    "/",
+    {}
+   ],
+   [
+    "v1.4",
+    "1.4",
+    {}
+   ],
+   [
+    "v1.5",
+    "/",
+    {}
+   ],
+   [
+    "v1.5",
+    "1.5",
+    {}
+   ],
+   [
+    "v1.6",
+    "/",
+    {}
+   ],
+   [
+    "v1.6",
+    "1.6",
+    {}
+   ],
+   [
+    "v1.6",
+    "1.6/loadFolders/Anomaly",
+    {
+     "IfModActive": "ludeon.rimworld.anomaly"
+    }
+   ]
+  ],
+  "root_tex": 15,
+  "has_root_entry": true,
+  "root_tex_sample": [
+   "Textures/Things/Building/Stargate/dhd.png",
+   "Textures/Things/Building/Stargate/eventhorizon.png",
+   "Textures/Things/Building/Stargate/iris.png"
+  ]
+ },
+ {
+  "repo": "JonM0/MedicalSystemExpansion2",
+  "lf": "LoadFolders.xml",
+  "dir": "",
+  "nfolders": 95,
+  "folders": [
+   [
+    "v1.2",
+    "ModSpecific/ADS",
+    {
+     "IfModActive": "spoonshortage.ADogSaidAnimalProsthetics"
+    }
+   ],
+   [
+    "v1.2",
+    "ModSpecific/CONN",
+    {
+     "IfModActive": "kikohi.cybernetic,doug.conn"
+    }
+   ],
+   [
+    "v1.2",
+    "ModSpecific/AlphaAnimals/old",
+    {
+     "IfModActive": "sarg.alphaanimals"
+    }
+   ],
+   [
+    "v1.2",
+    "ModSpecific/EPOE-F_Royalty",
+    {
+     "IfModActive": "vat.epoeforkedroyalty"
+    }
+   ],
+   [
+    "v1.2",
+    "ModSpecific/CyberNet",
+    {
+     "IfModActive": "K.CyberNet"
+    }
+   ],
+   [
+    "v1.2",
+    "ModSpecific/EBF",
+    {
+     "IfModActive": "V1024.EBFramework"
+    }
+   ],
+   [
+    "v1.2",
+    "ModSpecific/BionicIcons",
+    {
+     "IfModActive": "automatic.bionicicons"
+    }
+   ],
+   [
+    "v1.2",
+    "ModSpecific/ArchotechExpandedProsthetics",
+    {
+     "IfModActive": "Teok25.ArchotechExpanded.Prosthetics"
+    }
+   ],
+   [
+    "v1.2",
+    "ModSpecific/ExtendedHumanBodySimulation",
+    {
+     "IfModActive": "Ogliss.Mythos.ExtendedHumanBodySimulation"
+    }
+   ],
+   [
+    "v1.2",
+    "AlienRaces/KilhnRace",
+    {
+     "IfModActive": "ChaosKnight.KilhnRace"
+    }
+   ],
+   [
+    "v1.2",
+    "AlienRaces/ElderThings_Race",
+    {
+     "IfModActive": "Mlie.CallofCthulhuElderThings"
+    }
+   ],
+   [
+    "v1.2",
+    "AlienRaces/Equiums",
+    {
+     "IfModActive": "Hauvega.EquiumsSeries.Equiums"
+    }
+   ],
+   [
+    "v1.2",
+    "ModSpecific/EPOE",
+    {
+     "IfModActive": "Ykara.EPOE"
+    }
+   ],
+   [
+    "v1.2",
+    "ModSpecific/EPOE-F",
+    {
+     "IfModActive": "vat.epoeforked"
+    }
+   ],
+   [
+    "v1.2",
+    "ModSpecific/RBSE",
+    {
+     "IfModActive": "Rah.RBSE"
+    }
+   ],
+   [
+    "v1.2",
+    "ModSpecific/Royalty",
+    {
+     "IfModActive": "Ludeon.Rimworld.Royalty"
+    }
+   ],
+   [
+    "v1.2",
+    "Common",
+    {}
+   ],
+   [
+    "v1.2",
+    "1.2",
+    {}
+   ],
+   [
+    "v1.3",
+    "ModSpecific/ADS",
+    {
+     "IfModActive": "spoonshortage.ADogSaidAnimalProsthetics"
+    }
+   ],
+   [
+    "v1.3",
+    "ModSpecific/CONN",
+    {
+     "IfModActive": "kikohi.cybernetic,doug.conn"
+    }
+   ]
+  ],
+  "root_tex": 0,
+  "has_root_entry": false,
+  "root_tex_sample": []
+ },
+ {
+  "repo": "frederik-hoeft/rimworld-more-injuries",
+  "lf": "LoadFolders.xml",
+  "dir": "",
+  "nfolders": 4,
+  "folders": [
+   [
+    "v1.5",
+    "/",
+    {}
+   ],
+   [
+    "v1.5",
+    "1.5",
+    {}
+   ],
+   [
+    "v1.6",
+    "/",
+    {}
+   ],
+   [
+    "v1.6",
+    "1.6",
+    {}
+   ]
+  ],
+  "root_tex": 31,
+  "has_root_entry": true,
+  "root_tex_sample": [
+   "Textures/Thing/ASD.png",
+   "Textures/Thing/Atnaa/injector_green_gray_a.png",
+   "Textures/Thing/Atnaa/injector_green_gray_b.png"
+  ]
+ },
+ {
+  "repo": "gguake/RWMod-DSFI",
+  "lf": "Mod/LoadFolders.xml",
+  "dir": "Mod",
+  "nfolders": 15,
+  "folders": [
+   [
+    "v1.1",
+    "/",
+    {}
+   ],
+   [
+    "v1.1",
+    "Contents",
+    {}
+   ],
+   [
+    "v1.1",
+    "v1.1",
+    {}
+   ],
+   [
+    "v1.2",
+    "/",
+    {}
+   ],
+   [
+    "v1.2",
+    "Contents",
+    {}
+   ],
+   [
+    "v1.2",
+    "v1.2",
+    {}
+   ],
+   [
+    "v1.3",
+    "Contents",
+    {}
+   ],
+   [
+    "v1.3",
+    "/",
+    {}
+   ],
+   [
+    "v1.3",
+    "v1.3",
+    {}
+   ],
+   [
+    "v1.4",
+    "Contents",
+    {}
+   ],
+   [
+    "v1.4",
+    "v1.4",
+    {}
+   ],
+   [
+    "v1.5",
+    "Contents",
+    {}
+   ],
+   [
+    "v1.5",
+    "v1.5",
+    {}
+   ],
+   [
+    "v1.6",
+    "Contents",
+    {}
+   ],
+   [
+    "v1.6",
+    "v1.6",
+    {}
+   ]
+  ],
+  "root_tex": 0,
+  "has_root_entry": true,
+  "root_tex_sample": []
+ },
+ {
+  "repo": "alextd/Rimworld-GearUpAndGo",
+  "lf": "LoadFolders.xml",
+  "dir": "",
+  "nfolders": 35,
+  "folders": [
+   [
+    "v1.1",
+    "/",
+    {}
+   ],
+   [
+    "v1.1",
+    "1.1",
+    {}
+   ],
+   [
+    "v1.2",
+    "/",
+    {}
+   ],
+   [
+    "v1.2",
+    "1.1",
+    {}
+   ],
+   [
+    "v1.2",
+    "1.2",
+    {}
+   ],
+   [
+    "v1.3",
+    "/",
+    {}
+   ],
+   [
+    "v1.3",
+    "1.1",
+    {}
+   ],
+   [
+    "v1.3",
+    "1.2",
+    {}
+   ],
+   [
+    "v1.3",
+    "1.3",
+    {}
+   ],
+   [
+    "v1.3.3311",
+    "/",
+    {}
+   ],
+   [
+    "v1.3.3311",
+    "1.1",
+    {}
+   ],
+   [
+    "v1.3.3311",
+    "1.2",
+    {}
+   ],
+   [
+    "v1.3.3311",
+    "1.3",
+    {}
+   ],
+   [
+    "v1.3.3311",
+    "1.3.3311",
+    {}
+   ],
+   [
+    "v1.4",
+    "/",
+    {}
+   ],
+   [
+    "v1.4",
+    "1.1",
+    {}
+   ],
+   [
+    "v1.4",
+    "1.2",
+    {}
+   ],
+   [
+    "v1.4",
+    "1.3",
+    {}
+   ],
+   [
+    "v1.4",
+    "1.3.3311",
+    {}
+   ],
+   [
+    "v1.4",
+    "1.4",
+    {}
+   ]
+  ],
+  "root_tex": 3,
+  "has_root_entry": true,
+  "root_tex_sample": [
+   "Textures/CommandGearUpAndGo.png",
+   "Textures/CommandGearUpAndGoActive.png",
+   "Textures/TDGearUpAndGoIcon.png"
+  ]
+ },
+ {
+  "repo": "Heremeus/Rimworld-DissectionMod",
+  "lf": "LoadFolders.xml",
+  "dir": "",
+  "nfolders": 18,
+  "folders": [
+   [
+    "v1.1",
+    "/",
+    {}
+   ],
+   [
+    "v1.1",
+    "Common",
+    {}
+   ],
+   [
+    "v1.1",
+    "v1.1",
+    {}
+   ],
+   [
+    "v1.2",
+    "/",
+    {}
+   ],
+   [
+    "v1.2",
+    "Common",
+    {}
+   ],
+   [
+    "v1.2",
+    "v1.2",
+    {}
+   ],
+   [
+    "v1.3",
+    "/",
+    {}
+   ],
+   [
+    "v1.3",
+    "Common",
+    {}
+   ],
+   [
+    "v1.3",
+    "v1.3",
+    {}
+   ],
+   [
+    "v1.4",
+    "/",
+    {}
+   ],
+   [
+    "v1.4",
+    "Common",
+    {}
+   ],
+   [
+    "v1.4",
+    "v1.4",
+    {}
+   ],
+   [
+    "v1.5",
+    "/",
+    {}
+   ],
+   [
+    "v1.5",
+    "Common",
+    {}
+   ],
+   [
+    "v1.5",
+    "v1.5",
+    {}
+   ],
+   [
+    "v1.6",
+    "/",
+    {}
+   ],
+   [
+    "v1.6",
+    "Common",
+    {}
+   ],
+   [
+    "v1.6",
+    "v1.6",
+    {}
+   ]
+  ],
+  "root_tex": 12,
+  "has_root_entry": true,
+  "root_tex_sample": [
+   "Textures/Things/Building/DissectionTable_east.png",
+   "Textures/Things/Building/DissectionTable_eastm.png",
+   "Textures/Things/Building/DissectionTable_north.png"
+  ]
+ },
+ {
+  "repo": "gguake/RWMod-AreaInclusionExclusion",
+  "lf": "Mod/LoadFolders.xml",
+  "dir": "Mod",
+  "nfolders": 6,
+  "folders": [
+   [
+    "v1.1",
+    "/",
+    {}
+   ],
+   [
+    "v1.1",
+    "v1.1",
+    {}
+   ],
+   [
+    "v1.2",
+    "/",
+    {}
+   ],
+   [
+    "v1.2",
+    "v1.2",
+    {}
+   ],
+   [
+    "v1.3",
+    "/",
+    {}
+   ],
+   [
+    "v1.3",
+    "v1.3",
+    {}
+   ]
+  ],
+  "root_tex": 0,
+  "has_root_entry": true,
+  "root_tex_sample": []
+ },
+ {
+  "repo": "Lakuna/RimWorld-Prepare-Moderately",
+  "lf": "LoadFolders.xml",
+  "dir": "",
+  "nfolders": 36,
+  "folders": [
+   [
+    "v1.0",
+    "/",
+    {}
+   ],
+   [
+    "v1.0",
+    "1.0",
+    {}
+   ],
+   [
+    "v1.1",
+    "/",
+    {}
+   ],
+   [
+    "v1.1",
+    "1.1+",
+    {}
+   ],
+   [
+    "v1.1",
+    "1.1",
+    {}
+   ],
+   [
+    "v1.2",
+    "/",
+    {}
+   ],
+   [
+    "v1.2",
+    "1.1+",
+    {}
+   ],
+   [
+    "v1.2",
+    "1.2",
+    {}
+   ],
+   [
+    "v1.3",
+    "/",
+    {}
+   ],
+   [
+    "v1.3",
+    "1.1+",
+    {}
+   ],
+   [
+    "v1.3",
+    "1.3+",
+    {}
+   ],
+   [
+    "v1.3",
+    "1.3",
+    {}
+   ],
+   [
+    "v1.4",
+    "/",
+    {}
+   ],
+   [
+    "v1.4",
+    "1.1+",
+    {}
+   ],
+   [
+    "v1.4",
+    "1.3+",
+    {}
+   ],
+   [
+    "v1.4",
+    "1.4+",
+    {}
+   ],
+   [
+    "v1.4",
+    "Biotech",
+    {
+     "IfModActive": "Ludeon.RimWorld.Biotech"
+    }
+   ],
+   [
+    "v1.4",
+    "1.4",
+    {}
+   ],
+   [
+    "v1.5",
+    "/",
+    {}
+   ],
+   [
+    "v1.5",
+    "1.1+",
+    {}
+   ]
+  ],
+  "root_tex": 0,
+  "has_root_entry": true,
+  "root_tex_sample": []
+ },
+ {
+  "repo": "AlenDio0/DawnOfANewDay",
+  "lf": "LoadFolders.xml",
+  "dir": "",
+  "nfolders": 6,
+  "folders": [
+   [
+    "v1.5",
+    "/",
+    {}
+   ],
+   [
+    "v1.5",
+    "1.5",
+    {}
+   ],
+   [
+    "v1.6",
+    "/",
+    {}
+   ],
+   [
+    "v1.6",
+    "1.6",
+    {}
+   ],
+   [
+    "v1.7",
+    "/",
+    {}
+   ],
+   [
+    "v1.7",
+    "1.7",
+    {}
+   ]
+  ],
+  "root_tex": 5,
+  "has_root_entry": true,
+  "root_tex_sample": [
+   "Textures/Angle Brackets.png",
+   "Textures/Curly Brackets MN.png",
+   "Textures/Curly Brackets.png"
+  ]
+ },
+ {
+  "repo": "ilyvion/loading-progress",
+  "lf": "LoadFolders.xml",
+  "dir": "",
+  "nfolders": 4,
+  "folders": [
+   [
+    "v1.6",
+    "Common",
+    {}
+   ],
+   [
+    "v1.6",
+    "1.6",
+    {}
+   ],
+   [
+    "v1.7",
+    "Common",
+    {}
+   ],
+   [
+    "v1.7",
+    "1.7",
+    {}
+   ]
+  ],
+  "root_tex": 0,
+  "has_root_entry": false,
+  "root_tex_sample": []
+ },
+ {
+  "repo": "alextd/RimWorld-SafelyHiddenAway",
+  "lf": "LoadFolders.xml",
+  "dir": "",
+  "nfolders": 27,
+  "folders": [
+   [
+    "v1.1",
+    "/",
+    {}
+   ],
+   [
+    "v1.1",
+    "1.1",
+    {}
+   ],
+   [
+    "v1.2",
+    "/",
+    {}
+   ],
+   [
+    "v1.2",
+    "1.1",
+    {}
+   ],
+   [
+    "v1.2",
+    "1.2",
+    {}
+   ],
+   [
+    "v1.3",
+    "/",
+    {}
+   ],
+   [
+    "v1.3",
+    "1.1",
+    {}
+   ],
+   [
+    "v1.3",
+    "1.2",
+    {}
+   ],
+   [
+    "v1.3",
+    "1.3",
+    {}
+   ],
+   [
+    "v1.3.3311",
+    "/",
+    {}
+   ],
+   [
+    "v1.3.3311",
+    "1.1",
+    {}
+   ],
+   [
+    "v1.3.3311",
+    "1.2",
+    {}
+   ],
+   [
+    "v1.3.3311",
+    "1.3",
+    {}
+   ],
+   [
+    "v1.3.3311",
+    "1.3.3311",
+    {}
+   ],
+   [
+    "v1.4",
+    "/",
+    {}
+   ],
+   [
+    "v1.4",
+    "1.1",
+    {}
+   ],
+   [
+    "v1.4",
+    "1.2",
+    {}
+   ],
+   [
+    "v1.4",
+    "1.3",
+    {}
+   ],
+   [
+    "v1.4",
+    "1.3.3311",
+    {}
+   ],
+   [
+    "v1.4",
+    "1.4",
+    {}
+   ]
+  ],
+  "root_tex": 1,
+  "has_root_entry": true,
+  "root_tex_sample": [
+   "Textures/TDSafelyHiddenAwayIcon.png"
+  ]
+ }
+]

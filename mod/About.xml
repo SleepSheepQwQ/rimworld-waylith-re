@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData><name>WTIO Unified Touch Fix</name><author>SleepSheepQwQ (original AgentTouchFix); WTIO local adaptation</author><packageId>local.wtio.unified</packageId><supportedVersions><li>1.7</li></supportedVersions><description>Unified touchscreen corrections for Waylith. Experimental IME disabled by default. Disable original AgentTouchFix and standalone WTIO modules before use.</description></ModMetaData>

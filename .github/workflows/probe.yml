@@ -1,0 +1,105 @@
+name: probe
+
+# Heavy, on-demand verification that needs the real headless game host. Consolidated from the
+# former optionscrash workflow (and the retired single-question icon/texture probes, whose
+# findings live in docs/). Runs only when triggered, so it never sits in the fast CI path.
+
+on:
+  workflow_dispatch:
+    inputs:
+      probe:
+        description: 'heavy probe to run'
+        required: false
+        default: optionscrash
+        type: choice
+        options: [optionscrash]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: probe-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  optionscrash:
+    if: ${{ github.event.inputs.probe == 'optionscrash' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: '10.0.x' }
+
+      - name: Build mod + apphost + optionscrash hook
+        run: |
+          set -euo pipefail
+          dotnet build mod/AgentTouchFix.csproj -c Release -v minimal
+          dotnet build ci/apphost/RimWorld.csproj -c Release -v minimal
+          dotnet build ci/optionscrash/OptionsCrash.csproj -c Release -v minimal
+
+      - name: Texture tooling
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libstb-dev
+          python3 -m pip install --break-system-packages --quiet pillow
+
+      - name: Assemble game dir
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          bash ci/assemble.sh "$PWD/run" | tee out/assemble.log
+
+      - name: Install mod
+        run: |
+          set -euo pipefail
+          MODDIR="$PWD/run/Mods/sleepsheep.waylith.agenttouchfix"
+          mkdir -p "$MODDIR/Assemblies"
+          cp mod/About.xml "$MODDIR/About.xml"
+          cp mod/bin/Release/AgentTouchFix.dll "$MODDIR/Assemblies/AgentTouchFix.dll"
+          CFG="$HOME/.config/unity3d/Ludeon Studios/RimWorld by Ludeon Studios/Config"
+          mkdir -p "$CFG"
+          python3 - "$CFG/ModsConfig.xml" <<'PY'
+          import sys, xml.etree.ElementTree as ET
+          path = sys.argv[1]
+          t = ET.parse(path); r = t.getroot()
+          am = r.find('activeMods')
+          if am is None:
+              am = ET.SubElement(r, 'activeMods'); am.tag = 'activeMods'
+          ids = [li.text for li in am.findall('li')]
+          if 'sleepsheep.waylith.agenttouchfix' not in ids:
+              li = ET.SubElement(am, 'li'); li.text = 'sleepsheep.waylith.agenttouchfix'
+          t.write(path, encoding='utf-8', xml_declaration=True)
+          print('activeMods:', ids)
+          PY
+
+      - name: Run (toggle fix ON)
+        run: |
+          set -euo pipefail
+          cd "$PWD/run"
+          export DOTNET_STARTUP_HOOKS="$PWD/../ci/optionscrash/bin/Release/net10.0/OptionsCrashHook.dll"
+          BOOT_TIMEOUT=300 timeout 300 ./RimWorld -Headless -SuppressUnityStubs -NoAssetPack -DisableLogStackTraces -Verbose > "$PWD/../out/A.log" 2>&1 || true
+          grep -aE '^\[OPTCRASH\]' "$PWD/../out/A.log" || true
+          echo "=== A full tail ==="; tail -40 "$PWD/../out/A.log"
+
+      - name: Run (toggle fix OFF)
+        run: |
+          set -euo pipefail
+          cd "$PWD/run"
+          export DOTNET_STARTUP_HOOKS="$PWD/../ci/optionscrash/bin/Release/net10.0/OptionsCrashHook.dll"
+          export AGENTTOUCHFIX_NOTOGGLE=1
+          BOOT_TIMEOUT=300 timeout 300 ./RimWorld -Headless -SuppressUnityStubs -NoAssetPack -DisableLogStackTraces -Verbose > "$PWD/../out/B.log" 2>&1 || true
+          grep -aE '^\[OPTCRASH\]' "$PWD/../out/B.log" || true
+          echo "=== B full tail ==="; tail -40 "$PWD/../out/B.log"
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: optionscrash-${{ github.run_id }}
+          path: |
+            out/A.log
+            out/B.log
+            out/assemble.log
+          if-no-files-found: warn
