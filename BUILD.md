@@ -179,6 +179,13 @@ dlls/Assembly-CSharp.dll dlls/0Harmony.dll dlls/UnityStubs.dll ...
 The workflow refuses to publish an artifact if any vanilla/game assembly ends up in
 `AgentTouchFix/Assemblies/`.
 
+
+The runtime DLLs under `dlls/` are **not committed** (they bloat clone size). CI fetches them
+from the release of [`SleepSheepQwQ/rimworld-waylith-dlls`](https://github.com/SleepSheepQwQ/rimworld-waylith-dlls)
+(tag `v0.0.47`); local dev runs `ci/fetch-dlls.sh` once before building. On 0.0.47 there is no
+`RwHost.dll`/`Verse.dll` assembly — `Verse.*` lives in `RimWorld.dll`/`Assembly-CSharp.dll`, and the
+touch layer (`TouchControls`/`TouchGesture`) now lives in `PortUI.dll`.
+
 ## 5. v3-diagnostic build (version 1.1.0) — read-only instrumentation
 
 Purpose: find where "one finger drag turns into a zoom" comes from on the **classic** touch
