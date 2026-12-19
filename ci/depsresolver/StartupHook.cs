@@ -44,7 +44,7 @@ namespace DepsResolver.Internal
             try
             {
                 Assembly loaded = ShadowContext.LoadFromAssemblyName(name);
-                Console.Error.WriteLine("[deps] loaded " + loaded.FullName + " in " + loaded.LoadContext.Name);
+                Console.Error.WriteLine("[deps] loaded " + loaded.FullName + " in " + (AssemblyLoadContext.GetLoadContext(loaded)?.Name ?? "?"));
                 return loaded;
             }
             catch (Exception ex)
