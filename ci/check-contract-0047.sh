@@ -29,6 +29,7 @@ enum_member() {
 
 decompile Ports1de.TouchSignal PortUI.dll TouchSignal.cs
 decompile Ports1de.TouchGestureEngine PortUI.dll TouchGestureEngine.cs
+decompile Ports1de.TouchContext PortUI.dll TouchContext.cs
 decompile PortUI.MobileTouchInput PortUI.dll MobileTouchInput.cs
 decompile PortUI.MobileSelectionController PortUI.dll MobileSelectionController.cs
 decompile Ports1de.TextEditMailbox PortUI.dll TextEditMailbox.cs
@@ -38,6 +39,20 @@ decompile RimWorldWaylith.WindowInputBridge RimWorld.dll WindowInputBridge.cs
 decompile Verse.TooltipHandler Assembly-CSharp.dll TooltipHandler.cs
 decompile RimWorldWaylith.Bootstrap RimWorld.dll Bootstrap.cs
 decompile UnityStubs.ModLoadingHooks UnityStubs.dll ModLoadingHooks.cs
+
+# Preserve the real caller of TouchGestureEngine so release/parking decisions are
+# tied to the actual input chain, not inferred from method names alone.
+project_dir=$(mktemp -d)
+trap 'rm -rf "$project_dir"' EXIT
+"$tool" -p -o "$project_dir" "$dlls/PortUI.dll" > "$out/PortUI.project.log"
+mkdir -p "$out/PortUI-references"
+while IFS= read -r source; do
+  rel=${source#"$project_dir"/}
+  dest="$out/PortUI-references/$(printf '%s' "$rel" | tr '/\\' '__')"
+  cp "$source" "$dest"
+done < <(grep -RIl -E 'TouchGestureEngine|TouchSignal\.Cursor' "$project_dir")
+[ -n "$(ls -A "$out/PortUI-references")" ] || fail "no PortUI callers of TouchGestureEngine found"
+
 require 'PrepatcherCompat.Install();' "$out/Bootstrap.cs"
 require 'new Action(Injection.ApplyPendingAtFrameBoundary)' "$out/Bootstrap.cs"
 require 'ModLoadingHooks.AfterAssembliesLoaded = PrepatcherCompat.ProcessModAssemblies;' "$out/Bootstrap.cs"
