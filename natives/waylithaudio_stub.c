@@ -12,6 +12,8 @@ long wa_group_set_mute() { return 0; }
 long wa_group_set_paused() { return 0; }
 long wa_group_set_pitch() { return 0; }
 long wa_group_set_volume() { return 0; }
+long wa_device_lost() { return 0; }
+long wa_device_recoveries() { return 0; }
 long wa_init() { return 0; }
 long wa_last_error() { return 0; }
 long wa_period_frames() { return 480; }
