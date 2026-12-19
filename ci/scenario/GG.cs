@@ -38,7 +38,50 @@ internal static class GG
 
     public static Graphic[] SubGraphics(Graphic_Collection c) => (Graphic[])Get(c, "subGraphics");
     public static Graphic SubGraphic(Graphic_RandomRotated r) => (Graphic)Get(r, "subGraphic");
-    public static Vector3 SectionCount(MapDrawer d) => (Vector3)Get(d, "SectionCount");
+    public static bool SectionCounts(MapDrawer d, out int sx, out int sz)
+    {
+        sx = 0;
+        sz = 0;
+        object v = Get(d, "SectionCount");
+        if (v == null) return false;
+        if (v is int n)
+        {
+            sx = n;
+            sz = n;
+            return true;
+        }
+        if (TryInt(v, "x", out sx) && TryInt(v, "z", out sz)) return true;
+        if (TryInt(v, "x", out sx) && TryInt(v, "y", out sz)) return true;
+        if (TryInt(v, "Width", out sx) && TryInt(v, "Height", out sz)) return true;
+        return false;
+    }
+
+    private static bool TryInt(object o, string name, out int v)
+    {
+        v = 0;
+        if (o == null) return false;
+        try
+        {
+            Type t = o.GetType();
+            FieldInfo f = t.GetField(name, BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+            if (f != null)
+            {
+                object raw = f.GetValue(f.IsStatic ? null : o);
+                if (raw != null) { v = Convert.ToInt32(raw); return true; }
+            }
+
+            PropertyInfo p = t.GetProperty(name, BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+            if (p != null && p.GetIndexParameters().Length == 0)
+            {
+                MethodInfo getter = p.GetGetMethod(true);
+                object raw = p.GetValue(getter != null && getter.IsStatic ? null : o, null);
+                if (raw != null) { v = Convert.ToInt32(raw); return true; }
+            }
+        }
+        catch { }
+        return false;
+    }
+
     public static Section[,] Sections(MapDrawer d) => (Section[,])Get(d, "sections");
     public static void SetSections(MapDrawer d, Section[,] v) => Set(d, "sections", v);
     public static object color(CompUniqueWeapon c) => Get(c, "color");

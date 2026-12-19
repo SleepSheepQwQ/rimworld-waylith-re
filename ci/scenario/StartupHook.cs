@@ -439,7 +439,12 @@ internal static class StartupHook
         {
             MapDrawer drawer = map.mapDrawer;
             if (drawer == null) return "no-drawer";
-            int sx = (int)GG.SectionCount(drawer).x, sz = (int)GG.SectionCount(drawer).z;
+            int sx, sz;
+            if (!GG.SectionCounts(drawer, out sx, out sz))
+            {
+                GG.SetSections(drawer, null);
+                return "count-unknown->null";
+            }
             int total = sx * sz;
             Section[,] secs = GG.Sections(drawer);
             int built = 0;
@@ -453,7 +458,8 @@ internal static class StartupHook
         }
         catch (Exception ex)
         {
-            return "probe-failed:" + ex.GetType().Name;
+            try { GG.SetSections(map == null ? null : map.mapDrawer, null); } catch { }
+            return "probe-failed:" + ex.GetType().Name + "->null";
         }
     }
 
