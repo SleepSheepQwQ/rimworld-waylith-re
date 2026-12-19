@@ -100,9 +100,9 @@ jobs:
             fi
           done
           strings -el "$DLL" | grep -q 'TouchGestureEngine pinned via TouchControls.engine' \
+            || { echo "ERROR: engine pin marker missing from the DLL"; exit 1; }
           strings -el "$DLL" | grep -q 'WTIO Unified Touch Fix' \
             || { echo "ERROR: WTIO identity marker missing from the DLL"; exit 1; }
-            || { echo "ERROR: engine pin marker missing from the DLL"; exit 1; }
           strings -el "$DLL" | grep -q 'Ports1de.TouchGestureEngine' \
             || { echo "ERROR: engine patch target literal missing from the DLL"; exit 1; }
           # v11: 0.0.47 touch layer was re-pointed at PortUI's new entry points. Assert the

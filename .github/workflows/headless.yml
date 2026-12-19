@@ -63,18 +63,18 @@ jobs:
             fi
           done
           ls -l dlls
-          # 0.0.47's Program.Main depends on the Microsoft.Extensions.* logging/config
-          # closure (10.0.0.0), .NET runtime assemblies not shipped in the game dlls.
-          # Restore the full closure from NuGet and drop every net10.0 DLL into dlls/.
-          if [ ! -s dlls/Microsoft.Extensions.Logging.Console.dll ]; then
-            mkdir -p /tmp/mleproj
-            printf '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework></PropertyGroup><ItemGroup><PackageReference Include="Microsoft.Extensions.Logging.Console" Version="10.0.0" /></ItemGroup></Project>' > /tmp/mleproj/mleproj.csproj
-            dotnet restore /tmp/mleproj/mleproj.csproj >/dev/null 2>&1
-            for f in $(find /home/runner/.nuget/packages/microsoft.extensions.* -path '*/lib/net10.0/*.dll' 2>/dev/null); do
-              cp "$f" dlls/
-            done
-          fi
-          ls -l dlls/Microsoft.Extensions.Logging.Console.dll
+          # 0.0.47's Brutal.Logging / Program.Main depends on the Microsoft.Extensions.*
+          # 11.0.0.0 closure. Always replace cached copies so a 10.0.0 closure cannot survive.
+          rm -f dlls/Microsoft.Extensions.*.dll
+          mkdir -p /tmp/mleproj
+          printf '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework></PropertyGroup><ItemGroup><PackageReference Include="Microsoft.Extensions.Logging.Console" Version="11.0.0" /></ItemGroup></Project>' > /tmp/mleproj/mleproj.csproj
+          dotnet restore /tmp/mleproj/mleproj.csproj >/dev/null 2>&1
+          for f in $(find /home/runner/.nuget/packages/microsoft.extensions.* -path '*/11.0.0/lib/net10.0/*.dll' 2>/dev/null); do
+            cp "$f" dlls/
+          done
+          test -s dlls/Microsoft.Extensions.Logging.Console.dll
+          test -s dlls/Microsoft.Extensions.ObjectPool.dll
+          ls -l dlls/Microsoft.Extensions.*.dll
 
       - name: Install real Waylith.Windowing dependency (0.0.47)
         run: |
