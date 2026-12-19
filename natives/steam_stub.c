@@ -947,3 +947,5 @@ long SteamInternal_CreateInterface() { return 0; }
 long SteamInternal_FindOrCreateGameServerInterface() { return 0; }
 long SteamInternal_FindOrCreateUserInterface() { return 0; }
 long SteamInternal_GameServer_Init() { return 0; }
+long SteamInternal_GameServer_Init_V2() { return 0; }
+long SteamInternal_SteamAPI_Init() { return 0; }
