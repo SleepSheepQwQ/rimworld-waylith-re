@@ -58,8 +58,7 @@ Because the Android runtime injects `WaylithClr.*` into `System.Runtime`, the he
 The gate requires the real host to reach `initialize finished` with `exit_code=0`, and reads `/data/data/com.ports1de.waylith/files/game/agenttouchfix.log` to require:
 
 - `Ports1de.TouchSignal resolved (17 members)`
-- `TouchGestureEngine resolved in assembly PortUI`
-- `TouchGestureEngine states resolved: Idle=0 Pan=4 Two=8 Ignore=9`
+- `TouchGestureEngine patches not installed: PortUI copy has no managed caller in Waylith 0.0.47; pointer recovery N/A`
 - `legacy RwHost input-release patches not applicable`
 - `cursor park backend: UnityEngine.InputSystem.InputSystem.QueueMouseMove`
 - a `patch summary:` line; `failed=0` passes, or every failure must be `The method or operation is not implemented.` with a `MonoMod.Core.Platforms.PlatformTriple.CreateCurrentSystem()` stack, which is the known stock-CoreCLR detour limitation

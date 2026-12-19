@@ -41,8 +41,8 @@ Enable the mod and restart the game. Disable the original AgentTouchFix and any 
 ### What it fixes
 
 1. **Developer tools respond to touch** — the tapped cell and position are pinned for the armed tool, long press disarms it, and same-frame double firing is blocked.
-2. **Two-finger gesture recovery** — Waylith 0.0.47's `TouchGestureEngine.SecondUp` leaves the engine in `Ignore` while a finger is still down. The mod keeps that state as a marker and re-arms the remaining finger as a pan on its next `Move`. Older `RwHost` builds retain their original re-arm path.
-3. **Tooltip and cursor release** — tooltips are suppressed after a tap, allowed after a deliberate 500 ms hold, and the virtual cursor is moved off screen after the gesture ends. On 0.0.47 the cursor backend is `UnityEngine.InputSystem.InputSystem.QueueMouseMove(-1, -1)`.
+2. **Legacy two-finger gesture recovery** — the old `RwHost` engine leaves `state = Ignore` in `SecondUp`, so the mod keeps that marker and re-arms the remaining finger as a pan on its next `Move`. Waylith 0.0.47's `PortUI.dll` instead contains an unreferenced `Ports1de.TouchGestureEngine` and receives semantic signals through `MobileTouchInput.Enqueue`; patching that dead copy would be a false fix, so the switch is `N/A` on 0.0.47.
+3. **Tooltip and cursor release** — tooltips are suppressed after a tap, movement keeps a gesture suppressed instead of being mistaken for a hold, and only a stationary 500 ms hold allows the tip. An explicit gesture-end signal parks the virtual cursor off screen through `UnityEngine.InputSystem.InputSystem.QueueMouseMove(-1, -1)` on 0.0.47.
 4. **Precise entity selection** — enabled by default. A tap on an empty cell skips PortUI's 5×5 / 28.8 px radius search and stays on the tapped cell. The optional `.pick` file can override the mode to `port`.
 5. **Checkbox interaction fix** — swallows the port's phantom second press that makes checkboxes snap back.
 6. **IME text recovery** — experimental and disabled by default. When enabled and the game restarts, a commit from the same window is accepted if the exact field geometry changed.
@@ -61,7 +61,7 @@ In-game settings are available under **Mod settings → WTIO Unified**:
 | Checkbox interaction | ON | Shows `N/A` if `Verse.Widgets.ToggleInvisibleDraggable` is absent |
 | Experimental IME | OFF | Requires a restart; compiled by default |
 | Persistent tooltip / cursor parking | ON | `park` mode is the default |
-| Multi-touch / pointer recovery | ON | Shows `N/A` if the gesture engine is absent |
+| Multi-touch / pointer recovery | ON / `N/A` | Legacy `RwHost` only; `N/A` on 0.0.47 because its `PortUI` engine has no managed caller |
 | Developer tool input | ON | Developer-tool tap and long-press handling |
 | Building double-tap selection | ON | 400 ms double-tap window |
 | Legacy mouse button release | ON / `N/A` | `N/A` on 0.0.47 |
@@ -81,12 +81,13 @@ Advanced startup files live in `/data/data/com.ports1de.waylith/files/game/` and
 ### Verification
 
 - **`ci` (always on):** builds the mod, runs the Harmony generic-prefix probe, runs the GUI-button/toggle logic probes, runs host static assertions, and runs `contract-0047` which decompiles the 0.0.47 `PortUI.dll`, `RimWorld.dll`, `UnityStubs.dll`, and `Assembly-CSharp.dll` types and asserts the exact enum and method contracts used by the mod.
-- **`headless`:** assembles the real managed game host on Linux, uses the real 0.0.47 assemblies under `ci/deps/` (CI-only), boots with `WTIO Unified Touch Fix` active, and checks the startup log for mod identity, `TouchSignal` resolution, PortUI gesture-state values, the InputSystem cursor backend, and target resolution. On stock .NET 10 CoreCLR, MonoMod has no detour factory, so Harmony patch failures with that exact cause are reported as a known limitation; actual patch execution remains a device gate.
-- **Still required before a release:** real Android device runs with base game, fix-only, diagnostic-only, fix+diagnostic, and a production mod set; the headless harness uses no-op shims for the Android-only `WaylithClr` injection/prepatcher layer, so that layer is not covered there; verify cold start, focus loss, two-finger gestures, tooltips, selection, checkboxes, IME, and native crash/ANR behavior. The headless host does not prove those interactions.
+- **`headless`:** assembles the real managed game host on Linux, uses the real 0.0.47 assemblies under `ci/deps/` (CI-only), boots with `WTIO Unified Touch Fix` active, and checks the startup log for mod identity, `TouchSignal` resolution, the explicit pointer-recovery `N/A` marker, the InputSystem cursor backend, and target resolution. On stock .NET 10 CoreCLR, MonoMod has no detour factory, so Harmony patch failures with that exact cause are reported as a known limitation; actual patch execution remains a device gate.
+- **Still required before a release:** real Android device runs with base game, fix-only, diagnostic-only, fix+diagnostic, and a production mod set; the headless harness uses no-op shims for the Android-only `WaylithClr` injection/prepatcher layer, so that layer is not covered there; verify cold start, focus loss, native two-finger behavior and the `N/A` presentation, tooltips, selection, checkboxes, IME, and native crash/ANR behavior. The headless host does not prove those interactions.
 
 ### Limits
 
 - Waylith 0.0.47 is the supported target; earlier `RwHost` builds use the legacy compatibility paths and are not the primary test target.
+- Two-finger pointer recovery is not implemented for 0.0.47; the switch is intentionally `N/A` until a live managed-compatible hook is available.
 - Measurement tools, classic touch controls, and sequences of three or more fingers are not fully covered.
 - The native mouse buffer has a single slot and can collapse a press/release pair before managed code sees it.
 - Device lifecycle and touch-interaction claims remain unverified until the device gate is recorded.
@@ -148,8 +149,8 @@ Mods/WTIOUnifiedTouchFix/Assemblies/WTIOUnifiedTouchFix.dll
 ### 修复内容
 
 1. **开发者工具支持触控**——工具会使用点击的格子和地图位置，长按卸下工具，并防止同帧重复触发。
-2. **双指手势恢复**——Waylith 0.0.47 的 `TouchGestureEngine.SecondUp` 会把引擎留在 `Ignore`，而剩余手指仍在屏幕上。模组保留这个状态作为标记，并在下一次 `Move` 时把剩余手指重新挂成 pan。旧 `RwHost` 构建保留原有恢复路径。
-3. **提示框与光标释放**——点击后抑制提示框，有意按住 500 ms 后允许显示；手势结束后把虚拟光标移出屏幕。0.0.47 使用 `UnityEngine.InputSystem.InputSystem.QueueMouseMove(-1, -1)`。
+2. **旧版 `RwHost` 双指手势恢复**——旧引擎在 `SecondUp` 后停留在 `state = Ignore`，模组保留这个标记并在下一次 `Move` 时把剩余手指重新挂成 pan。Waylith 0.0.47 的 `PortUI.dll` 里虽然有同名 `Ports1de.TouchGestureEngine`，但没有任何托管调用方，语义信号实际通过 `MobileTouchInput.Enqueue` 从外部送入；给无调用方的副本打补丁属于假修复，所以该开关在 0.0.47 上明确显示 `N/A`。
+3. **提示框与光标释放**——点击后抑制提示框；发生拖动/平移等移动时会保持抑制，不会被误判为长按；只有静止按住 500 ms 才允许显示。收到明确的结束手势信号后，0.0.47 通过 `UnityEngine.InputSystem.InputSystem.QueueMouseMove(-1, -1)` 把虚拟光标移出屏幕。
 4. **精确实体选择**——默认开启。点击空格子时跳过 PortUI 的 5×5 / 28.8 px 搜索，停留在实际点击格。可用 `.pick` 文件强制切回 `port`。
 5. **复选框修复**——吞掉移植层重复发送的第二次按下，避免复选框自己弹回。
 6. **IME 文本恢复**——实验功能，默认关闭；启用后需要重启。精确字段匹配失败时，接受同窗口的一次输入法提交。
@@ -168,7 +169,7 @@ Mods/WTIOUnifiedTouchFix/Assemblies/WTIOUnifiedTouchFix.dll
 | 复选框交互 | 开 | 目标不存在时显示 `N/A` |
 | 实验性 IME | 关 | 需要重启；默认编译进程序集 |
 | 提示框持久化 / 光标停车 | 开 | 默认 `park` |
-| 多指 / 指针恢复 | 开 | 手势引擎不存在时显示 `N/A` |
+| 多指 / 指针恢复 | 开 / `N/A` | 仅旧版 `RwHost`；0.0.47 的 `PortUI` 引擎没有托管调用方，因此显示 `N/A` |
 | 开发者工具输入 | 开 | 开发者工具触控和长按 |
 | 建筑双击选择 | 开 | 400 ms 窗口 |
 | 旧版鼠标按钮释放 | 开 / `N/A` | 0.0.47 上为 `N/A` |
@@ -188,12 +189,13 @@ Mods/WTIOUnifiedTouchFix/Assemblies/WTIOUnifiedTouchFix.dll
 ### 验证
 
 - **`ci`：** 构建模组、运行 Harmony 通用前缀探针、GUI 复选框/拖动逻辑测试、宿主静态断言，并运行 `contract-0047`：反编译真实 0.0.47 的 `PortUI.dll`、`RimWorld.dll`、`UnityStubs.dll` 和 `Assembly-CSharp.dll`，校验模组依赖的枚举与签名。
-- **`headless`：** 在 Linux 上组装真实托管宿主，使用 `ci/deps/` 中的真实 0.0.47 程序集（仅 CI 使用），在启用 `WTIO Unified Touch Fix` 的情况下启动，并检查模组身份、`TouchSignal` 解析、PortUI 手势状态值、InputSystem 光标后端和目标解析。stock .NET 10 CoreCLR 的 MonoMod 没有 detour factory，因此会将该原因导致的 Harmony 失败识别为已知限制；实际补丁执行仍属于设备验证门槛。
-- **发布前仍需完成：** 在真实 Android 设备上分别运行基础游戏、仅修复模组、仅诊断、修复+诊断以及正式模组组合；headless 对 Android 专属的 `WaylithClr` 注入/预补丁层使用了 no-op shim，因此该层不在 headless 覆盖范围内；验证冷启动、失焦、双指手势、提示框、选择、复选框、IME 以及原生崩溃/ANR。无头宿主不能证明这些交互。
+- **`headless`：** 在 Linux 上组装真实托管宿主，使用 `ci/deps/` 中的真实 0.0.47 程序集（仅 CI 使用），在启用 `WTIO Unified Touch Fix` 的情况下启动，并检查模组身份、`TouchSignal` 解析、明确的指针恢复 `N/A` 标记、InputSystem 光标后端和目标解析。stock .NET 10 CoreCLR 的 MonoMod 没有 detour factory，因此会将该原因导致的 Harmony 失败识别为已知限制；实际补丁执行仍属于设备验证门槛。
+- **发布前仍需完成：** 在真实 Android 设备上分别运行基础游戏、仅修复模组、仅诊断、修复+诊断以及正式模组组合；headless 对 Android 专属的 `WaylithClr` 注入/预补丁层使用了 no-op shim，因此该层不在 headless 覆盖范围内；验证冷启动、失焦、原生双指行为与 `N/A` 展示、提示框、选择、复选框、IME 以及原生崩溃/ANR。无头宿主不能证明这些交互。
 
 ### 边界
 
 - 主要支持 Waylith 0.0.47；旧 `RwHost` 构建保留兼容路径，但不是当前主要验证目标。
+- 0.0.47 尚未实现双指后的剩余手指恢复；在出现真实可用的托管兼容入口前，该开关明确显示 `N/A`。
 - 测量工具、经典触控模式、三指及以上手势未完整覆盖。
 - 原生鼠标缓冲只有单槽，可能在托管代码看到前折叠按下/抬起事件。
 - 在设备验收记录完成前，触控交互和设备生命周期结论仍属于未验证。
@@ -252,8 +254,8 @@ Mods/WTIOUnifiedTouchFix/Assemblies/WTIOUnifiedTouchFix.dll
 ### Что исправлено
 
 1. **Инструменты разработчика:** касание запускает выбранный инструмент, долгое нажатие снимает его, подавляется повторный запуск в том же кадре.
-2. **Восстановление после двух пальцев:** `TouchGestureEngine.SecondUp` в 0.0.47 оставляет состояние `Ignore`; мод при следующем `Move` снова включает оставшийся палец как pan.
-3. **Подсказки и курсор:** подсказки подавляются после касания, показываются после удержания 500 мс, а курсор уводится через `InputSystem.QueueMouseMove(-1, -1)`.
+2. **Восстановление после двух пальцев (только старый `RwHost`):** старое ядро оставляет `state = Ignore` после `SecondUp`, поэтому мод сохраняет маркер и при следующем `Move` снова включает оставшийся палец как pan. В Waylith 0.0.47 в `PortUI.dll` есть неиспользуемая копия `Ports1de.TouchGestureEngine` без управляемых вызовов, а семантические сигналы поступают через `MobileTouchInput.Enqueue` из внешнего контура; патчить мёртвую копию было бы ложным исправлением, поэтому переключатель в 0.0.47 явно показывает `N/A`.
+3. **Подсказки и курсор:** подсказки подавляются после касания; перемещение (drag/pan) остаётся подавленным и не считается удержанием; только неподвижное удержание 500 мс показывает подсказку. По явному сигналу завершения жеста курсор в 0.0.47 уводится через `InputSystem.QueueMouseMove(-1, -1)`.
 4. **Точный выбор:** по умолчанию пропускается поиск PortUI в радиусе 28,8 px; файл `.pick` может вернуть режим `port`.
 5. **Флажки:** подавляется фантомное второе нажатие, из-за которого флажок отскакивал.
 6. **IME:** экспериментальное восстановление текста, по умолчанию выключено; требуется перезапуск.
@@ -265,15 +267,16 @@ Mods/WTIOUnifiedTouchFix/Assemblies/WTIOUnifiedTouchFix.dll
 
 ### Настройки
 
-В игровом меню **Mod settings → WTIO Unified** доступны переключатели: проверка флажков, экспериментальный IME, подсказки/курсор, восстановление жестов, инструменты разработчика, двойное нажатие, точный выбор и устаревшие исправления `RwHost` (на 0.0.47 отображаются как `N/A`).
+В игровом меню **Mod settings → WTIO Unified** доступны переключатели: проверка флажков, экспериментальный IME, подсказки/курсор, восстановление жестов (только старый `RwHost`; в 0.0.47 — `N/A`), инструменты разработчика, двойное нажатие, точный выбор и устаревшие исправления `RwHost` (на 0.0.47 также `N/A`).
 
 Файлы в `/data/data/com.ports1de.waylith/files/game/`: `.snap` (`auto`/`always`/`off`), `.tips` (`park`/`suppress`/`off`), `.pick` (`exact`/`port`), `.diag`, `.notoggle`; они читаются один раз при запуске.
 
 ### Проверка и ограничения
 
 - `ci` проверяет сборку, Harmony-пробы, логические тесты, статические утверждения и реальные контракты `PortUI`/`RimWorld`/`UnityStubs`/`Assembly-CSharp` для 0.0.47.
-- `headless` использует реальные сборки 0.0.47 из `ci/deps/` (только для CI), загружает мод и проверяет стартовые маркеры, `TouchSignal` и разрешение целей; на штатном CoreCLR ошибки Harmony detour классифицируются как известное ограничение. Для Android-only слоя `WaylithClr` используются документированные no-op shims из `ci/headlessshim/`, поэтому этот слой не проверяется headless.
-- Перед релизом нужна проверка на Android-устройстве: базовый запуск, только мод, диагностика, комбинация и продакшн-набор модов; проверить фокус, жесты, подсказки, выбор, флажки, IME, отсутствие нативных падений и ANR. Реальное выполнение Harmony-патчей и Android-инъекций остаётся обязательным device gate.
+- `headless` использует реальные сборки 0.0.47 из `ci/deps/` (только для CI), загружает мод и проверяет стартовые маркеры, `TouchSignal`, явный маркер `N/A` для восстановления жестов и разрешение целей; на штатном CoreCLR ошибки Harmony detour классифицируются как известное ограничение. Для Android-only слоя `WaylithClr` используются документированные no-op shims из `ci/headlessshim/`, поэтому этот слой не проверяется headless.
+- Перед релизом нужна проверка на Android-устройстве: базовый запуск, только мод, диагностика, комбинация и продакшн-набор модов; проверить фокус, нативное поведение двух пальцев и отображение `N/A`, подсказки, выбор, флажки, IME, отсутствие нативных падений и ANR. Реальное выполнение Harmony-патчей и Android-инъекций остаётся обязательным device gate.
+- Восстановление после двух пальцев в 0.0.47 не реализовано; переключатель намеренно показывает `N/A`, пока не появится реальная управляемая точка подключения.
 - Измерения, классическое сенсорное управление и жесты тремя и более пальцами покрыты не полностью. Ограничение одного слота нативного указателя сохраняется.
 
 ### Лицензия

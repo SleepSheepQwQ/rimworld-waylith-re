@@ -61,6 +61,15 @@ for dll in "$dlls"/*.dll "$root"/ci/deps/*.dll; do
   esac
   project_dir=$(mktemp -d)
   "$tool" -p -o "$project_dir" "$dll" > "$out/${name}.project.log"
+  if [ "$name" = 'PortUI.dll' ]; then
+    engine_file="$project_dir/Ports1de/TouchGestureEngine.cs"
+    [ -s "$engine_file" ] || fail "PortUI.TouchGestureEngine source missing"
+    if grep -RIl 'TouchGestureEngine' "$project_dir" | grep -vF "$engine_file" > "$out/TouchGestureEngine.callgraph.txt"; then
+      fail "PortUI.TouchGestureEngine gained managed callers; revisit PointerPatches"
+    fi
+    printf '%s\n' 'PortUI.TouchGestureEngine: no managed references in PortUI.dll; pointer patches are N/A on 0.0.47' >> "$out/TouchGestureEngine.callgraph.txt"
+    echo '[contract] PortUI.TouchGestureEngine has no managed caller'
+  fi
   while IFS= read -r source; do
     rel=${source#"$project_dir"/}
     dest="$out/Touch-references/${name}__$(printf '%s' "$rel" | tr '/\\' '__')"

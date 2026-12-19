@@ -18,10 +18,11 @@ The source namespace remains `AgentTouchFix` internally, and the `agenttouchfix.
 
 ## Waylith 0.0.47 adaptation
 
-- `RwHost.dll` no longer exists. `PortUI.MobileSelectionController`, `PortUI.MobileTouchInput`, and `Ports1de.TouchGestureEngine` are the live 0.0.47 touch types.
+- `RwHost.dll` no longer exists. `PortUI.MobileSelectionController` and `PortUI.MobileTouchInput` are live 0.0.47 touch types. `Ports1de.TouchGestureEngine` exists in `PortUI.dll` only as an unreferenced carry-over: `contract-0047` decompiles the full assembly and verifies that no managed class calls it.
 - `Ports1de.TouchSignal` values are resolved by name at startup; the mod never treats the `int signal` parameter as an Android `MotionEvent` action code.
-- `TouchGestureEngine.State` values are resolved from the live enum at startup. Numeric values differ from the old `RwHost` build, so no numeric state constants are hard-coded.
-- `SecondUp` keeps the engine in `Ignore` as a recovery marker. The next `Move` re-arms the remaining finger as a pan using its real coordinates; `Up`, `Down`, and `Cancel` clear the recovery state at the correct boundaries.
+- The legacy `RwHost` engine resolves `TouchGestureEngine.State` by name, so no numeric state constants are hard-coded.
+- The `SecondUp` recovery patches are installed only when a live legacy engine is reachable. On 0.0.47 the `PortUI` copy has no managed caller, so it is not patched and settings/logs report pointer recovery as `N/A`.
+- `MobileTouchInput.Enqueue` signals drive tooltip/cursor state: `Cursor` begins a touch, drag/pan/scroll/tool movement marks it non-stationary, final signals release, and only a stationary 500 ms hold allows a tooltip.
 - The tooltip and cursor-parking path uses `UnityEngine.InputSystem.InputSystem.QueueMouseMove(Vector2)` on 0.0.47, with a legacy `RwHost.Native.glfwAndroidPushCursorPos` fallback for older builds.
 - `RwHost.MainActivity` mouse/key lifecycle patches are installed only when `RwHost` is present. The settings UI shows those legacy switches as `N/A` on 0.0.47 because `WindowInputBridge.OnFocusChanged` calls `InputSystem.ResetAllInput()` upstream.
 - No texture/memory governor or icon/glyph patches are installed. The CI guard rejects those strings from the produced mod DLL.
@@ -48,7 +49,7 @@ The artifact name is `WTIOUnifiedTouchFix.zip`. The build stage rejects vanilla/
 ## CI gates
 
 - `build-mod`: builds the mod, runs the Harmony generic-prefix probe, stages and zips the mod, and runs reference/removal/switch assertions.
-- `contract-0047`: decompiles the actual `Ports1de.TouchSignal`, `Ports1de.TouchGestureEngine`, `PortUI.MobileTouchInput`, `PortUI.MobileSelectionController`, `Ports1de.TextEditMailbox`, `Ports1de.TextEditTarget`, `UnityEngine.InputSystem.InputSystem`, `RimWorldWaylith.WindowInputBridge`, and `Verse.TooltipHandler` types. It asserts the enum names, method signatures, and focus-reset call used by the mod.
+- `contract-0047`: decompiles the actual `Ports1de.TouchSignal`, `PortUI.MobileTouchInput`, `PortUI.MobileSelectionController`, `Ports1de.TextEditMailbox`, `Ports1de.TextEditTarget`, `UnityEngine.InputSystem.InputSystem`, `RimWorldWaylith.WindowInputBridge`, and `Verse.TooltipHandler` types, plus the full `PortUI.dll` project to verify that `Ports1de.TouchGestureEngine` has no managed caller. It asserts the enum names, method signatures, and focus-reset call used by the mod.
 - `unit-tests`: GUI.Button checkbox simulation, toggle logic, drag probe, and widget dedupe probe.
 - `host`: metadata/static assertions over the real game assemblies.
 - `build-devtools`: builds the separate developer-tools project.
@@ -62,7 +63,7 @@ The workflow:
 1. builds the mod and installs it under `run/Mods/sleepsheep.waylith.wtio`;
 2. adds `sleepsheep.waylith.wtio` to the deterministic `ModsConfig.xml`;
 3. boots the real host with `-QuitAfterBoot -Verbose`;
-4. requires `initialize finished`, `exit_code=0`, resolved `TouchSignal` names, live `TouchGestureEngine.State` values, the InputSystem cursor backend, and target resolution in `agenttouchfix.log`; if `patch summary` has failures, every one must be the known stock-CoreCLR `MonoMod` detour factory `NotImplementedException`;
+4. requires `initialize finished`, `exit_code=0`, resolved `TouchSignal` names, the explicit pointer-recovery `N/A` marker for the unreferenced PortUI engine, the InputSystem cursor backend, and target resolution in `agenttouchfix.log`; if `patch summary` has failures, every one must be the known stock-CoreCLR `MonoMod` detour factory `NotImplementedException`;
 5. restores the vanilla config and runs the existing icon scenario.
 
 For the .NET 10 runner, the CI-only `ci/depsresolver` startup hook redirects the four 11.0.0 framework-shadowed assemblies (`System.Text.Json`, `DiagnosticSource`, `IO.Pipelines`, `Text.Encodings.Web`) to the copies in the run directory, matching the game's app-local loading behavior.
@@ -89,7 +90,7 @@ Before marking a release ready, run on a real Android device and record:
 
 - exact APK/mod artifact SHA-256, source commit, device model/Android/ABI, and active mod order;
 - base game, mod-only, diagnostic-only, mod+diagnostic, and production mod-set cold starts;
-- two-finger gesture recovery, tooltip hold/release, exact selection, developer-tool touch, checkbox interaction, IME, and focus-loss behavior;
+- native two-finger gesture behavior and the explicit `N/A` presentation, tooltip hold/release, exact selection, developer-tool touch, checkbox interaction, IME, and focus-loss behavior;
 - native crash/tombstone/logcat absence and an explicit negative control showing the gate can fail.
 
 Until that evidence exists, the device boundary remains **unverified**.

@@ -79,7 +79,8 @@ namespace AgentTouchFix
     /// layer actually reports:
     ///
     ///   * no touch event for TouchModeMs        -> not a touch, nothing is suppressed (desktop)
-    ///   * finger held for HoldMs or longer      -> allowed: the user asked for the description
+    ///   * movement (drag/pan/scroll/tool)       -> remains suppressed; never mistaken for a hold
+    ///   * stationary finger held HoldMs+        -> allowed: the user asked for the description
     ///   * released after such a hold            -> allowed for PostAllowMs, so it does not blink
     ///   * SuppressMs after the last up/cancel   -> suppressed
     ///   * afterwards, while the cursor has not moved since the previous sample -> still parked,
@@ -111,6 +112,7 @@ namespace AgentTouchFix
         private static long _releaseMs = -100000L;
         private static bool _down;
         private static bool _releasedAfterHold;
+        private static bool _moved;
 
         private static long Now()
         {
@@ -123,12 +125,21 @@ namespace AgentTouchFix
             _down = true;
             _downMs = now;
             _releasedAfterHold = false;
+            _moved = false;
+        }
+
+        private static void MarkMotion(long now)
+        {
+            if (!_down) { _down = true; _downMs = now; _releasedAfterHold = false; }
+            _moved = true;
+            _lastEventMs = now;
         }
 
         private static void End(long now)
         {
-            if (_down) _releasedAfterHold = now - _downMs >= HoldMs;
+            if (_down) _releasedAfterHold = !_moved && now - _downMs >= HoldMs;
             _down = false;
+            _moved = false;
             _releaseMs = now;
             _lastTapMs = now;
         }
@@ -147,7 +158,11 @@ namespace AgentTouchFix
                 _lastEventMs = now;
                 if (action == 0) Begin(now);
                 else if (action == 1 || action == 3) End(now);
-                else if (action == 6) _lastTapMs = now;   // a finger left; another is still down
+                else if (action == 2 || action == 5 || action == 6)
+                {
+                    MarkMotion(now);
+                    if (action == 6) _lastTapMs = now;   // a finger left; another is still down
+                }
             }
             catch { }
         }
@@ -169,6 +184,14 @@ namespace AgentTouchFix
                 case TouchSignalKind.Cursor:
                     Begin(now);
                     break;
+                case TouchSignalKind.DragBegin:
+                case TouchSignalKind.DragMove:
+                case TouchSignalKind.Pan:
+                case TouchSignalKind.Scroll:
+                case TouchSignalKind.ToolBegin:
+                case TouchSignalKind.ToolMove:
+                    MarkMotion(now);
+                    break;
                 case TouchSignalKind.Tap:
                 case TouchSignalKind.DoubleTap:
                 case TouchSignalKind.Context:
@@ -185,10 +208,10 @@ namespace AgentTouchFix
             }
         }
 
-        /// <summary>True while the finger is down and has been down for at least HoldMs.</summary>
+        /// <summary>True while a stationary finger has been down for at least HoldMs.</summary>
         internal static bool Holding()
         {
-            return _down && Now() - _downMs >= HoldMs;
+            return _down && !_moved && Now() - _downMs >= HoldMs;
         }
 
         /// <summary>Decide what to do with the tip that is asking to be registered right now.</summary>
@@ -203,7 +226,7 @@ namespace AgentTouchFix
             if (now - _lastEventMs > TouchModeMs) return VerdictMouse;
 
             // Finger still down: the description is allowed once the hold is deliberate.
-            if (_down) return (now - _downMs >= HoldMs) ? VerdictHold : VerdictSuppress;
+            if (_down) return (!_moved && now - _downMs >= HoldMs) ? VerdictHold : VerdictSuppress;
 
             // Just released after a deliberate hold: keep it on screen for a moment.
             if (_releasedAfterHold && now - _releaseMs < PostAllowMs) return VerdictHold;

@@ -4,12 +4,14 @@ using System.Reflection;
 namespace AgentTouchFix
 {
     /// <summary>
-    /// Fixes "pointer stays dead after a two finger gesture / one finger drag becomes zoom".
+    /// Legacy RwHost pointer recovery for the "two-finger gesture leaves the remaining finger
+    /// inactive" bug. The live legacy engine leaves state=Ignore in SecondUp, and neither Move nor
+    /// Up handles it; these patches re-arm the remaining finger and clear stale accumulators.
     ///
-    /// Root cause (RwHost 0.0.22 and Waylith 0.0.47): TouchGestureEngine.SecondUp() leaves
-    /// state = Ignore, and neither Move() nor Up() has an Ignore branch, so the finger that is
-    /// still down emits nothing until it is lifted and pressed again. Older builds also retain
-    /// stale pinch/camera accumulators; 0.0.47 keeps the gesture inside the PortUI engine.
+    /// Waylith 0.0.47 also ships a Ports1de.TouchGestureEngine in PortUI.dll, but the managed
+    /// 0.0.47 contract has no caller for it: semantic signals enter through the public
+    /// MobileTouchInput.Enqueue bridge from outside the managed input chain. Patching that
+    /// unreferenced copy would be misleading, so it is explicitly left N/A on 0.0.47.
     /// </summary>
     internal static class PointerPatches
     {
@@ -35,8 +37,8 @@ namespace AgentTouchFix
         private static bool _enginePinnedDone;
 
         /// <summary>
-        /// Resolve the live gesture engine without assuming an assembly name. The older host keeps
-        /// it under RwHost; Waylith 0.0.47 moved it to PortUI.
+        /// Resolve the live gesture engine. Only the older RwHost chain exposes an engine object to
+        /// managed code; on 0.0.47 the PortUI copy is an unreferenced carry-over and stays N/A.
         /// </summary>
         private static Type PinEngine()
         {
@@ -55,27 +57,25 @@ namespace AgentTouchFix
                 }
             }
 
-            Type t = Refl.TIn("PortUI", "Ports1de.TouchGestureEngine");
+            Type t = Refl.TIn("RwHost", "Ports1de.TouchGestureEngine");
             if (t != null)
             {
-                Refl.Info("TouchGestureEngine resolved in assembly PortUI");
+                Refl.Info("TouchGestureEngine resolved in legacy assembly RwHost");
                 _enginePinned = t;
                 return t;
             }
 
-            t = Refl.TIn("RwHost", "Ports1de.TouchGestureEngine");
+            t = Refl.TIn("PortUI", "Ports1de.TouchGestureEngine");
             if (t != null)
             {
-                Refl.Info("TouchGestureEngine resolved in assembly RwHost");
-                _enginePinned = t;
-                return t;
+                Refl.Info("TouchGestureEngine patches not installed: PortUI copy has no managed caller in Waylith 0.0.47; pointer recovery N/A");
+                _enginePinned = null;
+                return null;
             }
 
-            t = Refl.T("Ports1de.TouchGestureEngine");
-            if (t != null)
-                Refl.Warn("TouchGestureEngine resolved via fallback in assembly " + t.Assembly.GetName().Name);
-            _enginePinned = t;
-            return t;
+            Refl.Info("TouchGestureEngine patches not installed: no live legacy engine; pointer recovery N/A");
+            _enginePinned = null;
+            return null;
         }
 
         internal static Type EngineType()
@@ -117,7 +117,7 @@ namespace AgentTouchFix
             _tControls = Refl.TIn("RwHost", "RwHost.TouchControls");
             _tCamera = Refl.TIn("RwHost", "RwHost.TouchCamera");
 
-            if (_tEngine == null) { Refl.Warn("Ports1de.TouchGestureEngine not found - pointer fixes limited"); return; }
+            if (_tEngine == null) return;
 
             _fState = Refl.F(_tEngine, "state");
             _fTwoMoved = Refl.F(_tEngine, "twoMoved");
@@ -408,7 +408,7 @@ namespace AgentTouchFix
         }
 
         /// <summary>
-        /// 0.0.47: SecondUp leaves the engine in Ignore while one finger is still down. The next
+        /// Legacy live engine: SecondUp leaves state=Ignore while one finger is still down. The next
         /// Move is the first reliable point at which that finger's current position is known; take
         /// the engine over as a pan so the remaining finger keeps working.
         /// </summary>
@@ -480,9 +480,9 @@ namespace AgentTouchFix
         }
 
         /// <summary>
-        /// SecondUp leaves state=Ignore while one finger is still down. Keep Ignore as the marker
-        /// and wait for the next Move to re-arm that finger; resetting to Idle here would strand
-        /// the remaining finger with no active gesture branch.
+        /// Legacy live engine: SecondUp leaves state=Ignore while one finger is still down. Keep
+        /// Ignore as the marker and wait for the next Move to re-arm that finger; resetting to Idle
+        /// here would strand the remaining finger with no active gesture branch.
         /// </summary>
         internal static void SecondUp_Postfix(object __instance)
         {

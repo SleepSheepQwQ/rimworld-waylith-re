@@ -176,9 +176,9 @@ namespace AgentTouchFix
         }
 
         /// <summary>
-        /// Resolve a type inside one specific assembly. RwHost.dll and PortUI.dll both contain a
-        /// compiled copy of Ports1de.TouchGestureEngine (PortUI's copy has no callers), so name
-        /// based lookup alone is ambiguous - always prefer the assembly that actually runs.
+        /// Resolve a type inside one specific assembly. Some port builds carry duplicate or dead
+        /// copies of gesture types, so callers select the live assembly explicitly instead of
+        /// relying on an ambiguity-prone global lookup.
         /// </summary>
         internal static Type TIn(string asmName, string typeName)
         {
@@ -347,23 +347,26 @@ namespace AgentTouchFix
             Add("LudeonTK.DebugTool.DebugToolOnGUI", () => Refl.M(Refl.TPrefer("Assembly-CSharp", "LudeonTK.DebugTool"), "DebugToolOnGUI"),
                 MI(typeof(ToolPatches), "DebugToolOnGUI_Prefix"), null, -1, ref ok, ref skipped, ref failed);
 
-            // Waylith 0.0.47 moved the gesture engine into PortUI. State values are resolved by
-            // enum name; the lifecycle patches track the two-finger handoff and re-arm the
-            // remaining finger on its next Move.
-            Add("Ports1de.TouchGestureEngine.SecondUp", () => Refl.M(PointerPatches.EngineType(), "SecondUp"),
-                null, MI(typeof(PointerPatches), "SecondUp_Postfix"), -1, ref ok, ref skipped, ref failed);
+            // Patch only a live engine. Waylith 0.0.47 ships an unreferenced PortUI copy while
+            // native/outside code feeds MobileTouchInput.Enqueue directly; PointerPatches therefore
+            // resolves an engine only on the legacy RwHost chain and reports N/A on 0.0.47.
+            if (PointerPatches.Available)
+            {
+                Add("Ports1de.TouchGestureEngine.SecondUp", () => Refl.M(PointerPatches.EngineType(), "SecondUp"),
+                    null, MI(typeof(PointerPatches), "SecondUp_Postfix"), -1, ref ok, ref skipped, ref failed);
 
-            Add("Ports1de.TouchGestureEngine.Move", () => Refl.M(PointerPatches.EngineType(), "Move"),
-                null, MI(typeof(PointerPatches), "Move_Postfix"), -1, ref ok, ref skipped, ref failed);
+                Add("Ports1de.TouchGestureEngine.Move", () => Refl.M(PointerPatches.EngineType(), "Move"),
+                    null, MI(typeof(PointerPatches), "Move_Postfix"), -1, ref ok, ref skipped, ref failed);
 
-            Add("Ports1de.TouchGestureEngine.Up", () => Refl.M(PointerPatches.EngineType(), "Up"),
-                null, MI(typeof(PointerPatches), "Up_Postfix"), -1, ref ok, ref skipped, ref failed);
+                Add("Ports1de.TouchGestureEngine.Up", () => Refl.M(PointerPatches.EngineType(), "Up"),
+                    null, MI(typeof(PointerPatches), "Up_Postfix"), -1, ref ok, ref skipped, ref failed);
 
-            Add("Ports1de.TouchGestureEngine.Down", () => Refl.M(PointerPatches.EngineType(), "Down"),
-                null, MI(typeof(PointerPatches), "Down_Postfix"), -1, ref ok, ref skipped, ref failed);
+                Add("Ports1de.TouchGestureEngine.Down", () => Refl.M(PointerPatches.EngineType(), "Down"),
+                    null, MI(typeof(PointerPatches), "Down_Postfix"), -1, ref ok, ref skipped, ref failed);
 
-            Add("Ports1de.TouchGestureEngine.Cancel", () => Refl.M(PointerPatches.EngineType(), "Cancel"),
-                null, MI(typeof(PointerPatches), "Cancel_Postfix"), -1, ref ok, ref skipped, ref failed);
+                Add("Ports1de.TouchGestureEngine.Cancel", () => Refl.M(PointerPatches.EngineType(), "Cancel"),
+                    null, MI(typeof(PointerPatches), "Cancel_Postfix"), -1, ref ok, ref skipped, ref failed);
+            }
 
             if (PointerPatches.LegacyControlsAvailable)
             {
