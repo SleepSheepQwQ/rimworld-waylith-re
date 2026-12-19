@@ -55,7 +55,7 @@ The artifact name is `WTIOUnifiedTouchFix.zip`. The build stage rejects vanilla/
 
 ## Headless verification
 
-`.github/workflows/headless.yml` assembles the real managed port on Linux, using real 0.0.47 game assemblies committed as CI-only dependencies under `ci/deps/` (`Waylith.Windowing.dll` and `com.rlabrecque.steamworks.net.dll`; hashes in `ci/deps/SHA256SUMS`).
+`.github/workflows/headless.yml` assembles the real managed port on Linux, using real 0.0.47 game assemblies committed as CI-only dependencies under `ci/deps/` (hashes in `ci/deps/SHA256SUMS`, provenance in `ci/deps/PROVENANCE.md`).
 
 The workflow:
 

@@ -7,7 +7,7 @@
 #   run/RimWorld_Data/Resources/...  the texture subset (Unity data dir: Application.dataPath/Resources)
 #   run/Data/{Core,Odyssey}/...      real Defs + About + English keyed strings
 #   run/Rendering/Shaders/...        GLSL sources ShaderRegistry resolves by file name
-#   run/libsteam_api.so              stub so SteamManager.InitIfNeeded() does not Application.Quit()
+#   run/libsteam_api.so + libsteam_api64.so  stub so SteamManager/Steamworks.NET does not abort
 #   run/libwaylithaudio.so           stub so MiniAudioBackend.Initialize() resolves
 #   run/libstb.so                    stb_image compiled here: the PNG icons decode through it
 set -euo pipefail
@@ -42,6 +42,7 @@ cp "$HASHING" "$R"/
 
 gcc -shared -fPIC -O1 -o "$R"/libwaylithaudio.so "$REPO"/natives/waylithaudio_stub.c
 gcc -shared -fPIC -O1 -o "$R"/libsteam_api.so      "$REPO"/natives/steam_stub.c
+cp "$R"/libsteam_api.so "$R"/libsteam_api64.so
 gcc -shared -fPIC -O1 -o "$R"/libstb.so            "$REPO"/natives/stb_shim.c -I/usr/include/stb
 
 # Deterministic mod list: Core + Odyssey (the unique-weapon defs live in Odyssey).
