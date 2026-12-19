@@ -64,12 +64,12 @@ jobs:
           done
           ls -l dlls
 
-      - name: Install real Waylith.Windowing dependency (0.0.47)
+      - name: Install real 0.0.47 game dependencies (CI-only)
         run: |
           set -euo pipefail
-          cp ci/deps/Waylith.Windowing.dll dlls/Waylith.Windowing.dll
-          echo '2be80d89b0ba0fc8667259826dcb205cf05c6f0ca5bc9769418cf9b28ba8c12d  dlls/Waylith.Windowing.dll' | sha256sum -c -
-          ls -l dlls/Waylith.Windowing.dll
+          sha256sum -c ci/deps/SHA256SUMS
+          cp ci/deps/*.dll dlls/
+          ls -l dlls/Waylith.Windowing.dll dlls/com.rlabrecque.steamworks.net.dll
 
       - uses: actions/setup-dotnet@v4
         with:

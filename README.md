@@ -96,7 +96,7 @@ Advanced startup files live in `/data/data/com.ports1de.waylith/files/game/` and
 ```text
 mod/                         mod source and project (built as WTIOUnifiedTouchFix.dll)
 ci/                          contract checks, headless harness, DLL fetch script, CI-only dependencies
-ci/deps/Waylith.Windowing.dll real 0.0.47 game assembly used only by the headless host
+ci/deps/                       real 0.0.47 game assemblies used only by the headless host
 .github/workflows/ci.yml      build + contract + logic + host assertions
 .github/workflows/headless.yml real managed host boots, including mod-load gate
 host/                         metadata/static assertions over the real game assemblies
@@ -203,7 +203,7 @@ Mods/WTIOUnifiedTouchFix/Assemblies/WTIOUnifiedTouchFix.dll
 ```text
 mod/                         模组源码与工程（编译为 WTIOUnifiedTouchFix.dll）
 ci/                          契约检查、无头宿主、DLL 下载与 CI 专用依赖
-ci/deps/Waylith.Windowing.dll 仅 headless 使用的真实 0.0.47 游戏程序集
+ci/deps/                      仅 headless 使用的真实 0.0.47 游戏程序集
 .github/workflows/ci.yml      构建 + 契约 + 逻辑 + 宿主断言
 .github/workflows/headless.yml 真实托管宿主启动（含模组加载门禁）
 host/                        针对真实游戏程序集的静态断言

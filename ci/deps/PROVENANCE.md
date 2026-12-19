@@ -1,16 +1,14 @@
 # CI-only dependency provenance
 
-`Waylith.Windowing.dll` is the real assembly from the installed game, not a generated stub.
+These files are real assemblies from the installed game, not generated stubs.
 
-| Field | Value |
-|---|---|
-| Source package | `com.ports1de.waylith` v0.0.47 (versionCode 47) |
-| Source archive | `/sdcard/Download/assets/local-game.zip` extracted from the installed APK |
-| ZIP entry | `Waylith.Windowing.dll` |
-| Entry size | 2,780,160 bytes |
-| ZIP CRC32 | `f5b5a6ff` |
-| SHA-256 | `2be80d89b0ba0fc8667259826dcb205cf05c6f0ca5bc9769418cf9b28ba8c12d` |
-| Collected | 2026-12-19 via the local NP Manager MCP |
+| File | ZIP entry | Size | ZIP CRC32 | SHA-256 |
+|---|---|---|---|---|
+| `Waylith.Windowing.dll` | `Waylith.Windowing.dll` | 2,780,160 | `f5b5a6ff` | `2be80d89b0ba0fc8667259826dcb205cf05c6f0ca5bc9769418cf9b28ba8c12d` |
+| `com.rlabrecque.steamworks.net.dll` | `com.rlabrecque.steamworks.net.dll` | 453,120 | not recorded | `885f49b14a5ee3e463f0a7eb671c30e534c2ddf9f0faac4d8d1ee9a862086795` |
 
-This file is used only by the headless CI harness. It is copied into the temporary `dlls/`
-directory during the workflow and is never included in the mod package.
+Source package: `com.ports1de.waylith` v0.0.47 (versionCode 47). Both entries were collected from
+`/sdcard/Download/assets/local-game.zip` on 2026-12-19 via the local NP Manager MCP.
+
+The files are copied into the temporary `dlls/` directory by the headless workflow. They are
+CI-only and never enter the mod package.
