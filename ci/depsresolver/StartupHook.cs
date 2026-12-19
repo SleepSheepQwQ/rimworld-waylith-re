@@ -30,6 +30,7 @@ namespace DepsResolver.Internal
             if (_installed) return;
             _installed = true;
             AssemblyLoadContext.Default.Resolving += Resolve;
+            Console.Error.WriteLine("[deps] resolver installed (base=" + AppContext.BaseDirectory + ")");
         }
 
         private static Assembly Resolve(AssemblyLoadContext context, AssemblyName name)
@@ -38,13 +39,17 @@ namespace DepsResolver.Internal
             if (Array.IndexOf(ShadowedNames, name.Name) < 0) return null;
 
             string path = Path.Combine(AppContext.BaseDirectory, name.Name + ".dll");
+            Console.Error.WriteLine("[deps] resolving " + name.FullName + " from " + path + " exists=" + File.Exists(path));
             if (!File.Exists(path)) return null;
             try
             {
-                return context.LoadFromAssemblyPath(path);
+                Assembly loaded = context.LoadFromAssemblyPath(path);
+                Console.Error.WriteLine("[deps] loaded " + loaded.FullName);
+                return loaded;
             }
-            catch
+            catch (Exception ex)
             {
+                Console.Error.WriteLine("[deps] failed " + name.FullName + ": " + ex.GetType().Name + ": " + ex.Message);
                 return null;
             }
         }
