@@ -49,7 +49,7 @@ The artifact name is `WTIOUnifiedTouchFix.zip`. The build stage rejects vanilla/
 ## CI gates
 
 - `build-mod`: builds the mod, runs the Harmony generic-prefix probe, stages and zips the mod, and runs reference/removal/switch assertions.
-- `contract-0047`: decompiles the actual `Ports1de.TouchSignal`, `PortUI.MobileTouchInput`, `PortUI.MobileSelectionController`, `Ports1de.TextEditMailbox`, `Ports1de.TextEditTarget`, `UnityEngine.InputSystem.InputSystem`, `RimWorldWaylith.WindowInputBridge`, and `Verse.TooltipHandler` types, plus the full `PortUI.dll` project to verify that `Ports1de.TouchGestureEngine` has no managed caller. It asserts the enum names, method signatures, and focus-reset call used by the mod.
+- `contract-0047`: decompiles the actual `Ports1de.TouchSignal`, `PortUI.MobileTouchInput`, `PortUI.MobileSelectionController`, `Ports1de.TextEditMailbox`, `Ports1de.TextEditTarget`, `UnityEngine.InputSystem.InputSystem`, `RimWorldWaylith.WindowInputBridge`, and `Verse.TooltipHandler` types, plus the full `PortUI.dll` project. It verifies that `Ports1de.TouchGestureEngine` has no managed caller, that `NativeTextBridge` drives `TextEditMailbox.TryTake/Begin/Complete`, and that `LegacyMobileControls` pumps `MobileTouchInput.Process`; it also asserts the enum names, method signatures, and focus-reset call used by the mod.
 - `unit-tests`: GUI.Button checkbox simulation, toggle logic, drag probe, and widget dedupe probe.
 - `host`: metadata/static assertions over the real game assemblies.
 - `build-devtools`: builds the separate developer-tools project.
@@ -82,7 +82,7 @@ Last full CI + headless pass on `main`:
 - Mod DLL: `WTIOUnifiedTouchFix.dll`, 76,800 bytes, SHA-256 `c5d6b2e5da5759b915b1043da7f28aeeaf04da6227188fd5d5a8b79787b2e046`.
 - Package from that CI run: `WTIOUnifiedTouchFix.zip`, 31,362 bytes, SHA-256 `cc2a43e974ec4f1a32379048e1e5204fc9f79141cf747d481fe58e077017a84b` (the DLL is deterministic for a fixed source revision; the ZIP hash includes build timestamps and is specific to this artifact).
 - Stock CoreCLR limitation: Harmony detours fail with `MonoMod.Core.Platforms.PlatformTriple.CreateCurrentSystem()` `NotImplementedException`; the headless gate accepts only that exact failure mode and still requires all 0.0.47 targets to resolve.
-- `contract-0047` artifact `TouchGestureEngine.callgraph.txt` records no managed references to the PortUI engine; the pointer patches are deliberately N/A on 0.0.47.
+- `contract-0047` artifacts record no managed references to the PortUI engine and confirm the live `NativeTextBridge -> TextEditMailbox` and `LegacyMobileControls -> MobileTouchInput.Process` call chains.
 - Android-only injection/prepatcher layer: replaced by `ci/headlessshim/` no-op shims for the headless run; this layer is not validated by CI.
 
 ## Final acceptance still required
