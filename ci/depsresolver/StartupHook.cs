@@ -23,6 +23,9 @@ namespace DepsResolver.Internal
             "System.Text.Encodings.Web"
         };
 
+        private static readonly ShadowDependencyContext ShadowContext =
+            new ShadowDependencyContext();
+
         private static bool _installed;
 
         public static void Install()
@@ -38,19 +41,41 @@ namespace DepsResolver.Internal
             if (name == null || string.IsNullOrEmpty(name.Name)) return null;
             if (Array.IndexOf(ShadowedNames, name.Name) < 0) return null;
 
-            string path = Path.Combine(AppContext.BaseDirectory, name.Name + ".dll");
-            Console.Error.WriteLine("[deps] resolving " + name.FullName + " from " + path + " exists=" + File.Exists(path));
-            if (!File.Exists(path)) return null;
             try
             {
-                Assembly loaded = context.LoadFromAssemblyPath(path);
-                Console.Error.WriteLine("[deps] loaded " + loaded.FullName);
+                Assembly loaded = ShadowContext.LoadFromAssemblyName(name);
+                Console.Error.WriteLine("[deps] loaded " + loaded.FullName + " in " + loaded.LoadContext.Name);
                 return loaded;
             }
             catch (Exception ex)
             {
                 Console.Error.WriteLine("[deps] failed " + name.FullName + ": " + ex.GetType().Name + ": " + ex.Message);
                 return null;
+            }
+        }
+
+        private sealed class ShadowDependencyContext : AssemblyLoadContext
+        {
+            private static readonly string[] Names =
+            {
+                "System.Text.Json",
+                "System.Diagnostics.DiagnosticSource",
+                "System.IO.Pipelines",
+                "System.Text.Encodings.Web"
+            };
+
+            public ShadowDependencyContext() : base("headless-11.0-shadow", isCollectible: false)
+            {
+            }
+
+            protected override Assembly Load(AssemblyName name)
+            {
+                if (name == null || string.IsNullOrEmpty(name.Name)) return null;
+                if (Array.IndexOf(Names, name.Name) < 0) return null;
+
+                string path = Path.Combine(AppContext.BaseDirectory, name.Name + ".dll");
+                if (!File.Exists(path)) return null;
+                return LoadFromAssemblyPath(path);
             }
         }
     }
