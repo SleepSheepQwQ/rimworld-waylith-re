@@ -1,8 +1,9 @@
 # headless — the game's managed host on a plain Linux runner
 
 `.github/workflows/headless.yml` starts the real port (`RimWorld.dll` → `RimWorldWaylith.Program.Main`)
-with `-Headless` on `ubuntu-latest`, x64, .NET 10, no GPU, no window, no device. Nothing in `dlls/`
-or `game/` is modified; the host is executed as shipped.
+with `-Headless` on `ubuntu-latest`, x64, .NET 10, no GPU, no window, no device. The workflow
+builds a temporary `run/` from the shipped closure plus documented CI-only dependencies in
+`ci/deps/` and headless-only shims; repository source and game data are not modified.
 
 ## Why the process is started from an apphost, not `dotnet RimWorld.dll`
 

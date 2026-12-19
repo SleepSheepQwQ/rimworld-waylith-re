@@ -10,9 +10,9 @@ No vanilla DLL is recompiled, patched on disk, or shipped. The mod installs Harm
 
 ### Status
 
-- Current branch: `port/0.0.47-touchlayer`; version `1.26.0`.
+- Target line: Waylith 0.0.47; version `1.26.0`.
 - The always-on `ci` workflow builds the mod, runs pure-logic and host-assertion checks, and runs `contract-0047` against the real 0.0.47 DLLs.
-- The `headless` workflow boots the real managed host with the mod enabled and checks the mod's startup log. It does not simulate touch gestures.
+- The `headless` workflow boots the real managed host with the mod enabled and checks mod loading and target resolution. Stock CoreCLR does not support MonoMod detours, so actual Harmony patch execution still needs a device.
 - Real-device interaction testing is the final acceptance gate before a release. Do not treat the headless host as a device result.
 
 ### Package
@@ -117,9 +117,9 @@ MIT. See [LICENSE](LICENSE). Redistribution and derivative works are allowed pro
 
 ### 状态
 
-- 当前分支：`port/0.0.47-touchlayer`；版本 `1.26.0`。
+- 当前目标线：Waylith 0.0.47；版本 `1.26.0`。
 - 常驻 `ci` 工作流负责构建、纯逻辑探针、宿主静态断言，以及 `contract-0047` 对真实 0.0.47 DLL 的类型和签名契约检查。
-- `headless` 工作流会在真实托管游戏宿主中加载本模组，检查启动日志；它不模拟触控手势。
+- `headless` 工作流会在真实托管游戏宿主中加载本模组，检查模组加载与目标解析。stock CoreCLR 不支持 MonoMod detour，实际 Harmony 补丁执行仍需要真机验证。
 - 发布前仍必须在真实 Android 设备上完成交互矩阵验证，不能把无头宿主结果当作设备结果。
 
 ### 安装信息
@@ -224,9 +224,9 @@ MIT，见 [LICENSE](LICENSE)。允许再分发和修改，但必须保留版权�
 
 ### Статус
 
-- Текущая ветка: `port/0.0.47-touchlayer`; версия `1.26.0`.
+- Целевая линия: Waylith 0.0.47; версия `1.26.0`.
 - Постоянный workflow `ci` собирает мод, запускает логические проверки, статические проверки хоста и `contract-0047` по реальным DLL 0.0.47.
-- Workflow `headless` загружает мод в реальном управляемом хосте и проверяет журнал запуска; он не имитирует сенсорные жесты.
+- Workflow `headless` загружает мод в реальном управляемом хосте и проверяет загрузку мода и разрешение целей. На штатном CoreCLR нет MonoMod detour, поэтому выполнение Harmony-патчей всё ещё требует устройства.
 - Перед релизом обязательно тестирование на реальном Android-устройстве: результаты headless не доказывают поведение на устройстве.
 
 ### Пакет и установка
@@ -272,8 +272,8 @@ Mods/WTIOUnifiedTouchFix/Assemblies/WTIOUnifiedTouchFix.dll
 ### Проверка и ограничения
 
 - `ci` проверяет сборку, Harmony-пробы, логические тесты, статические утверждения и реальные контракты `PortUI`/`RimWorld`/`UnityStubs`/`Assembly-CSharp` для 0.0.47.
-- `headless` использует реальный `Waylith.Windowing.dll` из `ci/deps/` (только для CI), загружает мод и проверяет стартовые маркеры и `failed=0`.
-- Перед релизом нужна проверка на Android-устройстве: базовый запуск, только мод, диагностика, комбинация и продакшн-набор модов; проверить фокус, жесты, подсказки, выбор, флажки, IME, отсутствие нативных падений и ANR.
+- `headless` использует реальные сборки 0.0.47 из `ci/deps/` (только для CI), загружает мод и проверяет стартовые маркеры, `TouchSignal` и разрешение целей; на штатном CoreCLR ошибки Harmony detour классифицируются как известное ограничение. Для Android-only слоя `WaylithClr` используются документированные no-op shims из `ci/headlessshim/`, поэтому этот слой не проверяется headless.
+- Перед релизом нужна проверка на Android-устройстве: базовый запуск, только мод, диагностика, комбинация и продакшн-набор модов; проверить фокус, жесты, подсказки, выбор, флажки, IME, отсутствие нативных падений и ANR. Реальное выполнение Harmony-патчей и Android-инъекций остаётся обязательным device gate.
 - Измерения, классическое сенсорное управление и жесты тремя и более пальцами покрыты не полностью. Ограничение одного слота нативного указателя сохраняется.
 
 ### Лицензия

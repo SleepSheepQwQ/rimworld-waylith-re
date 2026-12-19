@@ -71,6 +71,18 @@ The headless run uses no-op shims for the Android-only `Waylith.Injection` / `Ri
 
 A headless pass proves managed-host startup, assembly loading, target resolution, and the 0.0.47 reflection contracts. Actual Harmony detour execution is not available on stock CoreCLR and remains a device gate. It does **not** prove Android touch gestures, native Vulkan/VMA behavior, focus loss, or device UI behavior.
 
+## Current verification snapshot
+
+Last full CI + headless pass before the final documentation merge:
+
+- Source commit: `16a9de042beecf1279078a6eb084c616d08ac269`.
+- `ci` run: `50476749653` — success (`build-mod`, `contract-0047`, `unit-tests`, `host`, `build-devtools`).
+- `headless` run: `50476749614` — success (mod boot gate, vanilla boot, real map scenario, icon and color verification).
+- Mod DLL: `WTIOUnifiedTouchFix.dll`, 76,800 bytes, SHA-256 `d1a40ca69d091d8ddf3aa7684305d4ece6728762de6799f0325cc84861bd82ff`.
+- Package from that CI run: `WTIOUnifiedTouchFix.zip`, 31,137 bytes, SHA-256 `19d1912c7cb49765eb6aee727b310fb6554031fad42796adc0329b70ca00c44e`.
+- Stock CoreCLR limitation: Harmony detours fail with `MonoMod.Core.Platforms.PlatformTriple.CreateCurrentSystem()` `NotImplementedException`; the headless gate accepts only that exact failure mode and still requires all 0.0.47 targets to resolve.
+- Android-only injection/prepatcher layer: replaced by `ci/headlessshim/` no-op shims for the headless run; this layer is not validated by CI.
+
 ## Final acceptance still required
 
 Before marking a release ready, run on a real Android device and record:
