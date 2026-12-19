@@ -78,7 +78,11 @@ jobs:
       - name: Restore Microsoft.Extensions 11.0.0 closure
         run: |
           set -euo pipefail
-          rm -f dlls/Microsoft.Extensions.*.dll dlls/System.Diagnostics.DiagnosticSource.dll                 dlls/System.IO.Pipelines.dll dlls/System.Text.Encodings.Web.dll dlls/System.Text.Json.dll
+          rm -f dlls/Microsoft.Extensions.*.dll \
+                dlls/System.Diagnostics.DiagnosticSource.dll \
+                dlls/System.IO.Pipelines.dll \
+                dlls/System.Text.Encodings.Web.dll \
+                dlls/System.Text.Json.dll
           rm -rf /tmp/mleproj
           mkdir -p /tmp/mleproj
           printf '%s\n' \
@@ -112,18 +116,27 @@ jobs:
             system.text.json
           )
           for pkg in "${packages[@]}"; do
-            src="$NUGET_ROOT/$pkg/11.0.0/lib/net10.0"
-            [ -d "$src" ] || { echo "ERROR: missing $src" >&2; exit 1; }
-            for f in "$src"/*.dll; do
-              cp "$f" dlls/
+            src=""
+            for tfm in net10.0 netstandard2.0; do
+              candidate="$NUGET_ROOT/$pkg/11.0.0/lib/$tfm"
+              if [ -d "$candidate" ]; then
+                src="$candidate"
+                break
+              fi
             done
+            [ -n "$src" ] || { echo "ERROR: no net10.0/netstandard2.0 asset for $pkg" >&2; exit 1; }
+            cp "$src"/*.dll dlls/
           done
 
           test -s dlls/Microsoft.Extensions.Logging.Console.dll
           test -s dlls/Microsoft.Extensions.ObjectPool.dll
           test -s dlls/System.Diagnostics.DiagnosticSource.dll
           test -s dlls/System.Text.Json.dll
-          ls -l dlls/Microsoft.Extensions.*.dll dlls/System.Diagnostics.DiagnosticSource.dll                 dlls/System.IO.Pipelines.dll dlls/System.Text.Encodings.Web.dll dlls/System.Text.Json.dll
+          ls -l dlls/Microsoft.Extensions.*.dll \
+                dlls/System.Diagnostics.DiagnosticSource.dll \
+                dlls/System.IO.Pipelines.dll \
+                dlls/System.Text.Encodings.Web.dll \
+                dlls/System.Text.Json.dll
 
       - name: Toolchain
         run: |
