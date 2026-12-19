@@ -55,10 +55,9 @@ jobs:
                    Brutal.Core.Collections.dll Brutal.Core.Common.dll Brutal.Core.Logging.dll \
                    Brutal.Core.Numerics.dll Brutal.Core.Strings.dll Brutal.Core.Memory.dll \
                    Brutal.Stb.dll Brutal.Vulkan.dll Brutal.Vulkan.Abstractions.dll \
-                   Brutal.Vulkan.Vma.dll Brutal.Texture.dll Brutal.Slang.dll \
-                   Waylith.Windowing.dll; do
+                   Brutal.Vulkan.Vma.dll Brutal.Texture.dll Brutal.Slang.dll; do
             if [ ! -s "dlls/$f" ]; then
-              curl -sSL -o "dlls/$f" \
+              curl -fsSL --retry 3 --retry-delay 2 -o "dlls/$f" \
                 "https://github.com/$DLLS_REPO/releases/download/$TAG/$f"
             fi
           done
@@ -75,6 +74,13 @@ jobs:
             done
           fi
           ls -l dlls/Microsoft.Extensions.Logging.Console.dll
+
+      - name: Install real Waylith.Windowing dependency (0.0.47)
+        run: |
+          set -euo pipefail
+          cp ci/deps/Waylith.Windowing.dll dlls/Waylith.Windowing.dll
+          echo '2be80d89b0ba0fc8667259826dcb205cf05c6f0ca5bc9769418cf9b28ba8c12d  dlls/Waylith.Windowing.dll' | sha256sum -c -
+          ls -l dlls/Waylith.Windowing.dll
 
       - uses: actions/setup-dotnet@v4
         with:
