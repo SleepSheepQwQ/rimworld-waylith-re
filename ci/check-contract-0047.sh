@@ -69,6 +69,16 @@ for dll in "$dlls"/*.dll "$root"/ci/deps/*.dll; do
     fi
     printf '%s\n' 'PortUI.TouchGestureEngine: no managed references in PortUI.dll; pointer patches are N/A on 0.0.47' >> "$out/TouchGestureEngine.callgraph.txt"
     echo '[contract] PortUI.TouchGestureEngine has no managed caller'
+    bridge_file="$project_dir/PortUI/NativeTextBridge.cs"
+    [ -s "$bridge_file" ] || fail "PortUI.NativeTextBridge source missing"
+    require 'mailbox.TryTake(' "$bridge_file"
+    require 'mailbox.Begin(' "$bridge_file"
+    require 'mailbox.Complete(' "$bridge_file"
+    echo '[contract] NativeTextBridge drives TextEditMailbox'
+    controls_file="$project_dir/PortUI/LegacyMobileControls.cs"
+    [ -s "$controls_file" ] || fail "PortUI.LegacyMobileControls source missing"
+    require 'MobileTouchInput.Process(' "$controls_file"
+    echo '[contract] LegacyMobileControls drives MobileTouchInput.Process'
   fi
   while IFS= read -r source; do
     rel=${source#"$project_dir"/}
