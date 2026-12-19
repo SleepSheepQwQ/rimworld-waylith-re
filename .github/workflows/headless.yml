@@ -63,18 +63,6 @@ jobs:
             fi
           done
           ls -l dlls
-          # 0.0.47's Brutal.Logging / Program.Main depends on the Microsoft.Extensions.*
-          # 11.0.0.0 closure. Always replace cached copies so a 10.0.0 closure cannot survive.
-          rm -f dlls/Microsoft.Extensions.*.dll
-          mkdir -p /tmp/mleproj
-          printf '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework></PropertyGroup><ItemGroup><PackageReference Include="Microsoft.Extensions.Logging.Console" Version="11.0.0" /></ItemGroup></Project>' > /tmp/mleproj/mleproj.csproj
-          dotnet restore /tmp/mleproj/mleproj.csproj >/dev/null 2>&1
-          for f in $(find /home/runner/.nuget/packages/microsoft.extensions.* -path '*/11.0.0/lib/net10.0/*.dll' 2>/dev/null); do
-            cp "$f" dlls/
-          done
-          test -s dlls/Microsoft.Extensions.Logging.Console.dll
-          test -s dlls/Microsoft.Extensions.ObjectPool.dll
-          ls -l dlls/Microsoft.Extensions.*.dll
 
       - name: Install real Waylith.Windowing dependency (0.0.47)
         run: |
@@ -86,6 +74,35 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
+
+      - name: Build Microsoft.Extensions 11.0.0 closure
+        run: |
+          set -euo pipefail
+          rm -f dlls/Microsoft.Extensions.*.dll dlls/System.Text.Json.dll dlls/System.Text.Encodings.Web.dll
+          rm -rf /tmp/mleproj
+          mkdir -p /tmp/mleproj
+          printf '%s\n' 'System.Console.WriteLine("deps");' > /tmp/mleproj/Program.cs
+          printf '%s\n' \
+            '<Project Sdk="Microsoft.NET.Sdk">' \
+            '  <PropertyGroup>' \
+            '    <OutputType>Exe</OutputType>' \
+            '    <TargetFramework>net10.0</TargetFramework>' \
+            '    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>' \
+            '  </PropertyGroup>' \
+            '  <ItemGroup>' \
+            '    <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="11.0.0" />' \
+            '    <PackageReference Include="Microsoft.Extensions.ObjectPool" Version="11.0.0" />' \
+            '  </ItemGroup>' \
+            '</Project>' > /tmp/mleproj/mleproj.csproj
+          dotnet build /tmp/mleproj/mleproj.csproj -c Release -v minimal
+          for f in /tmp/mleproj/bin/Release/net10.0/*.dll; do
+            [ "$(basename "$f")" = "mleproj.dll" ] && continue
+            cp "$f" dlls/
+          done
+          test -s dlls/Microsoft.Extensions.Logging.Console.dll
+          test -s dlls/Microsoft.Extensions.ObjectPool.dll
+          test -s dlls/System.Text.Json.dll
+          ls -l dlls/Microsoft.Extensions.*.dll dlls/System.Text.Json.dll
 
       - name: Toolchain
         run: |
@@ -188,6 +205,7 @@ jobs:
         if: always()
         run: |
           set -euo pipefail
+          mkdir -p out
           python3 ci/report.py out/boot.log out/scenario.log out/summary.md | tee out/report.txt
           cat out/summary.md >> "$GITHUB_STEP_SUMMARY"
 
