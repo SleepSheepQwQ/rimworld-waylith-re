@@ -23,6 +23,7 @@ The source namespace remains `AgentTouchFix` internally, and the `agenttouchfix.
 - The legacy `RwHost` engine resolves `TouchGestureEngine.State` by name, so no numeric state constants are hard-coded.
 - The `SecondUp` recovery patches are installed only when a live legacy engine is reachable. On 0.0.47 the `PortUI` copy has no managed caller, so it is not patched and settings/logs report pointer recovery as `N/A`.
 - `MobileTouchInput.Enqueue` signals drive tooltip/cursor state: `Cursor` begins a touch, drag/pan/scroll/tool movement marks it non-stationary, final signals release, and only a stationary 500 ms hold allows a tooltip.
+- Precise selection filters only real selection taps. Developer-tool snapping and building double-tap enter an unfiltered candidate query, so PortUI's radius proposals remain available before their own footprint/16 dp rules are applied.
 - The tooltip and cursor-parking path uses `UnityEngine.InputSystem.InputSystem.QueueMouseMove(Vector2)` on 0.0.47, with a legacy `RwHost.Native.glfwAndroidPushCursorPos` fallback for older builds.
 - `RwHost.MainActivity` mouse/key lifecycle patches are installed only when `RwHost` is present. The settings UI shows those legacy switches as `N/A` on 0.0.47 because `WindowInputBridge.OnFocusChanged` calls `InputSystem.ResetAllInput()` upstream.
 - No texture/memory governor or icon/glyph patches are installed. The CI guard rejects those strings from the produced mod DLL.
@@ -76,11 +77,11 @@ A headless pass proves managed-host startup, assembly loading, target resolution
 
 Last full CI + headless pass on `main`:
 
-- Source commit: `ba776c54d6f25b49a35cfd6dbe044770bde3b614`.
-- `ci` run: `50479784622` — success (`build-mod`, `contract-0047`, `unit-tests`, `host`, `build-devtools`).
-- `headless` run: `50479784618` — success (mod boot gate with explicit pointer-recovery `N/A`, vanilla boot, real map scenario, icon and color verification).
-- Mod DLL: `WTIOUnifiedTouchFix.dll`, 76,800 bytes, SHA-256 `c5d6b2e5da5759b915b1043da7f28aeeaf04da6227188fd5d5a8b79787b2e046`.
-- Package from that CI run: `WTIOUnifiedTouchFix.zip`, 31,362 bytes, SHA-256 `cc2a43e974ec4f1a32379048e1e5204fc9f79141cf747d481fe58e077017a84b` (the DLL is deterministic for a fixed source revision; the ZIP hash includes build timestamps and is specific to this artifact).
+- Source commit: `759d5ca9930dc7696023e864adebe5dc1107f3d7`.
+- `ci` run: `50481090408` — success (`build-mod`, `contract-0047`, `unit-tests`, `host`, `build-devtools`).
+- `headless` run: `50481090520` — success (mod boot gate with explicit pointer-recovery `N/A`, vanilla boot, real map scenario, icon and color verification).
+- Mod DLL: `WTIOUnifiedTouchFix.dll`, 77,312 bytes, SHA-256 `bdedbe641f6160b0bbe026d34f5f51f99155c37880702564075d7e5a76a388c7`.
+- Package from that CI run: `WTIOUnifiedTouchFix.zip`, 31,460 bytes, SHA-256 `e082731dd8343a4990085cafab87cd336e4d9a28f96edae93a4266d2ad917afe` (the DLL is deterministic for a fixed source revision; the ZIP hash includes build timestamps and is specific to this artifact).
 - Stock CoreCLR limitation: Harmony detours fail with `MonoMod.Core.Platforms.PlatformTriple.CreateCurrentSystem()` `NotImplementedException`; the headless gate accepts only that exact failure mode and still requires all 0.0.47 targets to resolve.
 - `contract-0047` artifacts record no managed references to the PortUI engine and confirm the live `NativeTextBridge -> TextEditMailbox` and `LegacyMobileControls -> MobileTouchInput.Process` call chains.
 - Android-only injection/prepatcher layer: replaced by `ci/headlessshim/` no-op shims for the headless run; this layer is not validated by CI.
