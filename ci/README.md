@@ -52,6 +52,8 @@ enough for `Widgets.GetIconFor`.
 
 Before the icon scenario, `headless.yml` builds `mod/AgentTouchFix.csproj`, installs the staged mod under `run/Mods/sleepsheep.waylith.wtio`, adds that package ID to the deterministic `ModsConfig.xml`, and runs a short `-QuitAfterBoot -Verbose` boot.
 
+Because the Android runtime injects `WaylithClr.*` into `System.Runtime`, the headless run replaces the real `Waylith.Injection.dll` and `RimWorldWaylith.PrepatcherCompat.dll` with minimal no-op shims from `ci/headlessshim/` inside `run/`. This is a documented boundary: the gate validates mod loading and the rest of the managed host, not the Android injection/prepatcher layer.
+
 The gate requires the real host to reach `initialize finished` with `exit_code=0`, and reads `/data/data/com.ports1de.waylith/files/game/agenttouchfix.log` to require:
 
 - `Ports1de.TouchSignal resolved (17 members)`

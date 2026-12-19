@@ -82,7 +82,7 @@ Advanced startup files live in `/data/data/com.ports1de.waylith/files/game/` and
 
 - **`ci` (always on):** builds the mod, runs the Harmony generic-prefix probe, runs the GUI-button/toggle logic probes, runs host static assertions, and runs `contract-0047` which decompiles the 0.0.47 `PortUI.dll`, `RimWorld.dll`, `UnityStubs.dll`, and `Assembly-CSharp.dll` types and asserts the exact enum and method contracts used by the mod.
 - **`headless`:** assembles the real managed game host on Linux, uses the real `Waylith.Windowing.dll` committed at `ci/deps/Waylith.Windowing.dll` (CI-only), boots with `WTIO Unified Touch Fix` active, and checks the startup log for `TouchSignal` resolution, live gesture-state values, the InputSystem cursor backend, and `patch summary: ... failed=0`.
-- **Still required before a release:** real Android device runs with base game, fix-only, diagnostic-only, fix+diagnostic, and a production mod set; verify cold start, focus loss, two-finger gestures, tooltips, selection, checkboxes, IME, and native crash/ANR behavior. The headless host does not prove those interactions.
+- **Still required before a release:** real Android device runs with base game, fix-only, diagnostic-only, fix+diagnostic, and a production mod set; the headless harness uses no-op shims for the Android-only `WaylithClr` injection/prepatcher layer, so that layer is not covered there; verify cold start, focus loss, two-finger gestures, tooltips, selection, checkboxes, IME, and native crash/ANR behavior. The headless host does not prove those interactions.
 
 ### Limits
 
@@ -189,7 +189,7 @@ Mods/WTIOUnifiedTouchFix/Assemblies/WTIOUnifiedTouchFix.dll
 
 - **`ci`：** 构建模组、运行 Harmony 通用前缀探针、GUI 复选框/拖动逻辑测试、宿主静态断言，并运行 `contract-0047`：反编译真实 0.0.47 的 `PortUI.dll`、`RimWorld.dll`、`UnityStubs.dll` 和 `Assembly-CSharp.dll`，校验模组依赖的枚举与签名。
 - **`headless`：** 在 Linux 上组装真实托管宿主，使用仓库 `ci/deps/Waylith.Windowing.dll` 中的真实 0.0.47 游戏程序集（仅 CI 使用），在启用 `WTIO Unified Touch Fix` 的情况下启动，并检查 `TouchSignal` 解析、手势状态枚举值、InputSystem 光标后端以及 `patch summary: ... failed=0`。
-- **发布前仍需完成：** 在真实 Android 设备上分别运行基础游戏、仅修复模组、仅诊断、修复+诊断以及正式模组组合；验证冷启动、失焦、双指手势、提示框、选择、复选框、IME 以及原生崩溃/ANR。无头宿主不能证明这些交互。
+- **发布前仍需完成：** 在真实 Android 设备上分别运行基础游戏、仅修复模组、仅诊断、修复+诊断以及正式模组组合；headless 对 Android 专属的 `WaylithClr` 注入/预补丁层使用了 no-op shim，因此该层不在 headless 覆盖范围内；验证冷启动、失焦、双指手势、提示框、选择、复选框、IME 以及原生崩溃/ANR。无头宿主不能证明这些交互。
 
 ### 边界
 

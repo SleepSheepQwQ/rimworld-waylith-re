@@ -67,6 +67,8 @@ The workflow:
 
 For the .NET 10 runner, the CI-only `ci/depsresolver` startup hook redirects the four 11.0.0 framework-shadowed assemblies (`System.Text.Json`, `DiagnosticSource`, `IO.Pipelines`, `Text.Encodings.Web`) to the copies in the run directory, matching the game's app-local loading behavior.
 
+The headless run uses no-op shims for the Android-only `Waylith.Injection` / `RimWorldWaylith.PrepatcherCompat` layer because `WaylithClr.*` is injected into the Android `System.Runtime` and does not exist in stock .NET 10. That layer must be validated on a real device.
+
 A headless pass proves managed-host startup, assembly loading, reflection resolution, and Harmony patch installation inside the runner. It does **not** prove Android touch gestures, native Vulkan/VMA behavior, focus loss, or device UI behavior.
 
 ## Final acceptance still required

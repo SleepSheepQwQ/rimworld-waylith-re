@@ -159,16 +159,22 @@ jobs:
           set -euo pipefail
           dotnet build ci/apphost/RimWorld.csproj -c Release -v minimal
           dotnet build ci/depsresolver/DepsResolver.csproj -c Release -v minimal
+          dotnet build ci/headlessshim/PrepatcherCompat/PrepatcherCompat.csproj -c Release -v minimal
+          dotnet build ci/headlessshim/WaylithInjection/WaylithInjection.csproj -c Release -v minimal
           dotnet build ci/scenario/Scenario.csproj -c Release -v minimal
           dotnet build mod/AgentTouchFix.csproj -c Release -v minimal
 
-      - name: Assemble the game directory
+      - name: Assemble the game directory (headless injection shims)
         run: |
           set -euo pipefail
           mkdir -p out
           bash ci/assemble.sh "$PWD/run" | tee out/assemble.log
           cp ci/depsresolver/bin/Release/net10.0/DepsResolver.dll "$PWD/run/DepsResolver.dll"
+          cp ci/headlessshim/PrepatcherCompat/bin/Release/net10.0/RimWorldWaylith.PrepatcherCompat.dll "$PWD/run/"
+          cp ci/headlessshim/WaylithInjection/bin/Release/net10.0/Waylith.Injection.dll "$PWD/run/"
           test -s "$PWD/run/DepsResolver.dll"
+          test -s "$PWD/run/RimWorldWaylith.PrepatcherCompat.dll"
+          test -s "$PWD/run/Waylith.Injection.dll"
 
       - name: 1) boot with WTIO Unified Touch Fix active
         run: |

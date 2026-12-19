@@ -38,7 +38,10 @@ decompile RimWorldWaylith.WindowInputBridge RimWorld.dll WindowInputBridge.cs
 decompile Verse.TooltipHandler Assembly-CSharp.dll TooltipHandler.cs
 decompile RimWorldWaylith.Bootstrap RimWorld.dll Bootstrap.cs
 decompile UnityStubs.ModLoadingHooks UnityStubs.dll ModLoadingHooks.cs
-rg -n 'PrepatcherCompat|ProcessModAssemblies|ApplyPendingAtFrameBoundary' "$out/Bootstrap.cs" || true
+require 'PrepatcherCompat.Install();' "$out/Bootstrap.cs"
+require 'new Action(Injection.ApplyPendingAtFrameBoundary)' "$out/Bootstrap.cs"
+require 'ModLoadingHooks.AfterAssembliesLoaded = PrepatcherCompat.ProcessModAssemblies;' "$out/Bootstrap.cs"
+require 'public static Action<IReadOnlyList<Assembly>> AfterAssembliesLoaded;' "$out/ModLoadingHooks.cs"
 
 signal_block=$(sed -n '/internal enum TouchSignal/,/^}/p' "$out/TouchSignal.cs")
 [ -n "$signal_block" ] || fail "TouchSignal enum block not found"
