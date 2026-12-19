@@ -73,13 +73,13 @@ A headless pass proves managed-host startup, assembly loading, target resolution
 
 ## Current verification snapshot
 
-Last full CI + headless pass before the final documentation merge:
+Last full CI + headless pass on `main`:
 
-- Source commit: `16a9de042beecf1279078a6eb084c616d08ac269`.
-- `ci` run: `50476749653` — success (`build-mod`, `contract-0047`, `unit-tests`, `host`, `build-devtools`).
-- `headless` run: `50476749614` — success (mod boot gate, vanilla boot, real map scenario, icon and color verification).
+- Source commit: `913fada8f7261fed4572ea647f39604dfe31933b`.
+- `ci` run: `50477312431` — success (`build-mod`, `contract-0047`, `unit-tests`, `host`, `build-devtools`).
+- `headless` run: `50477312459` — success (mod boot gate, vanilla boot, real map scenario, icon and color verification).
 - Mod DLL: `WTIOUnifiedTouchFix.dll`, 76,800 bytes, SHA-256 `d1a40ca69d091d8ddf3aa7684305d4ece6728762de6799f0325cc84861bd82ff`.
-- Package from that CI run: `WTIOUnifiedTouchFix.zip`, 31,137 bytes, SHA-256 `19d1912c7cb49765eb6aee727b310fb6554031fad42796adc0329b70ca00c44e`.
+- Package from that CI run: `WTIOUnifiedTouchFix.zip`, 31,137 bytes, SHA-256 `bc2697462d2c019691ec76f11f59a479abf8d92a6ea75a26249ec9f3d5797c6a` (the DLL hash is stable across runs; the ZIP hash includes build timestamps and is specific to this artifact).
 - Stock CoreCLR limitation: Harmony detours fail with `MonoMod.Core.Platforms.PlatformTriple.CreateCurrentSystem()` `NotImplementedException`; the headless gate accepts only that exact failure mode and still requires all 0.0.47 targets to resolve.
 - Android-only injection/prepatcher layer: replaced by `ci/headlessshim/` no-op shims for the headless run; this layer is not validated by CI.
 
