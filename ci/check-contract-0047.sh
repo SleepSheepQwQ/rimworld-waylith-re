@@ -40,18 +40,28 @@ decompile Verse.TooltipHandler Assembly-CSharp.dll TooltipHandler.cs
 decompile RimWorldWaylith.Bootstrap RimWorld.dll Bootstrap.cs
 decompile UnityStubs.ModLoadingHooks UnityStubs.dll ModLoadingHooks.cs
 
-# Preserve the real caller of TouchGestureEngine so release/parking decisions are
-# tied to the actual input chain, not inferred from method names alone.
-project_dir=$(mktemp -d)
-trap 'rm -rf "$project_dir"' EXIT
-"$tool" -p -o "$project_dir" "$dlls/PortUI.dll" > "$out/PortUI.project.log"
+# Preserve the real callers of TouchGestureEngine so release/parking decisions are
+# tied to the actual input chain, not inferred from method names alone. Large
+# Assembly-CSharp is recorded as an assembly hit only; the touch UI lives in the
+# smaller port assemblies and is decompiled in full here.
 mkdir -p "$out/PortUI-references"
-while IFS= read -r source; do
-  rel=${source#"$project_dir"/}
-  dest="$out/PortUI-references/$(printf '%s' "$rel" | tr '/\\' '__')"
-  cp "$source" "$dest"
-done < <(grep -RIl -E 'TouchGestureEngine|TouchSignal\.Cursor' "$project_dir")
-[ -n "$(ls -A "$out/PortUI-references")" ] || fail "no PortUI callers of TouchGestureEngine found"
+: > "$out/TouchGestureEngine.assemblies.txt"
+for dll in "$dlls"/*.dll; do
+  LC_ALL=C grep -aqF 'TouchGestureEngine' "$dll" || continue
+  name=$(basename "$dll")
+  printf '%s\n' "$name" >> "$out/TouchGestureEngine.assemblies.txt"
+  [ "$name" != 'Assembly-CSharp.dll' ] || continue
+  project_dir=$(mktemp -d)
+  "$tool" -p -o "$project_dir" "$dll" > "$out/${name}.project.log"
+  while IFS= read -r source; do
+    rel=${source#"$project_dir"/}
+    dest="$out/PortUI-references/${name}__$(printf '%s' "$rel" | tr '/\\' '__')"
+    cp "$source" "$dest"
+  done < <(grep -RIl -E 'TouchGestureEngine|TouchSignal\.Cursor' "$project_dir")
+  rm -rf "$project_dir"
+done
+cat "$out/TouchGestureEngine.assemblies.txt"
+[ -n "$(ls -A "$out/PortUI-references")" ] || fail "no touch gesture callers found"
 
 require 'PrepatcherCompat.Install();' "$out/Bootstrap.cs"
 require 'new Action(Injection.ApplyPendingAtFrameBoundary)' "$out/Bootstrap.cs"
