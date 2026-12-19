@@ -76,12 +76,13 @@ A headless pass proves managed-host startup, assembly loading, target resolution
 
 Last full CI + headless pass on `main`:
 
-- Source commit: `913fada8f7261fed4572ea647f39604dfe31933b`.
-- `ci` run: `50477312431` — success (`build-mod`, `contract-0047`, `unit-tests`, `host`, `build-devtools`).
-- `headless` run: `50477312459` — success (mod boot gate, vanilla boot, real map scenario, icon and color verification).
-- Mod DLL: `WTIOUnifiedTouchFix.dll`, 76,800 bytes, SHA-256 `d1a40ca69d091d8ddf3aa7684305d4ece6728762de6799f0325cc84861bd82ff`.
-- Package from that CI run: `WTIOUnifiedTouchFix.zip`, 31,137 bytes, SHA-256 `bc2697462d2c019691ec76f11f59a479abf8d92a6ea75a26249ec9f3d5797c6a` (the DLL hash is stable across runs; the ZIP hash includes build timestamps and is specific to this artifact).
+- Source commit: `ba776c54d6f25b49a35cfd6dbe044770bde3b614`.
+- `ci` run: `50479784622` — success (`build-mod`, `contract-0047`, `unit-tests`, `host`, `build-devtools`).
+- `headless` run: `50479784618` — success (mod boot gate with explicit pointer-recovery `N/A`, vanilla boot, real map scenario, icon and color verification).
+- Mod DLL: `WTIOUnifiedTouchFix.dll`, 76,800 bytes, SHA-256 `c5d6b2e5da5759b915b1043da7f28aeeaf04da6227188fd5d5a8b79787b2e046`.
+- Package from that CI run: `WTIOUnifiedTouchFix.zip`, 31,362 bytes, SHA-256 `cc2a43e974ec4f1a32379048e1e5204fc9f79141cf747d481fe58e077017a84b` (the DLL is deterministic for a fixed source revision; the ZIP hash includes build timestamps and is specific to this artifact).
 - Stock CoreCLR limitation: Harmony detours fail with `MonoMod.Core.Platforms.PlatformTriple.CreateCurrentSystem()` `NotImplementedException`; the headless gate accepts only that exact failure mode and still requires all 0.0.47 targets to resolve.
+- `contract-0047` artifact `TouchGestureEngine.callgraph.txt` records no managed references to the PortUI engine; the pointer patches are deliberately N/A on 0.0.47.
 - Android-only injection/prepatcher layer: replaced by `ci/headlessshim/` no-op shims for the headless run; this layer is not validated by CI.
 
 ## Final acceptance still required
