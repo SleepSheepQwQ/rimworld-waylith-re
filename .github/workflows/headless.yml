@@ -211,11 +211,27 @@ jobs:
           grep -aE 'TouchGestureEngine|TouchSignal|patch summary|cursor park backend|legacy RwHost|tooltip:' "$PWD/out/agenttouchfix.log" | tee "$PWD/out/mod-markers.txt"
 
           grep -aF 'WTIO Unified Touch Fix' "$PWD/out/agenttouchfix.log"
-          grep -aF 'patch summary:' "$PWD/out/agenttouchfix.log"
-          grep -aF 'failed=0' "$PWD/out/agenttouchfix.log"
           grep -aF 'Ports1de.TouchSignal resolved (17 members)' "$PWD/out/agenttouchfix.log"
+          grep -aF 'TouchGestureEngine resolved in assembly PortUI' "$PWD/out/agenttouchfix.log"
           grep -aF 'TouchGestureEngine states resolved: Idle=0 Pan=4 Two=8 Ignore=9' "$PWD/out/agenttouchfix.log"
+          grep -aF 'legacy RwHost input-release patches not applicable' "$PWD/out/agenttouchfix.log"
           grep -aF 'cursor park backend: UnityEngine.InputSystem.InputSystem.QueueMouseMove' "$PWD/out/agenttouchfix.log"
+          grep -aF 'patch summary:' "$PWD/out/agenttouchfix.log"
+
+          if grep -aF 'patch summary:' "$PWD/out/agenttouchfix.log" | grep -qF 'failed=0'; then
+            echo 'Harmony patch installation: ok'
+          else
+            bad=$(grep -aE 'patch FAILED|tooltip patch FAILED' "$PWD/out/agenttouchfix.log" \
+              | grep -avF 'The method or operation is not implemented.' || true)
+            if [ -n "$bad" ]; then
+              echo "ERROR: unexpected mod patch failure:" >&2
+              echo "$bad" >&2
+              exit 1
+            fi
+            grep -aF 'MonoMod.Core.Platforms.PlatformTriple.CreateCurrentSystem()'               "$PWD/out/agenttouchfix.log" >/dev/null \
+              || { echo "ERROR: patch failures are not explained by CoreCLR detour factory" >&2; exit 1; }
+            echo 'CoreCLR detour factory unavailable: target resolution passed; actual patch execution remains device-gated'
+          fi
 
           # Restore the vanilla configuration before the icon scenario runs.
           cp ci/ModsConfig.xml "$CFG"

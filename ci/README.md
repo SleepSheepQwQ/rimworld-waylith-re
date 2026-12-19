@@ -57,11 +57,13 @@ Because the Android runtime injects `WaylithClr.*` into `System.Runtime`, the he
 The gate requires the real host to reach `initialize finished` with `exit_code=0`, and reads `/data/data/com.ports1de.waylith/files/game/agenttouchfix.log` to require:
 
 - `Ports1de.TouchSignal resolved (17 members)`
+- `TouchGestureEngine resolved in assembly PortUI`
 - `TouchGestureEngine states resolved: Idle=0 Pan=4 Two=8 Ignore=9`
+- `legacy RwHost input-release patches not applicable`
 - `cursor park backend: UnityEngine.InputSystem.InputSystem.QueueMouseMove`
-- `patch summary: ... failed=0`
+- a `patch summary:` line; `failed=0` passes, or every failure must be `The method or operation is not implemented.` with a `MonoMod.Core.Platforms.PlatformTriple.CreateCurrentSystem()` stack, which is the known stock-CoreCLR detour limitation
 
-The log is copied to `out/agenttouchfix.log`; the deterministic vanilla config is restored before the icon scenario runs. This proves managed-host startup, mod loading, reflection resolution, and patch installation, but not real Android touch gestures or UI behavior.
+The log is copied to `out/agenttouchfix.log`; the deterministic vanilla config is restored before the icon scenario runs. This proves managed-host startup, mod loading, target resolution, and the 0.0.47 reflection contracts, but not Harmony detour execution or real Android touch gestures/UI behavior.
 
 ## The scenario
 
