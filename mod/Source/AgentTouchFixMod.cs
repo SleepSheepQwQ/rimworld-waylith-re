@@ -343,24 +343,33 @@ namespace AgentTouchFix
             Add("LudeonTK.DebugTool.DebugToolOnGUI", () => Refl.M(Refl.TPrefer("Assembly-CSharp", "LudeonTK.DebugTool"), "DebugToolOnGUI"),
                 MI(typeof(ToolPatches), "DebugToolOnGUI_Prefix"), null, -1, ref ok, ref skipped, ref failed);
 
-            // v11: 0.0.47 dropped RwHost.dll; Ports1de.TouchGestureEngine now lives only in
-            // PortUI.dll. PointerPatches.EngineType() pins the PortUI copy (PinEngine falls back to
-            // a global lookup when RwHost.TouchControls is absent).
+            // Waylith 0.0.47 moved the gesture engine into PortUI. State values are resolved by
+            // enum name; the lifecycle patches track the two-finger handoff and re-arm the
+            // remaining finger on its next Move.
             Add("Ports1de.TouchGestureEngine.SecondUp", () => Refl.M(PointerPatches.EngineType(), "SecondUp"),
                 null, MI(typeof(PointerPatches), "SecondUp_Postfix"), -1, ref ok, ref skipped, ref failed);
 
-            // v11: no RwHost.TouchControls.OnTouch(MotionEvent) anymore; re-arm the remaining finger
-            // from TouchGestureEngine.Up(float,float,long) using the engine's own position.
+            Add("Ports1de.TouchGestureEngine.Move", () => Refl.M(PointerPatches.EngineType(), "Move"),
+                null, MI(typeof(PointerPatches), "Move_Postfix"), -1, ref ok, ref skipped, ref failed);
+
             Add("Ports1de.TouchGestureEngine.Up", () => Refl.M(PointerPatches.EngineType(), "Up"),
                 null, MI(typeof(PointerPatches), "Up_Postfix"), -1, ref ok, ref skipped, ref failed);
 
-            Add("RwHost.TouchControls.OnTouch", () => Refl.M(PointerPatches.ControlsType(), "OnTouch"),
-                MI(typeof(PointerPatches), "OnTouch_Prefix"), MI(typeof(PointerPatches), "OnTouch_Postfix"),
-                -1, ref ok, ref skipped, ref failed);
+            Add("Ports1de.TouchGestureEngine.Down", () => Refl.M(PointerPatches.EngineType(), "Down"),
+                null, MI(typeof(PointerPatches), "Down_Postfix"), -1, ref ok, ref skipped, ref failed);
 
-            // v11: 0.0.47 dropped RwHost entirely; touch now flows through
-            // PortUI.MobileTouchInput.Enqueue(int eventCode, float, float). The tooltip suppressor
-            // reads the boxed int eventCode (Touch_Prefix handles both int and legacy MotionEvent).
+            Add("Ports1de.TouchGestureEngine.Cancel", () => Refl.M(PointerPatches.EngineType(), "Cancel"),
+                null, MI(typeof(PointerPatches), "Cancel_Postfix"), -1, ref ok, ref skipped, ref failed);
+
+            if (PointerPatches.LegacyControlsAvailable)
+            {
+                Add("RwHost.TouchControls.OnTouch", () => Refl.M(PointerPatches.ControlsType(), "OnTouch"),
+                    MI(typeof(PointerPatches), "OnTouch_Prefix"), MI(typeof(PointerPatches), "OnTouch_Postfix"),
+                    -1, ref ok, ref skipped, ref failed);
+            }
+
+            // 0.0.47 touch flows through PortUI.MobileTouchInput.Enqueue(int signal, ...). The
+            // argument is a Ports1de.TouchSignal resolved by name; legacy MotionEvent is accepted.
             Add("PortUI.MobileTouchInput.Enqueue", () => Refl.M(Refl.TPrefer("PortUI", "PortUI.MobileTouchInput"), "Enqueue"),
                 MI(typeof(TooltipPatches), "Touch_Prefix"), MI(typeof(TooltipPatches), "Touch_Postfix"),
                 -1, ref ok, ref skipped, ref failed);
@@ -372,33 +381,31 @@ namespace AgentTouchFix
             // Economy, a 32 MiB decoded-texture budget, BC sampling by software decode), so nothing
             // here may call RequestMemoryTrim, PushTexture or any governor method again.
 
-            // v8 A/B: the host clears its mouse mirror on four lifecycle paths without forwarding a
-            // release (SurfaceDestroyed, OnConfigurationChanged, OnWindowFocusChanged(false) - and
-            // OnPause does not even clear it), and it pushes keys with no bookkeeping at all. Both
-            // are released from a prefix on the same four methods, before the original runs.
-            Add("RwHost.MainActivity.SurfaceDestroyed", () => InputReleasePatches.Target("SurfaceDestroyed", 1),
-                MI(typeof(InputReleasePatches), "SurfaceDestroyed_Prefix"), null, -1, ref ok, ref skipped, ref failed);
+            // Legacy RwHost lifecycle patches are installed only when the old host exists. On
+            // 0.0.47, WindowInputBridge.OnFocusChanged calls InputSystem.ResetAllInput upstream.
+            if (InputReleasePatches.LegacyAvailable)
+            {
+                Add("RwHost.MainActivity.SurfaceDestroyed", () => InputReleasePatches.Target("SurfaceDestroyed", 1),
+                    MI(typeof(InputReleasePatches), "SurfaceDestroyed_Prefix"), null, -1, ref ok, ref skipped, ref failed);
 
-            Add("RwHost.MainActivity.OnConfigurationChanged", () => InputReleasePatches.Target("OnConfigurationChanged", 1),
-                MI(typeof(InputReleasePatches), "OnConfigurationChanged_Prefix"), null, -1, ref ok, ref skipped, ref failed);
+                Add("RwHost.MainActivity.OnConfigurationChanged", () => InputReleasePatches.Target("OnConfigurationChanged", 1),
+                    MI(typeof(InputReleasePatches), "OnConfigurationChanged_Prefix"), null, -1, ref ok, ref skipped, ref failed);
 
-            Add("RwHost.MainActivity.OnWindowFocusChanged", () => InputReleasePatches.Target("OnWindowFocusChanged", 1),
-                MI(typeof(InputReleasePatches), "OnWindowFocusChanged_Prefix"), null, -1, ref ok, ref skipped, ref failed);
+                Add("RwHost.MainActivity.OnWindowFocusChanged", () => InputReleasePatches.Target("OnWindowFocusChanged", 1),
+                    MI(typeof(InputReleasePatches), "OnWindowFocusChanged_Prefix"), null, -1, ref ok, ref skipped, ref failed);
 
-            Add("RwHost.MainActivity.OnPause", () => InputReleasePatches.Target("OnPause", 0),
-                MI(typeof(InputReleasePatches), "OnPause_Prefix"), null, -1, ref ok, ref skipped, ref failed);
+                Add("RwHost.MainActivity.OnPause", () => InputReleasePatches.Target("OnPause", 0),
+                    MI(typeof(InputReleasePatches), "OnPause_Prefix"), null, -1, ref ok, ref skipped, ref failed);
 
-            Add("RwHost.MainActivity.OnKeyDown", () => InputReleasePatches.Target("OnKeyDown", 2),
-                MI(typeof(InputReleasePatches), "OnKeyDown_Prefix"), null, -1, ref ok, ref skipped, ref failed);
+                Add("RwHost.MainActivity.OnKeyDown", () => InputReleasePatches.Target("OnKeyDown", 2),
+                    MI(typeof(InputReleasePatches), "OnKeyDown_Prefix"), null, -1, ref ok, ref skipped, ref failed);
 
-            Add("RwHost.MainActivity.OnKeyUp", () => InputReleasePatches.Target("OnKeyUp", 2),
-                MI(typeof(InputReleasePatches), "OnKeyUp_Prefix"), null, -1, ref ok, ref skipped, ref failed);
+                Add("RwHost.MainActivity.OnKeyUp", () => InputReleasePatches.Target("OnKeyUp", 2),
+                    MI(typeof(InputReleasePatches), "OnKeyUp_Prefix"), null, -1, ref ok, ref skipped, ref failed);
 
-            // v8 C: ACTION_UP forces num = 0, i.e. it releases every held mouse button. Only the
-            // taken-over case (ACTION_UP whose ButtonState still names other buttons) skips the
-            // original; every other event runs it untouched.
-            Add("RwHost.MainActivity.MouseEvent", () => InputReleasePatches.MouseEventTarget(),
-                MI(typeof(InputReleasePatches), "MouseEvent_Prefix"), null, -1, ref ok, ref skipped, ref failed);
+                Add("RwHost.MainActivity.MouseEvent", () => InputReleasePatches.MouseEventTarget(),
+                    MI(typeof(InputReleasePatches), "MouseEvent_Prefix"), null, -1, ref ok, ref skipped, ref failed);
+            }
 
             // v7 C: the IME answer is dropped whenever the field's TextEditTarget changed geometry
             // between opening the editor and the callback (Chinese input hits this almost every
@@ -408,7 +415,7 @@ namespace AgentTouchFix
             TouchFixSettingsMod.TextFixActive = TouchFixSettingsMod.TextFixEnabled;
             if (TouchFixSettingsMod.TextFixActive)
             {
-            Add("PortUI.Ports1de.TextEditMailbox.TryTake",
+            Add("Ports1de.TextEditMailbox.TryTake",
                 () => Refl.M(TextInputPatches.MailboxType(), "TryTake"),
                 null, MI(typeof(TextInputPatches), "TryTake_Postfix"), -1, ref ok, ref skipped, ref failed);
             }

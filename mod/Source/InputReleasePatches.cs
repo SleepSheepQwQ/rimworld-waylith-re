@@ -107,6 +107,21 @@ namespace AgentTouchFix
             return FindMethod(_tActivity, "MouseEvent", 1);
         }
 
+        internal static bool LegacyAvailable
+        {
+            get { return Resolve(); }
+        }
+
+        internal static bool MouseFixAvailable
+        {
+            get { return Resolve() && _fMouseButtons != null && _mPushMouse != null; }
+        }
+
+        internal static bool LifecycleAvailable
+        {
+            get { return Resolve() && _mPushMouse != null && _mPushKey != null; }
+        }
+
         // ------------------------------------------------------------------ resolution
 
         private static bool Resolve()
@@ -114,17 +129,20 @@ namespace AgentTouchFix
             if (_resolved) return _tActivity != null;
             _resolved = true;
 
-            _tActivity = Refl.TPrefer("RwHost", "RwHost.MainActivity");
+            _tActivity = Refl.TIn("RwHost", "RwHost.MainActivity");
             if (_tActivity == null)
             {
-                Refl.Warn("RwHost.MainActivity not found - v8 mouse/key release fixes are off");
+                if (Refl.TIn("PortUI", "PortUI.MobileTouchInput") != null)
+                    Refl.Info("legacy RwHost input-release patches not applicable (0.0.47 resets InputSystem upstream)");
+                else
+                    Refl.Warn("RwHost.MainActivity not found - legacy mouse/key release fixes are off");
                 return false;
             }
 
             _fMouseButtons = Refl.F(_tActivity, "mouseButtons");
             _fTouch = Refl.F(_tActivity, "touch");
 
-            Type native = Refl.TPrefer("RwHost", "RwHost.Native");
+            Type native = Refl.TIn("RwHost", "RwHost.Native");
             if (native != null)
             {
                 _mPushMouse = FindMethod(native, "glfwAndroidPushMouseButton", 3);
@@ -132,13 +150,13 @@ namespace AgentTouchFix
                 _mPushCursor = FindMethod(native, "glfwAndroidPushCursorPos", 2);
             }
 
-            Type camera = Refl.TPrefer("RwHost", "RwHost.TouchCamera");
+            Type camera = Refl.TIn("RwHost", "RwHost.TouchCamera");
             if (camera != null) _mUseMouse = FindMethod(camera, "UseMouse", 1);
 
-            Type controls = Refl.TPrefer("RwHost", "RwHost.TouchControls");
+            Type controls = Refl.TIn("RwHost", "RwHost.TouchControls");
             if (controls != null) _mTouchCancel = FindMethod(controls, "Cancel", 0);
 
-            Type keyMap = Refl.TPrefer("RwHost", "Ports1de.AndroidKeyMap");
+            Type keyMap = Refl.TIn("RwHost", "Ports1de.AndroidKeyMap");
             if (keyMap != null) _mToGlfw = FindMethod(keyMap, "ToGlfw", 1);
 
             if (_fMouseButtons == null)
@@ -150,7 +168,7 @@ namespace AgentTouchFix
             if (_mToGlfw == null)
                 Refl.Warn("Ports1de.AndroidKeyMap.ToGlfw not found - key tracking disabled (no release possible)");
 
-            return _tActivity != null;
+            return true;
         }
 
         /// <summary>Declared members first, then base types; ambiguous arity means "not found".</summary>

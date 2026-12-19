@@ -92,7 +92,7 @@ namespace AgentTouchFix
                 WriteSettings();
             }
             y += h + 3f;
-            if (DrawSwitch(new Rect(x, y, w, h), "Multi-touch / pointer recovery", GestureFixEnabled))
+            if (DrawSwitch(new Rect(x, y, w, h), "Multi-touch / pointer recovery", GestureFixEnabled, PointerPatches.Available))
             {
                 settings.gestureFixEnabled = !settings.gestureFixEnabled;
                 WriteSettings();
@@ -110,7 +110,7 @@ namespace AgentTouchFix
                 WriteSettings();
             }
             y += h + 3f;
-            if (DrawSwitch(new Rect(x, y, w, h), "Independent mouse button release", MouseFixEnabled))
+            if (DrawSwitch(new Rect(x, y, w, h), "Legacy mouse button release", MouseFixEnabled, InputReleasePatches.MouseFixAvailable))
             {
                 settings.mouseFixEnabled = !settings.mouseFixEnabled;
                 WriteSettings();
@@ -122,14 +122,14 @@ namespace AgentTouchFix
                 WriteSettings();
             }
             y += h + 3f;
-            if (DrawSwitch(new Rect(x, y, w, h), "Lifecycle input recovery", LifecycleEnabled))
+            if (DrawSwitch(new Rect(x, y, w, h), "Legacy lifecycle recovery", LifecycleEnabled, InputReleasePatches.LifecycleAvailable))
             {
                 InputReleasePatches.ClearTrackedKeys();
                 settings.lifecycleEnabled = !settings.lifecycleEnabled;
                 WriteSettings();
             }
             y += h + 3f;
-            Widgets.Label(new Rect(x, y + 4f, w, 60f), "IME requires restart. Other switches apply between gestures. Existing startup flags still apply.");
+            Widgets.Label(new Rect(x, y + 4f, w, 76f), "IME requires restart. Other switches apply immediately. N/A means this game build no longer exposes that legacy hook; Waylith 0.0.47 resets InputSystem on focus loss upstream.");
         }
     }
 }

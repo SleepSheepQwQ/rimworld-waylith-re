@@ -118,10 +118,24 @@ namespace AgentTouchFix
             catch { return 0L; }
         }
 
+        private static void Begin(long now)
+        {
+            _down = true;
+            _downMs = now;
+            _releasedAfterHold = false;
+        }
+
+        private static void End(long now)
+        {
+            if (_down) _releasedAfterHold = now - _downMs >= HoldMs;
+            _down = false;
+            _releaseMs = now;
+            _lastTapMs = now;
+        }
+
         /// <summary>
-        /// Fed from both touch chains: RwHost.TouchControls.OnTouch (modern, PointerPatches) and
-        /// RwHost.ClassicTouchControls.OnTouch (TooltipPatches.Touch_Prefix). Timestamps only - no
-        /// logging, no allocation, no reflection beyond the cached MotionEvent accessors.
+        /// Legacy RwHost chain: fed from RwHost.TouchControls.OnTouch and
+        /// RwHost.ClassicTouchControls.OnTouch with an Android MotionEvent.
         /// </summary>
         internal static void Note(object motionEvent)
         {
@@ -131,57 +145,44 @@ namespace AgentTouchFix
                 int action = Motion.ActionMasked(motionEvent);
                 long now = Now();
                 _lastEventMs = now;
-                if (action == 0)                       // ACTION_DOWN
-                {
-                    _down = true;
-                    _downMs = now;
-                    _releasedAfterHold = false;
-                }
-                else if (action == 1 || action == 3)   // ACTION_UP / ACTION_CANCEL
-                {
-                    if (_down) _releasedAfterHold = now - _downMs >= HoldMs;
-                    _down = false;
-                    _releaseMs = now;
-                    _lastTapMs = now;
-                }
-                else if (action == 6)                  // ACTION_POINTER_UP: a finger left
-                {
-                    _lastTapMs = now;
-                }
+                if (action == 0) Begin(now);
+                else if (action == 1 || action == 3) End(now);
+                else if (action == 6) _lastTapMs = now;   // a finger left; another is still down
             }
             catch { }
         }
 
         /// <summary>
-        /// v11: 0.0.47 routes touch through PortUI.MobileTouchInput.Enqueue(int eventCode, float x,
-        /// float y) instead of RwHost.ClassicTouchControls.OnTouch(MotionEvent). Map the Android
-        /// action codes the eventCode carries onto the same down/up/pointer-up semantics.
+        /// 0.0.47: PortUI.MobileTouchInput.Enqueue receives a Ports1de.TouchSignal, not an Android
+        /// action code. TouchSignals resolves names to the live enum values; down/up timing is
+        /// inferred only from signals whose semantics are unambiguous.
         /// </summary>
-        internal static void Note(int eventCode)
+        internal static void NoteSignal(int signal)
         {
-            try
+            TouchSignalKind kind = TouchSignals.Classify(signal);
+            if (kind == TouchSignalKind.Unknown) return;
+
+            long now = Now();
+            _lastEventMs = now;
+            switch (kind)
             {
-                long now = Now();
-                _lastEventMs = now;
-                if (eventCode == 0)                       // ACTION_DOWN
-                {
-                    _down = true;
-                    _downMs = now;
-                    _releasedAfterHold = false;
-                }
-                else if (eventCode == 1 || eventCode == 3)   // ACTION_UP / ACTION_CANCEL
-                {
-                    if (_down) _releasedAfterHold = now - _downMs >= HoldMs;
-                    _down = false;
-                    _releaseMs = now;
-                    _lastTapMs = now;
-                }
-                else if (eventCode == 6)                  // ACTION_POINTER_UP
-                {
-                    _lastTapMs = now;
-                }
+                case TouchSignalKind.Cursor:
+                    Begin(now);
+                    break;
+                case TouchSignalKind.Tap:
+                case TouchSignalKind.DoubleTap:
+                case TouchSignalKind.Context:
+                case TouchSignalKind.DragEnd:
+                case TouchSignalKind.ToolEnd:
+                case TouchSignalKind.ToolCancel:
+                case TouchSignalKind.Wheel:
+                case TouchSignalKind.Pause:
+                case TouchSignalKind.CyclePawn:
+                    End(now);
+                    break;
+                default:
+                    break;
             }
-            catch { }
         }
 
         /// <summary>True while the finger is down and has been down for at least HoldMs.</summary>
@@ -217,7 +218,9 @@ namespace AgentTouchFix
         // ---------------------------------------------------------------- cursor movement
 
         private static bool _mouseResolved;
-        private static PropertyInfo _pMousePos;      // UnityEngine.Input.mousePosition (Vector2)
+        private static PropertyInfo _pInputMousePos; // UnityEngine.InputSystem.Mouse.position
+        private static MethodInfo _mReadMousePos;    // Vector2Control.ReadValue()
+        private static PropertyInfo _pMousePos;      // legacy UnityEngine.Input.mousePosition (Vector2)
         private static PropertyInfo _pFrameCount;    // UnityEngine.Time.frameCount
         private static bool _mouseWarned;
 
@@ -232,12 +235,81 @@ namespace AgentTouchFix
         {
             if (_mouseResolved) return;
             _mouseResolved = true;
-            Type input = Refl.T("UnityEngine.Input");
-            if (input == null) { Refl.Warn("UnityEngine.Input not found - cursor movement test disabled (fixed 2 s window only)"); return; }
-            _pMousePos = Refl.Prop(input, "mousePosition");
-            if (_pMousePos == null) { Refl.Warn("Input.mousePosition not found - cursor movement test disabled"); return; }
+
+            try
+            {
+                Type inputMouse = Refl.T("UnityEngine.InputSystem.Mouse");
+                if (inputMouse != null)
+                {
+                    _pInputMousePos = Refl.Prop(inputMouse, "position");
+                    if (_pInputMousePos != null)
+                    {
+                        MethodInfo read = _pInputMousePos.PropertyType.GetMethod(
+                            "ReadValue",
+                            BindingFlags.Public | BindingFlags.Instance,
+                            null,
+                            Type.EmptyTypes,
+                            null);
+                        if (read != null && read.ReturnType.FullName == "UnityEngine.Vector2")
+                            _mReadMousePos = read;
+                        else
+                            _pInputMousePos = null;
+                    }
+                }
+            }
+            catch (Exception e) { Refl.Warn("InputSystem mouse position resolve failed: " + e.Message); }
+
+            if (_pInputMousePos == null)
+            {
+                Type input = Refl.T("UnityEngine.Input");
+                if (input != null) _pMousePos = Refl.Prop(input, "mousePosition");
+            }
+
             Type time = Refl.T("UnityEngine.Time");
             if (time != null) _pFrameCount = Refl.Prop(time, "frameCount");
+
+            if (_pInputMousePos == null && _pMousePos == null)
+                Refl.Warn("mouse position API not found - cursor movement test disabled (fixed 2 s window only)");
+        }
+
+        private static bool ReadXY(object value, out float x, out float y)
+        {
+            x = 0f;
+            y = 0f;
+            if (value == null) return false;
+            try
+            {
+                Type t = value.GetType();
+                FieldInfo fx = t.GetField("x", BindingFlags.Public | BindingFlags.Instance);
+                FieldInfo fy = t.GetField("y", BindingFlags.Public | BindingFlags.Instance);
+                if (fx == null || fy == null) return false;
+                x = Convert.ToSingle(fx.GetValue(value));
+                y = Convert.ToSingle(fy.GetValue(value));
+                return true;
+            }
+            catch { return false; }
+        }
+
+        private static bool ReadCursorPosition(out float x, out float y)
+        {
+            x = 0f;
+            y = 0f;
+            if (_pInputMousePos != null)
+            {
+                try
+                {
+                    object control = _pInputMousePos.GetValue(null, null);
+                    object value = control == null ? null : _mReadMousePos.Invoke(control, null);
+                    if (ReadXY(value, out x, out y)) return true;
+                }
+                catch { }
+            }
+            if (_pMousePos != null)
+            {
+                try { return ReadXY(_pMousePos.GetValue(null, null), out x, out y); }
+                catch { }
+            }
+            return false;
         }
 
         /// <summary>
@@ -248,7 +320,7 @@ namespace AgentTouchFix
         private static bool CursorStill()
         {
             ResolveInput();
-            if (_pMousePos == null) return true;      // cannot tell: keep suppressing during touch mode
+            if (_pInputMousePos == null && _pMousePos == null) return true;
 
             int frame = int.MinValue;
             try { if (_pFrameCount != null) frame = Convert.ToInt32(_pFrameCount.GetValue(null, null)); }
@@ -268,15 +340,8 @@ namespace AgentTouchFix
 
             try
             {
-                object v = _pMousePos.GetValue(null, null);
-                if (v == null) { _still = true; return true; }
-                Type t = v.GetType();
-                FieldInfo fx = t.GetField("x", BindingFlags.Public | BindingFlags.Instance);
-                FieldInfo fy = t.GetField("y", BindingFlags.Public | BindingFlags.Instance);
-                if (fx == null || fy == null) { _still = true; return true; }
-
-                float mx = Convert.ToSingle(fx.GetValue(v));
-                float my = Convert.ToSingle(fy.GetValue(v));
+                float mx, my;
+                if (!ReadCursorPosition(out mx, out my)) { _still = true; return true; }
 
                 bool first = !_haveSample;
                 _haveSample = true;
@@ -323,19 +388,24 @@ namespace AgentTouchFix
     }
 
     /// <summary>
-    /// v9 park: after the last finger leaves the screen nothing on the map/UI should stay hovered,
-    /// but the port leaves the virtual cursor sitting on the tap point. Push it off screen instead
-    /// (Native.glfwAndroidPushCursorPos(-1, -1) - the host takes double, resolved at runtime so the
-    /// mod keeps zero RwHost/UnityEngine references).
+    /// v9/v11 park: after the last finger leaves the screen nothing on the map/UI should stay
+    /// hovered, but the port leaves the virtual cursor sitting on the tap point. 0.0.47 routes
+    /// pointer state through UnityEngine.InputSystem, so QueueMouseMove(-1,-1) is the primary
+    /// backend. Legacy RwHost builds fall back to Native.glfwAndroidPushCursorPos. Both are
+    /// resolved by reflection so the mod keeps zero compile-time game/Unity references.
     ///
-    /// Enabled in TipMode.Park only. One push per frame at most: the classic chain calls into the
-    /// modern one, so both postfixes see the same ACTION_UP.
+    /// Enabled in TipMode.Park only. One push per frame at most, because both legacy touch chains
+    /// can report the same release.
     /// </summary>
     internal static class CursorPark
     {
         private static bool _resolved;
-        private static MethodInfo _mPush;      // RwHost.Native.glfwAndroidPushCursorPos(double, double)
+        private static MethodInfo _mInputMove; // UnityEngine.InputSystem.InputSystem.QueueMouseMove(Vector2)
+        private static Type _tVector2;
+        private static FieldInfo _fVectorX, _fVectorY;
+        private static MethodInfo _mLegacyPush; // RwHost.Native.glfwAndroidPushCursorPos(...)
         private static Type _tParam0, _tParam1;
+        private static string _backend = "unavailable";
         private static bool _warned;
 
         private static PropertyInfo _pFrameCount;
@@ -349,24 +419,54 @@ namespace AgentTouchFix
 
         private static bool Resolve()
         {
-            if (_resolved) return _mPush != null;
+            if (_resolved) return _mInputMove != null || _mLegacyPush != null;
             _resolved = true;
+
             try
             {
-                Type native = Refl.TPrefer("RwHost", "RwHost.Native");
-                if (native != null) _mPush = InputReleasePatches.FindMethod(native, "glfwAndroidPushCursorPos", 2);
-                if (_mPush != null)
+                Type inputSystem = Refl.TPrefer("UnityStubs", "UnityEngine.InputSystem.InputSystem");
+                if (inputSystem == null) inputSystem = Refl.T("UnityEngine.InputSystem.InputSystem");
+                if (inputSystem != null)
                 {
-                    ParameterInfo[] ps = _mPush.GetParameters();
-                    _tParam0 = ps[0].ParameterType;
-                    _tParam1 = ps[1].ParameterType;
+                    MethodInfo move = InputReleasePatches.FindMethod(inputSystem, "QueueMouseMove", 1);
+                    if (move != null)
+                    {
+                        Type parameter = move.GetParameters()[0].ParameterType;
+                        if (parameter.FullName == "UnityEngine.Vector2")
+                        {
+                            _mInputMove = move;
+                            _tVector2 = parameter;
+                            _fVectorX = parameter.GetField("x", BindingFlags.Public | BindingFlags.Instance);
+                            _fVectorY = parameter.GetField("y", BindingFlags.Public | BindingFlags.Instance);
+                            _backend = "UnityEngine.InputSystem.InputSystem.QueueMouseMove";
+                        }
+                    }
                 }
             }
-            catch (Exception e) { Refl.Warn("glfwAndroidPushCursorPos resolve failed: " + e.Message); }
+            catch (Exception e) { Refl.Warn("InputSystem cursor backend resolve failed: " + e.Message); }
 
-            if (_mPush == null)
-                Refl.Warn("RwHost.Native.glfwAndroidPushCursorPos not found - tips mode=park cannot move the cursor (suppression stays active)");
-            return _mPush != null;
+            if (_mInputMove == null)
+            {
+                try
+                {
+                    Type native = Refl.TPrefer("RwHost", "RwHost.Native");
+                    if (native != null) _mLegacyPush = InputReleasePatches.FindMethod(native, "glfwAndroidPushCursorPos", 2);
+                    if (_mLegacyPush != null)
+                    {
+                        ParameterInfo[] ps = _mLegacyPush.GetParameters();
+                        _tParam0 = ps[0].ParameterType;
+                        _tParam1 = ps[1].ParameterType;
+                        _backend = "legacy RwHost.Native.glfwAndroidPushCursorPos";
+                    }
+                }
+                catch (Exception e) { Refl.Warn("legacy cursor backend resolve failed: " + e.Message); }
+            }
+
+            if (_mInputMove != null || _mLegacyPush != null)
+                Refl.Info("cursor park backend: " + _backend);
+            else
+                Refl.Warn("cursor park backend unavailable - tips mode=park falls back to suppression only");
+            return _mInputMove != null || _mLegacyPush != null;
         }
 
         private static int Frame()
@@ -392,15 +492,70 @@ namespace AgentTouchFix
             catch { return v; }
         }
 
+        private static object MakeVector(float x, float y)
+        {
+            try { return Activator.CreateInstance(_tVector2, new object[] { x, y }); }
+            catch { }
+
+            object value = Activator.CreateInstance(_tVector2);
+            if (_fVectorX != null) _fVectorX.SetValue(value, x);
+            if (_fVectorY != null) _fVectorY.SetValue(value, y);
+            return value;
+        }
+
+        private static void PushPark()
+        {
+            if (_mInputMove != null)
+            {
+                _mInputMove.Invoke(null, new object[] { MakeVector(-1f, -1f) });
+                return;
+            }
+            _mLegacyPush.Invoke(null, new object[] { Conv(-1.0, _tParam0), Conv(-1.0, _tParam1) });
+        }
+
+        private static void ParkOnce(string reason)
+        {
+            if (!TouchFixSettingsMod.TooltipFixEnabled) return;
+            if (TipMode.Mode != TipMode.Park) return;
+
+            try
+            {
+                int frame = Frame();
+                if (frame == _lastFrame) return;      // one push per frame at most
+                if (!Resolve()) return;
+                _lastFrame = frame;
+
+                PushPark();
+                _parks++;
+
+                long now = Environment.TickCount64;
+                if (now - _lastLogMs >= 10000L)
+                {
+                    _lastLogMs = now;
+                    Refl.Info("tips mode=park parked=" + _parks + " (" + _backend + "; " + reason + ")");
+                }
+            }
+            catch (Exception e)
+            {
+                if (!_warned) { _warned = true; Refl.Warn("cursor park failed (falling back to suppression only): " + e.Message); }
+            }
+        }
+
         /// <summary>
-        /// Called from the OnTouch postfixes of both chains, after the original handler has already
-        /// pushed the click at the tap point.
+        /// 0.0.47: PortUI emits already-translated TouchSignal values. These are the commands that
+        /// end an interaction and therefore make sure nothing stays hovered under the last tap.
+        /// </summary>
+        internal static void OnSignal(int signal)
+        {
+            if (TouchSignals.IsFinalGestureEnd(signal)) ParkOnce("touch gesture ended");
+        }
+
+        /// <summary>
+        /// Legacy RwHost chain: called after the original OnTouch handler pushed the click.
         /// </summary>
         internal static void OnGestureEvent(object motionEvent)
         {
-            if (!TouchFixSettingsMod.TooltipFixEnabled) return;
             if (motionEvent == null) return;
-            if (TipMode.Mode != TipMode.Park) return;
 
             try
             {
@@ -408,23 +563,7 @@ namespace AgentTouchFix
                 // ACTION_CANCEL, or ACTION_UP with no other finger left. For ACTION_UP the event's
                 // PointerCount still includes the lifting pointer, so "last finger" is <= 1.
                 bool lastUp = action == 3 || (action == 1 && Motion.PointerCount(motionEvent) <= 1);
-                if (!lastUp) return;
-
-                int frame = Frame();
-                if (frame == _lastFrame) return;      // one push per frame at most
-                if (!Resolve()) return;
-                _lastFrame = frame;
-
-                _mPush.Invoke(null, new object[] { Conv(-1.0, _tParam0), Conv(-1.0, _tParam1) });
-                _parks++;
-
-                long now = Environment.TickCount64;
-                if (now - _lastLogMs >= 10000L)
-                {
-                    _lastLogMs = now;
-                    Refl.Info("tips mode=park parked=" + _parks
-                        + " (cursor pushed to (-1,-1) after the last finger went up, so nothing stays hovered)");
-                }
+                if (lastUp) ParkOnce("last finger went up");
             }
             catch (Exception e)
             {
@@ -461,8 +600,8 @@ namespace AgentTouchFix
         }
 
         /// <summary>
-        /// v11: 0.0.47 touch entry is PortUI.MobileTouchInput.Enqueue(int eventCode, ...). Read the
-        /// boxed int eventCode and feed the same down/up timing as the old MotionEvent path.
+        /// 0.0.47 touch entry is PortUI.MobileTouchInput.Enqueue(int signal, ...). Read the boxed
+        /// signal and translate it by enum name; legacy MotionEvent objects are still accepted.
         /// </summary>
         internal static bool Touch_Prefix(object[] __args)
         {
@@ -470,7 +609,7 @@ namespace AgentTouchFix
             {
                 if (__args == null || __args.Length == 0) return true;
                 object a = __args[0];
-                if (a is int) TouchActivity.Note((int)a);
+                if (a is int) TouchActivity.NoteSignal((int)a);
                 else if (a != null) TouchActivity.Note(a);   // legacy MotionEvent path
             }
             catch (Exception e) { Refl.Err("touch stamp prefix: " + e.Message); }
@@ -478,15 +617,17 @@ namespace AgentTouchFix
         }
 
         /// <summary>
-        /// v9: the classic chain runs its own Click() at the end of ACTION_UP, so the cursor has to be
-        /// parked here, after the original handler. (TouchControls.OnTouch has its own postfix in
-        /// PointerPatches; CursorPark drops the second call within the same frame.)
+        /// 0.0.47: park after a gesture-end TouchSignal. Legacy builds park after the final
+        /// MotionEvent up/cancel. CursorPark de-duplicates calls within the same frame.
         /// </summary>
         internal static void Touch_Postfix(object[] __args)
         {
             try
             {
-                if (__args != null && __args.Length > 0) CursorPark.OnGestureEvent(__args[0]);
+                if (__args == null || __args.Length == 0) return;
+                object a = __args[0];
+                if (a is int) CursorPark.OnSignal((int)a);
+                else CursorPark.OnGestureEvent(a);
             }
             catch (Exception e) { Refl.Err("touch park postfix: " + e.Message); }
         }

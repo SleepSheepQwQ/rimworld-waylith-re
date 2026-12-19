@@ -1,0 +1,95 @@
+#!/usr/bin/env bash
+# Verify the real Waylith 0.0.47 contracts that the reflection-only mod depends on.
+# Runs in GitHub Actions; it is intentionally not a local compile/test entry point.
+set -euo pipefail
+
+root=${1:-.}
+dlls="$root/dlls"
+out="$root/out/contract"
+tool=${ILSPYCMD:-"$root/.tools/ilspycmd"}
+
+[ -s "$dlls/PortUI.dll" ] || { echo "ERROR: run ci/fetch-dlls.sh first" >&2; exit 1; }
+[ -x "$tool" ] || { echo "ERROR: ilspycmd not found at $tool" >&2; exit 1; }
+mkdir -p "$out"
+
+fail() { echo "ERROR: $*" >&2; exit 1; }
+require() { grep -Fq -- "$1" "$2" || fail "missing '$1' in $2"; }
+
+decompile() {
+  local type="$1" dll="$2" output="$3"
+  "$tool" -t "$type" "$dlls/$dll" > "$out/$output"
+  [ -s "$out/$output" ] || fail "decompiled $type is empty"
+  echo "[contract] $type"
+}
+
+enum_member() {
+  printf '%s\n' "$1" | grep -Eq "^[[:space:]]*$2,?$" \
+    || fail "enum member '$2' missing"
+}
+
+decompile Ports1de.TouchSignal PortUI.dll TouchSignal.cs
+decompile Ports1de.TouchGestureEngine PortUI.dll TouchGestureEngine.cs
+decompile PortUI.MobileTouchInput PortUI.dll MobileTouchInput.cs
+decompile PortUI.MobileSelectionController PortUI.dll MobileSelectionController.cs
+decompile Ports1de.TextEditMailbox PortUI.dll TextEditMailbox.cs
+decompile Ports1de.TextEditTarget PortUI.dll TextEditTarget.cs
+decompile UnityEngine.InputSystem.InputSystem UnityStubs.dll InputSystem.cs
+decompile RimWorldWaylith.WindowInputBridge RimWorld.dll WindowInputBridge.cs
+decompile Verse.TooltipHandler Assembly-CSharp.dll TooltipHandler.cs
+
+signal_block=$(sed -n '/internal enum TouchSignal/,/^}/p' "$out/TouchSignal.cs")
+[ -n "$signal_block" ] || fail "TouchSignal enum block not found"
+for name in Cursor Tap DoubleTap Context DragBegin DragMove DragEnd Pan Scroll Haptic Pause CyclePawn ToolBegin ToolMove ToolEnd ToolCancel Wheel; do
+  enum_member "$signal_block" "$name"
+done
+
+state_block=$(sed -n '/private enum State/,/^[[:space:]]*}/p' "$out/TouchGestureEngine.cs")
+[ -n "$state_block" ] || fail "TouchGestureEngine.State block not found"
+for name in Idle Pending Held EdgeSwipe Pan Scroll Drag Tool Two Ignore; do
+  enum_member "$state_block" "$name"
+done
+
+signatures=(
+  'public void Down(float px, float py, long time, TouchContext current)'
+  'public void Move(float px, float py, long time)'
+  'public void Up(float px, float py, long time)'
+  'public void SecondDown(float ax, float ay, float bx, float by, long time, bool touchesUi)'
+  'public void SecondUp(long time)'
+  'public void Cancel()'
+)
+for sig in "${signatures[@]}"; do
+  require "$sig" "$out/TouchGestureEngine.cs"
+done
+
+require 'public static bool Enqueue(int signal, float x, float y)' "$out/MobileTouchInput.cs"
+require 'new TouchCommand((TouchSignal)signal, x, y)' "$out/MobileTouchInput.cs"
+require 'public static List<object> Candidates(Vector3 position)' "$out/MobileSelectionController.cs"
+require 'public static void Tap(Vector3 position, bool longPress = false, bool selectOnly = false)' "$out/MobileSelectionController.cs"
+
+require 'public static void QueueMouseMove(Vector2 position)' "$out/InputSystem.cs"
+
+require 'public override void OnFocusChanged(IWindow window, bool focused)' "$out/WindowInputBridge.cs"
+require 'InputSystem.ResetAllInput();' "$out/WindowInputBridge.cs"
+
+require 'public bool TryTake(TextEditTarget field, long now, out string text)' "$out/TextEditMailbox.cs"
+fields=(
+  'private long expires;'
+  'private bool hasPending;'
+  'private TextEditTarget target;'
+  'private string pending;'
+)
+for field in "${fields[@]}"; do
+  require "$field" "$out/TextEditMailbox.cs"
+done
+
+for prop in Window Control X Y Width Height; do
+  grep -Eq "\b${prop}\b" "$out/TextEditTarget.cs" \
+    || fail "TextEditTarget.$prop missing"
+done
+
+tip_count=$(grep -Ec 'public static void TipRegion\(' "$out/TooltipHandler.cs")
+key_count=$(grep -Ec 'public static void TipRegionByKey\(' "$out/TooltipHandler.cs")
+[ "$tip_count" -eq 2 ] || fail "TooltipHandler.TipRegion count=$tip_count (expected 2)"
+[ "$key_count" -eq 4 ] || fail "TooltipHandler.TipRegionByKey count=$key_count (expected 4)"
+
+echo "[contract] all Waylith 0.0.47 touch contracts OK"

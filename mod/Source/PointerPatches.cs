@@ -6,17 +6,21 @@ namespace AgentTouchFix
     /// <summary>
     /// Fixes "pointer stays dead after a two finger gesture / one finger drag becomes zoom".
     ///
-    /// Root cause (RwHost 0.0.22): TouchGestureEngine.SecondUp() leaves state = Ignore, and
-    /// neither Move() nor Up() has an Ignore branch, so the finger that is still down emits
-    /// nothing until it is lifted and pressed again. Nothing resets the pinch baseline
-    /// (twoStartDistance) or the GameCamera pan/zoom accumulators at gesture end either, so a
-    /// stale zoom can be applied later, which reads as "one finger drag suddenly zooms".
+    /// Root cause (RwHost 0.0.22 and Waylith 0.0.47): TouchGestureEngine.SecondUp() leaves
+    /// state = Ignore, and neither Move() nor Up() has an Ignore branch, so the finger that is
+    /// still down emits nothing until it is lifted and pressed again. Older builds also retain
+    /// stale pinch/camera accumulators; 0.0.47 keeps the gesture inside the PortUI engine.
     /// </summary>
     internal static class PointerPatches
     {
-        // TouchGestureEngine.State (Ports1de, RwHost.dll)
-        private const int StateIdle = 0;
-        private const int StatePan = 3;
+        // TouchGestureEngine.State names are resolved from the live enum; numeric values differ
+        // between the older RwHost build and Waylith 0.0.47.
+        private static int _stateIdle = int.MinValue;
+        private static int _statePan = int.MinValue;
+        private static int _stateTwo = int.MinValue;
+        private static int _stateIgnore = int.MinValue;
+        private static bool _statesResolved;
+        private static bool _awaitRemainingFinger;
 
         private static Type _tEngine;
         private static Type _tControls;
@@ -31,17 +35,15 @@ namespace AgentTouchFix
         private static bool _enginePinnedDone;
 
         /// <summary>
-        /// Ports1de.TouchGestureEngine is compiled into BOTH RwHost.dll and PortUI.dll (the PortUI
-        /// copy has no callers). A name-only lookup can land on the dead copy and every SecondUp
-        /// patch would silently do nothing, so pin the instance type that RwHost.TouchControls
-        /// actually holds, then the RwHost assembly, and only then fall back to a global search.
+        /// Resolve the live gesture engine without assuming an assembly name. The older host keeps
+        /// it under RwHost; Waylith 0.0.47 moved it to PortUI.
         /// </summary>
         private static Type PinEngine()
         {
             if (_enginePinnedDone) return _enginePinned;
             _enginePinnedDone = true;
 
-            Type controls = Refl.TPrefer("RwHost", "RwHost.TouchControls");
+            Type controls = Refl.TIn("RwHost", "RwHost.TouchControls");
             if (controls != null)
             {
                 FieldInfo f = Refl.F(controls, "engine");
@@ -53,20 +55,25 @@ namespace AgentTouchFix
                 }
             }
 
-            Type t = Refl.TIn("RwHost", "Ports1de.TouchGestureEngine");
+            Type t = Refl.TIn("PortUI", "Ports1de.TouchGestureEngine");
+            if (t != null)
+            {
+                Refl.Info("TouchGestureEngine resolved in assembly PortUI");
+                _enginePinned = t;
+                return t;
+            }
+
+            t = Refl.TIn("RwHost", "Ports1de.TouchGestureEngine");
             if (t != null)
             {
                 Refl.Info("TouchGestureEngine resolved in assembly RwHost");
+                _enginePinned = t;
+                return t;
             }
-            else
-            {
-                t = Refl.T("Ports1de.TouchGestureEngine");
-                if (t != null)
-                {
-                    Refl.Warn("TouchGestureEngine resolved via fallback in assembly " + t.Assembly.GetName().Name
-                        + " (expected RwHost) - the SecondUp patch may not hit the live engine");
-                }
-            }
+
+            t = Refl.T("Ports1de.TouchGestureEngine");
+            if (t != null)
+                Refl.Warn("TouchGestureEngine resolved via fallback in assembly " + t.Assembly.GetName().Name);
             _enginePinned = t;
             return t;
         }
@@ -83,14 +90,32 @@ namespace AgentTouchFix
             return _tControls;
         }
 
+        internal static bool LegacyControlsAvailable
+        {
+            get
+            {
+                Resolve();
+                return _tControls != null;
+            }
+        }
+
+        internal static bool Available
+        {
+            get
+            {
+                Resolve();
+                return _tEngine != null && _fState != null;
+            }
+        }
+
         private static void Resolve()
         {
             if (_resolved) return;
             _resolved = true;
 
             _tEngine = PinEngine();
-            _tControls = Refl.TPrefer("RwHost", "RwHost.TouchControls");
-            _tCamera = Refl.TPrefer("RwHost", "RwHost.TouchCamera");
+            _tControls = Refl.TIn("RwHost", "RwHost.TouchControls");
+            _tCamera = Refl.TIn("RwHost", "RwHost.TouchCamera");
 
             if (_tEngine == null) { Refl.Warn("Ports1de.TouchGestureEngine not found - pointer fixes limited"); return; }
 
@@ -115,9 +140,50 @@ namespace AgentTouchFix
             if (_tControls != null) _fEngineField = Refl.F(_tControls, "engine");
             if (_tCamera != null) _mCameraClear = Refl.M(_tCamera, "Clear");
 
+            ResolveStates();
+
             if (_fState == null) Refl.Warn("TouchGestureEngine.state not found - state resets are no-ops");
             if (_mDown == null) Refl.Warn("TouchGestureEngine.Down not found - remaining finger cannot be re-armed");
-            if (_mCameraClear == null) Refl.Warn("TouchCamera.Clear not found - camera accumulators not cleared");
+            if (_tCamera != null && _mCameraClear == null)
+                Refl.Warn("TouchCamera.Clear not found - camera accumulators not cleared");
+        }
+
+        private static void ResolveStates()
+        {
+            if (_statesResolved) return;
+            _statesResolved = true;
+            if (_fState == null) return;
+
+            try
+            {
+                Type enumType = Nullable.GetUnderlyingType(_fState.FieldType) ?? _fState.FieldType;
+                if (!enumType.IsEnum)
+                {
+                    Refl.Warn("TouchGestureEngine.state is not an enum - pointer recovery disabled");
+                    return;
+                }
+
+                _stateIdle = EnumValue(enumType, "Idle");
+                _statePan = EnumValue(enumType, "Pan");
+                _stateTwo = EnumValue(enumType, "Two");
+                _stateIgnore = EnumValue(enumType, "Ignore");
+
+                if (_stateIdle == int.MinValue || _statePan == int.MinValue || _stateIgnore == int.MinValue)
+                    Refl.Warn("TouchGestureEngine.State names incomplete - pointer recovery limited");
+                else
+                    Refl.Info("TouchGestureEngine states resolved: Idle=" + _stateIdle + " Pan=" + _statePan
+                        + " Two=" + _stateTwo + " Ignore=" + _stateIgnore);
+            }
+            catch (Exception e)
+            {
+                Refl.Warn("TouchGestureEngine.State resolution failed: " + e.Message);
+            }
+        }
+
+        private static int EnumValue(Type enumType, string name)
+        {
+            try { return Convert.ToInt32(Enum.Parse(enumType, name, false)); }
+            catch { return int.MinValue; }
         }
 
         internal static object EngineOf(object controls)
@@ -148,7 +214,7 @@ namespace AgentTouchFix
         {
             try
             {
-                if (_fState == null || engine == null) return;
+                if (_fState == null || engine == null || value == int.MinValue) return;
                 _fState.SetValue(engine, Enum.ToObject(_fState.FieldType, value));
             }
             catch { }
@@ -166,11 +232,9 @@ namespace AgentTouchFix
             try { f.SetValue(engine, v); } catch { }
         }
 
-        /// <summary>Idle + no inertia + collapsed pinch baseline.</summary>
-        private static void ResetEngine(object engine)
+        private static void ClearTransientState(object engine)
         {
             if (engine == null) return;
-            SetState(engine, StateIdle);
             SetBool(_fTwoMoved, engine, false);
             SetBool(_fTwoPan, engine, false);
             SetBool(_fInertia, engine, false);
@@ -178,6 +242,16 @@ namespace AgentTouchFix
             SetFloat(_fVy, engine, 0f);
             SetFloat(_fTwoDistance, engine, 1f);
             SetFloat(_fTwoStartDistance, engine, 1f);
+        }
+
+        /// <summary>Idle + no inertia + collapsed pinch baseline.</summary>
+        private static void ResetEngine(object engine)
+        {
+            if (engine == null) return;
+            ResolveStates();
+            SetState(engine, _stateIdle);
+            ClearTransientState(engine);
+            _awaitRemainingFinger = false;
         }
 
         private static void ClearCamera()
@@ -190,6 +264,7 @@ namespace AgentTouchFix
         private static void RearmSingle(object engine, float x, float y, long time)
         {
             if (_mDown == null) return;
+            ResolveStates();
             object ctx = null;
             try { ctx = _fContext?.GetValue(engine); } catch { }
             if (ctx == null) return;
@@ -205,7 +280,7 @@ namespace AgentTouchFix
 
             // Down() left us in Pending: a lift without movement would become a stray Tap
             // (a selection right after the pinch). Pan semantics are what the user expects.
-            SetState(engine, StatePan);
+            SetState(engine, _statePan);
             SetFloat(_fVx, engine, 0f);
             SetFloat(_fVy, engine, 0f);
             SetFloat(_fX0, engine, x);
@@ -213,6 +288,7 @@ namespace AgentTouchFix
             SetFloat(_fX, engine, x);
             SetFloat(_fY, engine, y);
             try { _fLastTap?.SetValue(engine, -10000L); } catch { }
+            _awaitRemainingFinger = false;
         }
 
         /// <summary>Two fingers still down after a third was lifted: re-enter the pinch state.</summary>
@@ -325,89 +401,105 @@ namespace AgentTouchFix
             }
         }
 
-        /// <summary>
-        /// v11: 0.0.47 has no RwHost.TouchControls.OnTouch(MotionEvent) to re-arm the remaining
-        /// finger after a two-finger gesture. TouchGestureEngine.Up(float x, float y, long time)
-        /// is the new single-finger-lift entry; when it fires with the engine still parked in a
-        /// two-finger state, re-arm the remaining finger from the engine's own x/y so it keeps
-        /// emitting a pan instead of going dead until the finger is lifted and pressed again.
-        /// </summary>
-        internal static void Up_Postfix(object __instance, object[] __args)
+        /// <summary>A new press always ends any pending two-finger recovery.</summary>
+        internal static void Down_Postfix(object __instance)
         {
-            if (!TouchFixSettingsMod.GestureFixEnabled) return;
+            _awaitRemainingFinger = false;
+        }
+
+        /// <summary>
+        /// 0.0.47: SecondUp leaves the engine in Ignore while one finger is still down. The next
+        /// Move is the first reliable point at which that finger's current position is known; take
+        /// the engine over as a pan so the remaining finger keeps working.
+        /// </summary>
+        internal static void Move_Postfix(object __instance, object[] __args)
+        {
+            if (!TouchFixSettingsMod.GestureFixEnabled || !_awaitRemainingFinger || __instance == null) return;
             Resolve();
+
             try
             {
-                if (__instance == null) return;
-                int before = StateNum(__instance);
-                // only act when a two-finger gesture is ending (state Two/Ignore/Pan-with-two)
-                if (before != StatePan && before != 4 && before != 5) return;
+                if (!StateIs(__instance, _stateIgnore)) { _awaitRemainingFinger = false; return; }
 
-                float x = 0f, y = 0f; long time = 0L;
-                if (__args != null && __args.Length >= 2)
+                float x = 0f, y = 0f;
+                long time = Environment.TickCount64;
+                if (__args != null)
                 {
-                    try { x = Convert.ToSingle(__args[0]); } catch { }
-                    try { y = Convert.ToSingle(__args[1]); } catch { }
+                    if (__args.Length > 0) try { x = Convert.ToSingle(__args[0]); } catch { }
+                    if (__args.Length > 1) try { y = Convert.ToSingle(__args[1]); } catch { }
+                    if (__args.Length > 2) try { time = Convert.ToInt64(__args[2]); } catch { }
                 }
-                if (__args != null && __args.Length >= 3)
+                if (x == 0f && y == 0f)
                 {
-                    try { time = Convert.ToInt64(__args[2]); } catch { }
-                }
-                // fall back to the engine's last known position if the args were not floats
-                if (x == 0f && y == 0f && _fX != null)
-                {
-                    try { x = (float)_fX.GetValue(__instance); } catch { }
-                    try { y = (float)_fY.GetValue(__instance); } catch { }
+                    try { if (_fX != null) x = (float)_fX.GetValue(__instance); } catch { }
+                    try { if (_fY != null) y = (float)_fY.GetValue(__instance); } catch { }
                 }
 
-                object engine = __instance;
-                RearmSingle(engine, x, y, time);
-                Refl.Info("Up after two-finger gesture: remaining finger re-armed as pan (state " + before + ")");
+                _awaitRemainingFinger = false;
+                RearmSingle(__instance, x, y, time);
+                Refl.Info("two-finger gesture: remaining finger re-armed as pan");
             }
-            catch (Exception e)
-            {
-                Refl.Err("Up postfix: " + e.Message);
-            }
+            catch (Exception e) { Refl.Err("Move postfix: " + e.Message); }
+        }
+
+        /// <summary>
+        /// The last finger went up. If the engine was still waiting to re-arm a remaining finger,
+        /// drop the stale two-finger baseline without disturbing normal pan inertia.
+        /// </summary>
+        internal static void Up_Postfix(object __instance)
+        {
+            if (!_awaitRemainingFinger || __instance == null) return;
+            Resolve();
+            _awaitRemainingFinger = false;
+            ClearTransientState(__instance);
+        }
+
+        /// <summary>Cancel is a hard gesture boundary: return the engine to a clean idle state.</summary>
+        internal static void Cancel_Postfix(object __instance)
+        {
+            if (!TouchFixSettingsMod.GestureFixEnabled || __instance == null) return;
+            Resolve();
+            ResetEngine(__instance);
         }
 
         private static int StateNum(object engine)
         {
             try
             {
-                if (_fState == null || engine == null) return -1;
+                if (_fState == null || engine == null) return int.MinValue;
                 object v = _fState.GetValue(engine);
-                if (v == null) return -1;
+                if (v == null) return int.MinValue;
                 return Convert.ToInt32(v);
             }
-            catch { return -1; }
+            catch { return int.MinValue; }
+        }
+
+        private static bool StateIs(object engine, int value)
+        {
+            return engine != null && value != int.MinValue && StateNum(engine) == value;
         }
 
         /// <summary>
-        /// Belt and braces: SecondUp() always leaves state = Ignore, which no other branch of
-        /// the state machine handles. Force a clean Idle and drop the pinch baseline.
+        /// SecondUp leaves state=Ignore while one finger is still down. Keep Ignore as the marker
+        /// and wait for the next Move to re-arm that finger; resetting to Idle here would strand
+        /// the remaining finger with no active gesture branch.
         /// </summary>
         internal static void SecondUp_Postfix(object __instance)
         {
-            if (!TouchFixSettingsMod.GestureFixEnabled) return;
+            if (!TouchFixSettingsMod.GestureFixEnabled || __instance == null) return;
             Resolve();
+
             try
             {
-                if (__instance == null) return;
                 string before = StateStr(__instance);
-                SetState(__instance, StateIdle);
-                SetBool(_fTwoMoved, __instance, false);
-                SetBool(_fTwoPan, __instance, false);
-                SetBool(_fInertia, __instance, false);
-                SetFloat(_fVx, __instance, 0f);
-                SetFloat(_fVy, __instance, 0f);
-                SetFloat(_fTwoDistance, __instance, 1f);
-                SetFloat(_fTwoStartDistance, __instance, 1f);
-                Refl.Info("SecondUp -> state=" + before + " (reset to " + StateStr(__instance) + ")");
+                if (!StateIs(__instance, _stateTwo) && !StateIs(__instance, _stateIgnore)) return;
+
+                ClearTransientState(__instance);
+                SetState(__instance, _stateIgnore);
+                _awaitRemainingFinger = true;
+                Refl.Info("SecondUp -> state=" + before + " (waiting for remaining finger movement)");
             }
-            catch (Exception e)
-            {
-                Refl.Err("SecondUp postfix: " + e.Message);
-            }
+            catch (Exception e) { Refl.Err("SecondUp postfix: " + e.Message); }
         }
     }
 

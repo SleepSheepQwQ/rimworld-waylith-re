@@ -2,7 +2,7 @@ name: ci
 
 # Fast, always-on CI for the shipped code. Consolidated from the former build-mod,
 # build-devtools, host, togglefix, toggledrag, widgetdedupe and guibuttonsim workflows.
-# Four independent jobs; each fails soft on its own so one broken area never hides the others.
+# Five independent jobs; each fails soft on its own so one broken area never hides the others.
 
 on:
   workflow_dispatch:
@@ -12,10 +12,7 @@ on:
       - 'devtools/**'
       - 'tests/**'
       - 'host/**'
-      - 'ci/guibuttonsim/**'
-      - 'ci/togglefix/**'
-      - 'ci/toggledrag/**'
-      - 'ci/widgetdedupe/**'
+      - 'ci/**'
       - 'dlls/**'
       - '.github/workflows/ci.yml'
 
@@ -48,19 +45,7 @@ jobs:
           key: dlls-v0.0.47
           restore-keys: dlls-v0.0.47-
       - name: Fetch runtime DLLs from release (only missing ones)
-        run: |
-          set -euo pipefail
-          DLLS_REPO=SleepSheepQwQ/rimworld-waylith-dlls
-          TAG=v0.0.47
-          mkdir -p dlls
-          for f in 0Harmony.dll AndroidCompat.dll Assembly-CSharp.dll ModCompatibility.dll \
-                   PortUI.dll RimWorld.dll UnityStubs.dll Waylith.dll; do
-            if [ ! -s "dlls/$f" ]; then
-              curl -sSL -o "dlls/$f" \
-                "https://github.com/$DLLS_REPO/releases/download/$TAG/$f"
-            fi
-          done
-          ls -l dlls
+        run: bash ci/fetch-dlls.sh v0.0.47
 
 
       - uses: actions/setup-dotnet@v4
@@ -120,9 +105,16 @@ jobs:
             || { echo "ERROR: engine patch target literal missing from the DLL"; exit 1; }
           # v11: 0.0.47 touch layer was re-pointed at PortUI's new entry points. Assert the
           # new target literals are referenced so a regression can't silently drop them.
-          for t in PortUI.MobileTouchInput PortUI.MobileSelectionController Ports1de.TouchGestureEngine.SecondUp Ports1de.TouchGestureEngine.Up; do
+          for t in PortUI.MobileTouchInput PortUI.MobileSelectionController Ports1de.TouchSignal \
+                   Ports1de.TouchGestureEngine.SecondUp Ports1de.TouchGestureEngine.Move \
+                   Ports1de.TouchGestureEngine.Up Ports1de.TouchGestureEngine.Down \
+                   Ports1de.TouchGestureEngine.Cancel UnityEngine.InputSystem.InputSystem; do
             strings -el "$DLL" | grep -q "$t" \
               || { echo "ERROR: touch-layer patch target '$t' missing from the DLL"; exit 1; }
+          done
+          for lit in 'Ports1de.TouchSignal resolved' 'cursor park backend:'; do
+            strings -el "$DLL" | grep -q "$lit" \
+              || { echo "ERROR: 0.0.47 runtime marker '$lit' missing from the DLL"; exit 1; }
           done
           echo "reference check OK"
 
@@ -150,6 +142,42 @@ jobs:
       - name: Report dll size
         run: stat -c '%n %s bytes' dist/AgentTouchFix/Assemblies/AgentTouchFix.dll
 
+  contract-0047:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: enable swap (IL decompile evidence for Assembly-CSharp)
+        run: |
+          sudo fallocate -l 4G /swapfile 2>/dev/null || true
+          sudo chmod 600 /swapfile 2>/dev/null || true
+          sudo mkswap /swapfile 2>/dev/null || true
+          sudo swapon /swapfile 2>/dev/null || true
+          free -h
+
+      - name: Restore DLL cache
+        uses: actions/cache@v4
+        with:
+          path: dlls
+          key: dlls-v0.0.47
+          restore-keys: dlls-v0.0.47-
+      - name: Fetch runtime DLLs from release
+        run: bash ci/fetch-dlls.sh v0.0.47
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Install ilspycmd
+        run: dotnet tool install --tool-path "$PWD/.tools" ilspycmd --version 11.2.0.10050
+      - name: Verify 0.0.47 input-layer contracts
+        run: bash ci/check-contract-0047.sh "$PWD"
+      - name: Upload contract evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: contract-0047
+          path: out/contract/
+          if-no-files-found: warn
+
   build-devtools:
     runs-on: ubuntu-latest
     steps:
@@ -169,19 +197,7 @@ jobs:
           key: dlls-v0.0.47
           restore-keys: dlls-v0.0.47-
       - name: Fetch runtime DLLs from release (only missing ones)
-        run: |
-          set -euo pipefail
-          DLLS_REPO=SleepSheepQwQ/rimworld-waylith-dlls
-          TAG=v0.0.47
-          mkdir -p dlls
-          for f in 0Harmony.dll AndroidCompat.dll Assembly-CSharp.dll ModCompatibility.dll \
-                   PortUI.dll RimWorld.dll UnityStubs.dll Waylith.dll; do
-            if [ ! -s "dlls/$f" ]; then
-              curl -sSL -o "dlls/$f" \
-                "https://github.com/$DLLS_REPO/releases/download/$TAG/$f"
-            fi
-          done
-          ls -l dlls
+        run: bash ci/fetch-dlls.sh v0.0.47
 
       - uses: actions/setup-dotnet@v4
         with:
@@ -262,19 +278,7 @@ jobs:
           key: dlls-v0.0.47
           restore-keys: dlls-v0.0.47-
       - name: Fetch runtime DLLs from release (only missing ones)
-        run: |
-          set -euo pipefail
-          DLLS_REPO=SleepSheepQwQ/rimworld-waylith-dlls
-          TAG=v0.0.47
-          mkdir -p dlls
-          for f in 0Harmony.dll AndroidCompat.dll Assembly-CSharp.dll ModCompatibility.dll \
-                   PortUI.dll RimWorld.dll UnityStubs.dll Waylith.dll; do
-            if [ ! -s "dlls/$f" ]; then
-              curl -sSL -o "dlls/$f" \
-                "https://github.com/$DLLS_REPO/releases/download/$TAG/$f"
-            fi
-          done
-          ls -l dlls
+        run: bash ci/fetch-dlls.sh v0.0.47
 
       - uses: actions/setup-dotnet@v4
         with:
