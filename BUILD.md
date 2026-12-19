@@ -91,6 +91,7 @@ Before marking a release ready, run on a real Android device and record:
 - exact APK/mod artifact SHA-256, source commit, device model/Android/ABI, and active mod order;
 - base game, mod-only, diagnostic-only, mod+diagnostic, and production mod-set cold starts;
 - native two-finger gesture behavior and the explicit `N/A` presentation, tooltip hold/release, exact selection, developer-tool touch, checkbox interaction, IME, and focus-loss behavior;
+- `agenttouchfix.log` must contain `TouchSignal observed: <Name>` lines for the signals exercised, proving the external `MobileTouchInput.Enqueue` bridge is actually live on the device;
 - native crash/tombstone/logcat absence and an explicit negative control showing the gate can fail.
 
 Until that evidence exists, the device boundary remains **unverified**.

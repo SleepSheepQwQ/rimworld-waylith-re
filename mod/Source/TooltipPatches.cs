@@ -113,6 +113,7 @@ namespace AgentTouchFix
         private static bool _down;
         private static bool _releasedAfterHold;
         private static bool _moved;
+        private static readonly bool[] _signalObserved = new bool[32];
 
         private static long Now()
         {
@@ -176,6 +177,13 @@ namespace AgentTouchFix
         {
             TouchSignalKind kind = TouchSignals.Classify(signal);
             if (kind == TouchSignalKind.Unknown) return;
+
+            int key = (int)kind;
+            if ((uint)key < (uint)_signalObserved.Length && !_signalObserved[key])
+            {
+                _signalObserved[key] = true;
+                Refl.Info("TouchSignal observed: " + kind);
+            }
 
             long now = Now();
             _lastEventMs = now;
