@@ -47,6 +47,7 @@ internal static class StartupHook
 
     public static void Initialize()
     {
+        DepsResolver.Internal.AssemblyResolver.Install();
         new Thread(WaitForBoot) { IsBackground = true, Name = "scenario-waiter" }.Start();
         new Thread(Watchdog) { IsBackground = true, Name = "scenario-watchdog" }.Start();
     }

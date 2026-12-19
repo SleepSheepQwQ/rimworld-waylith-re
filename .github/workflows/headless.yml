@@ -158,6 +158,7 @@ jobs:
         run: |
           set -euo pipefail
           dotnet build ci/apphost/RimWorld.csproj -c Release -v minimal
+          dotnet build ci/depsresolver/DepsResolver.csproj -c Release -v minimal
           dotnet build ci/scenario/Scenario.csproj -c Release -v minimal
           dotnet build mod/AgentTouchFix.csproj -c Release -v minimal
 
@@ -166,6 +167,8 @@ jobs:
           set -euo pipefail
           mkdir -p out
           bash ci/assemble.sh "$PWD/run" | tee out/assemble.log
+          cp ci/depsresolver/bin/Release/net10.0/DepsResolver.dll "$PWD/run/DepsResolver.dll"
+          test -s "$PWD/run/DepsResolver.dll"
 
       - name: 1) boot with WTIO Unified Touch Fix active
         run: |
@@ -193,6 +196,7 @@ jobs:
           print('activeMods:', [li.text for li in am.findall('li')])
           PY
 
+          export DOTNET_STARTUP_HOOKS="$PWD/run/DepsResolver.dll"
           RUN_DIR="$PWD/run" bash ci/run.sh "$PWD/out/mod-boot.log" -QuitAfterBoot -Verbose
           grep -aF 'initialize finished' "$PWD/out/mod-boot.log"
           grep -aF 'exit_code=0' "$PWD/out/mod-boot.log"
@@ -213,6 +217,7 @@ jobs:
       - name: 2) vanilla boot only
         run: |
           set -euo pipefail
+          export DOTNET_STARTUP_HOOKS="$PWD/run/DepsResolver.dll"
           RUN_DIR="$PWD/run" bash ci/run.sh "$PWD/out/boot.log" -QuitAfterBoot -Verbose
 
       - name: 3) boot + scenario (Play scene -> Map -> spawn -> Widgets.GetIconFor -> PNG)

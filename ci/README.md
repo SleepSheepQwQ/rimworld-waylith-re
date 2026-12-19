@@ -37,6 +37,8 @@ own directory, which is how the game is started on the device too.
 | `Waylith.Windowing.dll` | `RimWorld.dll`/`Program.Main` constructs `ApplicationIdentity` and the port's real windowing types; the 5 KB release stub lacks constructors and members, so the managed host aborts before `Root.Start` | real v0.0.47 game assembly committed at `ci/deps/Waylith.Windowing.dll` (2,780,160 bytes; SHA-256 `2be80d89b0ba0fc8667259826dcb205cf05c6f0ca5bc9769418cf9b28ba8c12d`), copied into `dlls/` before assembly; it is CI-only and never enters the mod zip |
 | name/backstory text | `PawnNameDatabaseShuffled`'s static ctor reads `Resources/Text/Names/*.txt`; `WorldGenerator` touches it, so world generation dies with a `TypeInitializationException` | `game/Resources/Text/Names` + `game/Resources/Backstories/Solid` (pulled out of the real `Assets.zip`) |
 
+A headless-only startup hook at `ci/depsresolver/` resolves the 11.0.0 `System.Text.Json`, `System.Diagnostics.DiagnosticSource`, `System.IO.Pipelines`, and `System.Text.Encodings.Web` assemblies from the run directory when the .NET 10 shared framework would otherwise shadow them with 10.0.0 copies. The scenario hook installs the same resolver before its own work.
+
 No Vulkan loader, no Vulkan device, no GLFW, no ImGui: `EngineApplication`'s
 constructor returns immediately after the audio stub when `Options.Headless` is set, `Bootstrap`
 skips `ConfigureFrameRenderer`/`ConfigureTextureRuntime`, and `RunHeadlessLoop` is pure managed

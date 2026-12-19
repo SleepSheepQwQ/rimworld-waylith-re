@@ -65,6 +65,8 @@ The workflow:
 4. requires `initialize finished`, `exit_code=0`, resolved `TouchSignal` names, live `TouchGestureEngine.State` values, the InputSystem cursor backend, and `patch summary: ... failed=0` in `agenttouchfix.log`;
 5. restores the vanilla config and runs the existing icon scenario.
 
+For the .NET 10 runner, the CI-only `ci/depsresolver` startup hook redirects the four 11.0.0 framework-shadowed assemblies (`System.Text.Json`, `DiagnosticSource`, `IO.Pipelines`, `Text.Encodings.Web`) to the copies in the run directory, matching the game's app-local loading behavior.
+
 A headless pass proves managed-host startup, assembly loading, reflection resolution, and Harmony patch installation inside the runner. It does **not** prove Android touch gestures, native Vulkan/VMA behavior, focus loss, or device UI behavior.
 
 ## Final acceptance still required

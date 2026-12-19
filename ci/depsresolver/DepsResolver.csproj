@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Headless-only startup hook. The .NET 10 shared framework contains System.Text.Json 10.0.0.0,
+    while Waylith 0.0.47's Microsoft.Extensions 11.0.0 closure expects the 11.0.0.0 assemblies
+    shipped app-local. This hook resolves those four framework-shadowed names from the run
+    directory, matching Android's app-local assembly behavior.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>DepsResolver</AssemblyName>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+</Project>
