@@ -109,7 +109,15 @@ namespace AgentTouchFix
             object list;
             try
             {
-                list = _mCandidates.Invoke(null, new object[] { tapPos });
+                PickMode.EnterUnfilteredQuery();
+                try
+                {
+                    list = _mCandidates.Invoke(null, new object[] { tapPos });
+                }
+                finally
+                {
+                    PickMode.ExitUnfilteredQuery();
+                }
                 _candFailures = 0;
             }
             catch (Exception e)

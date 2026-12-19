@@ -42,6 +42,9 @@ namespace AgentTouchFix
 
         private static int _mode = Exact;        // unified default: skip the 28.8 px radius search
 
+        // Tool snapping and building double-tap use Candidates only as a proposal source and then
+        // apply their own precision rules; they must stay independent of the exact-selection switch.
+        [ThreadStatic] private static int _unfilteredDepth;
         private static int _skipped;             // taps whose radius search was skipped
         private static long _lastLogMs = -100000L;
 
@@ -50,6 +53,16 @@ namespace AgentTouchFix
         internal static string ModeName(int m)
         {
             return m == Exact ? "exact" : "port";
+        }
+
+        internal static void EnterUnfilteredQuery()
+        {
+            _unfilteredDepth++;
+        }
+
+        internal static void ExitUnfilteredQuery()
+        {
+            if (_unfilteredDepth > 0) _unfilteredDepth--;
         }
 
         private static string Short(string s)
@@ -95,9 +108,12 @@ namespace AgentTouchFix
         /// first), and when none of them is a Thing, answer with that list and skip the original.
         /// Everything else - port mode, an unreadable position, no map, out of bounds, or any
         /// failure inside this method - falls through to the untouched game code.
+        /// Internal proposal queries (developer-tool snapping and building double-tap) temporarily
+        /// raise _unfilteredDepth, so the exact-selection switch applies only to real selection taps.
         /// </summary>
         internal static bool Candidates_Prefix<T>(T position, ref List<object> __result)
         {
+            if (_unfilteredDepth > 0) return true;
             if (!TouchFixSettingsMod.PickFixEnabled || Mode != Exact) return true;
             try
             {
