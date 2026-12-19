@@ -40,28 +40,37 @@ decompile Verse.TooltipHandler Assembly-CSharp.dll TooltipHandler.cs
 decompile RimWorldWaylith.Bootstrap RimWorld.dll Bootstrap.cs
 decompile UnityStubs.ModLoadingHooks UnityStubs.dll ModLoadingHooks.cs
 
-# Preserve the real callers of TouchGestureEngine so release/parking decisions are
-# tied to the actual input chain, not inferred from method names alone. Large
-# Assembly-CSharp is recorded as an assembly hit only; the touch UI lives in the
-# smaller port assemblies and is decompiled in full here.
-mkdir -p "$out/PortUI-references"
-: > "$out/TouchGestureEngine.assemblies.txt"
-for dll in "$dlls"/*.dll; do
-  LC_ALL=C grep -aqF 'TouchGestureEngine' "$dll" || continue
+# Preserve the real managed callers and references for the 0.0.47 touch chain.
+# Large Assembly-CSharp is recorded as an assembly hit only; the touch UI lives in
+# the smaller port assemblies, which are decompiled in full here.
+mkdir -p "$out/Touch-references"
+: > "$out/Touch.assemblies.txt"
+for dll in "$dlls"/*.dll "$root"/ci/deps/*.dll; do
   name=$(basename "$dll")
-  printf '%s\n' "$name" >> "$out/TouchGestureEngine.assemblies.txt"
-  [ "$name" != 'Assembly-CSharp.dll' ] || continue
+  hit=0
+  for token in TouchGestureEngine MobileTouchInput TouchSignal QueueMouseMove; do
+    LC_ALL=C grep -aqF "$token" "$dll" || continue
+    printf '%s\t%s\n' "$name" "$token" >> "$out/Touch.assemblies.txt"
+    hit=1
+  done
+  [ "$hit" -eq 1 ] || continue
+  case "$dll" in
+    "$dlls"/Assembly-CSharp.dll) continue ;;
+    "$dlls"/*.dll) ;;
+    *) continue ;;
+  esac
   project_dir=$(mktemp -d)
   "$tool" -p -o "$project_dir" "$dll" > "$out/${name}.project.log"
   while IFS= read -r source; do
     rel=${source#"$project_dir"/}
-    dest="$out/PortUI-references/${name}__$(printf '%s' "$rel" | tr '/\\' '__')"
+    dest="$out/Touch-references/${name}__$(printf '%s' "$rel" | tr '/\\' '__')"
     cp "$source" "$dest"
-  done < <(grep -RIl -E 'TouchGestureEngine|TouchSignal\.Cursor' "$project_dir")
+  done < <(grep -RIl -E 'TouchGestureEngine|MobileTouchInput|TouchSignal|QueueMouseMove|InputSystem\.ResetAllInput' "$project_dir")
   rm -rf "$project_dir"
 done
-cat "$out/TouchGestureEngine.assemblies.txt"
-[ -n "$(ls -A "$out/PortUI-references")" ] || fail "no touch gesture callers found"
+sort -u "$out/Touch.assemblies.txt" -o "$out/Touch.assemblies.txt"
+cat "$out/Touch.assemblies.txt"
+[ -n "$(ls -A "$out/Touch-references")" ] || fail "no touch input references found"
 
 require 'PrepatcherCompat.Install();' "$out/Bootstrap.cs"
 require 'new Action(Injection.ApplyPendingAtFrameBoundary)' "$out/Bootstrap.cs"
