@@ -43,14 +43,14 @@ decompile UnityStubs.ModLoadingHooks UnityStubs.dll ModLoadingHooks.cs
 # Preserve the real managed callers and references for the 0.0.47 touch chain.
 # Large Assembly-CSharp is recorded as an assembly hit only; the touch UI lives in
 # the smaller port assemblies, which are decompiled in full here.
-mkdir -p "$out/Touch-references"
-: > "$out/Touch.assemblies.txt"
+mkdir -p "$out/Input-references"
+: > "$out/Input.assemblies.txt"
 for dll in "$dlls"/*.dll "$root"/ci/deps/*.dll; do
   name=$(basename "$dll")
   hit=0
-  for token in TouchGestureEngine MobileTouchInput TouchSignal QueueMouseMove; do
+  for token in TouchGestureEngine MobileTouchInput TouchSignal QueueMouseMove TextEditMailbox TextEditTarget; do
     LC_ALL=C grep -aqF "$token" "$dll" || continue
-    printf '%s\t%s\n' "$name" "$token" >> "$out/Touch.assemblies.txt"
+    printf '%s\t%s\n' "$name" "$token" >> "$out/Input.assemblies.txt"
     hit=1
   done
   [ "$hit" -eq 1 ] || continue
@@ -72,14 +72,14 @@ for dll in "$dlls"/*.dll "$root"/ci/deps/*.dll; do
   fi
   while IFS= read -r source; do
     rel=${source#"$project_dir"/}
-    dest="$out/Touch-references/${name}__$(printf '%s' "$rel" | tr '/\\' '__')"
+    dest="$out/Input-references/${name}__$(printf '%s' "$rel" | tr '/\\' '__')"
     cp "$source" "$dest"
-  done < <(grep -RIl -E 'TouchGestureEngine|MobileTouchInput|TouchSignal|QueueMouseMove|InputSystem\.ResetAllInput' "$project_dir")
+  done < <(grep -RIl -E 'TouchGestureEngine|MobileTouchInput|TouchSignal|QueueMouseMove|InputSystem\.ResetAllInput|TextEditMailbox|TextEditTarget' "$project_dir")
   rm -rf "$project_dir"
 done
-sort -u "$out/Touch.assemblies.txt" -o "$out/Touch.assemblies.txt"
-cat "$out/Touch.assemblies.txt"
-[ -n "$(ls -A "$out/Touch-references")" ] || fail "no touch input references found"
+sort -u "$out/Input.assemblies.txt" -o "$out/Input.assemblies.txt"
+cat "$out/Input.assemblies.txt"
+[ -n "$(ls -A "$out/Input-references")" ] || fail "no input references found"
 
 require 'PrepatcherCompat.Install();' "$out/Bootstrap.cs"
 require 'new Action(Injection.ApplyPendingAtFrameBoundary)' "$out/Bootstrap.cs"
