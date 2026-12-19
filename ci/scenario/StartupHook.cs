@@ -629,7 +629,7 @@ internal static class StartupHook
             Color naturalDraw = probe.DrawColor;
             Console.Error.WriteLine($"{T} color.made thingID={probe.thingIDNumber} type={probe.GetType().Name} " +
                                     $"cuw={(cuw == null ? "<null>" : "present")} naturalColorDef={(naturalColorDef == "" ? "<null>" : naturalColorDef)} " +
-                                    $"naturalDraw={C(naturalDraw)} traits={(cuw == null || GG.TraitCount(cuw))}");
+                                    $"naturalDraw={C(naturalDraw)} traits={(cuw == null ? 0 : GG.TraitCount(cuw))}");
 
             IntVec3 cell;
             if (!CellFinder.TryFindRandomCellNear(map.Center, map, 30, c => c.Standable(map), out cell)) cell = map.Center;
