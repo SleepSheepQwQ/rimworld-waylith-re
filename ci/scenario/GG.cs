@@ -86,6 +86,18 @@ internal static class GG
     public static void SetSections(MapDrawer d, Section[,] v) => Set(d, "sections", v);
     public static object color(CompUniqueWeapon c) => Get(c, "color");
     public static string ColorDefName(CompUniqueWeapon c) { var o = Get(c, "color"); return o == null ? "" : o.GetType().GetProperty("defName", BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic)?.GetValue(o) as string ?? ""; }
-    public static List<Trait> traits(CompUniqueWeapon c) => (List<Trait>)Get(c, "traits");
+    public static int TraitCount(CompUniqueWeapon c)
+    {
+        object traits = Get(c, "traits");
+        if (traits == null) return 0;
+        if (traits is System.Collections.ICollection collection) return collection.Count;
+        if (traits is System.Collections.IEnumerable sequence)
+        {
+            int count = 0;
+            foreach (object _ in sequence) count++;
+            return count;
+        }
+        return 0;
+    }
     public static void SetColor(CompUniqueWeapon c, object v) => Set(c, "color", v);
 }
