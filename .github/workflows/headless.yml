@@ -75,34 +75,55 @@ jobs:
         with:
           dotnet-version: '10.0.x'
 
-      - name: Build Microsoft.Extensions 11.0.0 closure
+      - name: Restore Microsoft.Extensions 11.0.0 closure
         run: |
           set -euo pipefail
-          rm -f dlls/Microsoft.Extensions.*.dll dlls/System.Text.Json.dll dlls/System.Text.Encodings.Web.dll
+          rm -f dlls/Microsoft.Extensions.*.dll dlls/System.Diagnostics.DiagnosticSource.dll                 dlls/System.IO.Pipelines.dll dlls/System.Text.Encodings.Web.dll dlls/System.Text.Json.dll
           rm -rf /tmp/mleproj
           mkdir -p /tmp/mleproj
-          printf '%s\n' 'System.Console.WriteLine("deps");' > /tmp/mleproj/Program.cs
           printf '%s\n' \
             '<Project Sdk="Microsoft.NET.Sdk">' \
-            '  <PropertyGroup>' \
-            '    <OutputType>Exe</OutputType>' \
-            '    <TargetFramework>net10.0</TargetFramework>' \
-            '    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>' \
-            '  </PropertyGroup>' \
+            '  <PropertyGroup><TargetFramework>net10.0</TargetFramework></PropertyGroup>' \
             '  <ItemGroup>' \
             '    <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="11.0.0" />' \
             '    <PackageReference Include="Microsoft.Extensions.ObjectPool" Version="11.0.0" />' \
             '  </ItemGroup>' \
             '</Project>' > /tmp/mleproj/mleproj.csproj
-          dotnet build /tmp/mleproj/mleproj.csproj -c Release -v minimal
-          for f in /tmp/mleproj/bin/Release/net10.0/*.dll; do
-            [ "$(basename "$f")" = "mleproj.dll" ] && continue
-            cp "$f" dlls/
+          dotnet restore /tmp/mleproj/mleproj.csproj -v minimal
+
+          NUGET_ROOT=/home/runner/.nuget/packages
+          packages=(
+            microsoft.extensions.configuration
+            microsoft.extensions.configuration.abstractions
+            microsoft.extensions.configuration.binder
+            microsoft.extensions.dependencyinjection
+            microsoft.extensions.dependencyinjection.abstractions
+            microsoft.extensions.logging
+            microsoft.extensions.logging.abstractions
+            microsoft.extensions.logging.configuration
+            microsoft.extensions.logging.console
+            microsoft.extensions.objectpool
+            microsoft.extensions.options
+            microsoft.extensions.options.configurationextensions
+            microsoft.extensions.primitives
+            system.diagnostics.diagnosticsource
+            system.io.pipelines
+            system.text.encodings.web
+            system.text.json
+          )
+          for pkg in "${packages[@]}"; do
+            src="$NUGET_ROOT/$pkg/11.0.0/lib/net10.0"
+            [ -d "$src" ] || { echo "ERROR: missing $src" >&2; exit 1; }
+            for f in "$src"/*.dll; do
+              cp "$f" dlls/
+            done
           done
+
           test -s dlls/Microsoft.Extensions.Logging.Console.dll
           test -s dlls/Microsoft.Extensions.ObjectPool.dll
+          test -s dlls/System.Diagnostics.DiagnosticSource.dll
           test -s dlls/System.Text.Json.dll
-          ls -l dlls/Microsoft.Extensions.*.dll dlls/System.Text.Json.dll
+          ls -l dlls/Microsoft.Extensions.*.dll dlls/System.Diagnostics.DiagnosticSource.dll                 dlls/System.IO.Pipelines.dll dlls/System.Text.Encodings.Web.dll dlls/System.Text.Json.dll
 
       - name: Toolchain
         run: |
