@@ -7,16 +7,18 @@ using Verse;
 namespace AgentTouchFix
 {
     /// <summary>
-    /// v10: files/game/agenttouchfix.pick decides what PortUI's own candidate search is allowed to
-    /// do when a tap lands on a map cell.
+    /// v10/v12: the unified "Precise entity selection" switch decides whether PortUI's own
+    /// candidate search may add nearby entities when a tap lands on a cell. The optional file
+    /// files/game/agenttouchfix.pick can override that choice for tooling compatibility.
     ///
-    ///   port  (default, also used when the file is absent) - untouched, exactly as shipped.
+    ///   port - untouched, exactly as shipped.
     ///         PortUI.MobileSelectionController.Candidates takes everything selectable on the
     ///         tapped cell and, when that cell holds no Thing at all, additionally scans the 5x5
     ///         cells around it and inserts every Thing within 28.8 px of the tap in FRONT of the
     ///         cell's own contents, nearest first. That radius search - not the mod's developer-tool
     ///         snapping - is what makes a tap on empty ground "jump to the nearest entity".
-    ///   exact - the radius search is skipped. When the tapped cell holds no selectable Thing the
+    ///   exact (default when the unified switch is on) - the radius search is skipped. When the
+    ///         tapped cell holds no selectable Thing the
     ///         candidate list contains only what is really on that cell (a zone or a plan, usually
     ///         nothing at all), so a tap on empty ground selects nothing and the raw tapped position
     ///         is used. When the cell does hold something the original method runs untouched - its
@@ -27,9 +29,8 @@ namespace AgentTouchFix
     /// this switch says.
     ///
     /// Read once from Bootstrap. The prefix is installed in both modes (so the log always names the
-    /// mode); in port mode it returns true immediately and the game behaves as if the mod were not
-    /// there. It either replaces the result with the tapped cell's own list (skip) or lets the
-    /// original run - it never rewrites the arguments.
+    /// mode). If the unified switch is off or the file selects port, it returns true immediately;
+    /// otherwise it replaces the result with the tapped cell's own list and never rewrites args.
     /// </summary>
     internal static class PickMode
     {
@@ -39,7 +40,7 @@ namespace AgentTouchFix
         /// <summary>Same folder as agenttouchfix.log / .diag / .snap / .tips.</summary>
         internal const string ModePath = "/data/data/com.ports1de.waylith/files/game/agenttouchfix.pick";
 
-        private static int _mode = Port;         // port == ship behaviour
+        private static int _mode = Exact;        // unified default: skip the 28.8 px radius search
 
         private static int _skipped;             // taps whose radius search was skipped
         private static long _lastLogMs = -100000L;
@@ -72,14 +73,14 @@ namespace AgentTouchFix
             }
 
             string s = raw == null ? "" : raw.Trim().ToLowerInvariant();
-            int m = Port;
-            if (s.StartsWith("exact")) m = Exact;
-            else if (s.StartsWith("port")) m = Port;
-            else if (s.Length > 0) Refl.Warn("pick switch '" + Short(s) + "' not understood (port/exact) - using port");
+            int m = Exact;
+            if (s.StartsWith("port")) m = Port;
+            else if (s.StartsWith("exact")) m = Exact;
+            else if (s.Length > 0) Refl.Warn("pick switch '" + Short(s) + "' not understood (port/exact) - using exact");
 
             _mode = m;
             Refl.Info("pick mode=" + ModeName(m)
-                + (raw == null ? " (no " + ModePath + ", default port: PortUI's own radius search)" : " (" + ModePath + " = '" + Short(s) + "')"));
+                + (raw == null ? " (no " + ModePath + ", default exact: skip PortUI's 28.8 px radius search)" : " (" + ModePath + " = '" + Short(s) + "')"));
         }
 
         // ================================================================ PortUI.Candidates prefix
@@ -97,8 +98,7 @@ namespace AgentTouchFix
         /// </summary>
         internal static bool Candidates_Prefix<T>(T position, ref List<object> __result)
         {
-            if (!TouchFixSettingsMod.PickFixEnabled) return true;
-            // Unified settings switch directly selects exact mode.
+            if (!TouchFixSettingsMod.PickFixEnabled || Mode != Exact) return true;
             try
             {
                 object boxed = position;                    // boxes UnityEngine.Vector3

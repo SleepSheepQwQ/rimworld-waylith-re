@@ -1,269 +1,281 @@
-# AgentTouchFix
+# WTIO Unified Touch Fix
 
-**RimWorld 1.7 安卓移植版（Waylith 引擎）的触控修复模组，外加一整套离线验证工具链。**
-Runtime touch fixes for the RimWorld 1.7 Android port (Waylith engine), plus the offline harnesses that prove them.
-**Патчи сенсорного ввода для андроид-порта RimWorld 1.7 (движок Waylith) и стенды, которые их доказывают.**
+Runtime touch-input fixes for **RimWorld 1.7** on the Waylith Android port `com.ports1de.waylith` (`0.0.47`). This is the unified WTIO build that combines the original AgentTouchFix work with the WTIO adaptation.
 
+No vanilla DLL is recompiled, patched on disk, or shipped. The mod installs Harmony patches at runtime, fails soft when a target is absent, and writes a file log for diagnosis.
 
----
+[English](#english) | [中文](#中文) | [Русский](#русский)
+
 ## English
 
-### What this is
+### Status
 
-AgentTouchFix repairs the places where the Android port of RimWorld fights its own interface: developer tools that never fire on a tap, a pointer that stays held after a pinch, checkboxes that snap back on their own, IME text that vanishes, keys that stay pressed after the app loses focus, blank build-menu icons.
+- Current branch: `port/0.0.47-touchlayer`; version `1.26.0`.
+- The always-on `ci` workflow builds the mod, runs pure-logic and host-assertion checks, and runs `contract-0047` against the real 0.0.47 DLLs.
+- The `headless` workflow boots the real managed host with the mod enabled and checks the mod's startup log. It does not simulate touch gestures.
+- Real-device interaction testing is the final acceptance gate before a release. Do not treat the headless host as a device result.
 
-Nothing in the shipped game is edited. No DLL is recompiled, patched on disk, or redistributed: every fix is a runtime Harmony patch, registered by name, and each one fails soft — a missing target costs one log line, and the remaining patches keep working. On desktop RimWorld the mod is inert.
+### Package
 
-| Item | Value |
+| item | value |
 |---|---|
-| Mod / folder | `AgentTouchFix` (`Mods/AgentTouchFix`) |
-| packageId | `sleepsheep.waylith.agenttouchfix` |
-| Target | RimWorld 1.7, Android port `com.ports1de.waylith` (requires PortUI / RwHost) |
-| Metadata version | `1.25.0` (`mod/About.xml`) |
-| Build | .NET SDK 10, `dotnet build -c Release` |
+| Mod name | `WTIO Unified Touch Fix` |
+| packageId | `sleepsheep.waylith.wtio` |
+| Assembly | `WTIOUnifiedTouchFix.dll` |
+| Target | RimWorld 1.7, Waylith Android port `0.0.47` (`com.ports1de.waylith`) |
+| Version | `1.26.0` |
+| Build | .NET SDK 10, GitHub Actions |
+| License | MIT ([LICENSE](LICENSE)) |
 
 ### Install
 
-Unpack `AgentTouchFix.zip` into `Mods/` so that it reads `AgentTouchFix/About.xml` and `AgentTouchFix/Assemblies/AgentTouchFix.dll`, enable it, restart. No prerequisites: Harmony 3 ships with the game.
+Unpack `WTIOUnifiedTouchFix.zip` into `Mods/` so the package layout is:
+
+```text
+Mods/WTIOUnifiedTouchFix/About/About.xml
+Mods/WTIOUnifiedTouchFix/Assemblies/WTIOUnifiedTouchFix.dll
+```
+
+Enable the mod and restart the game. Disable the original AgentTouchFix and any standalone WTIO modules before enabling this package. No other prerequisite is required; Harmony 3 ships with the game.
 
 ### What it fixes
 
-1. **Developer tools respond to touch** — the tapped cell is pinned for the armed tool, long press disarms it (the touch equivalent of the right button), and guards stop double firing and selection sticking.
-2. **The pointer no longer sticks after a two-finger gesture** — gesture state and camera accumulators are reset, the remaining finger is re-armed as a pan or pinch, and leftover zoom is cleared.
-3. **Silent by default** — nothing reaches the in-game console, so no error dialog; the log goes to `files/game/agenttouchfix.log` (1 MB rotation) and is mirrored to `/sdcard/Download/agenttouchfix.log` for shell access.
-4. **Snapping only when the tap really aimed** — inside the footprint, or within 16 dp and never more than half a cell; empty ground stays empty; a single selection is used when nothing is under the finger.
-5. **Tooltips release with the finger** — the virtual cursor is parked off screen on release, with suppression as a second line of defence; a deliberate half-second hold still shows the description.
-6. **Double-tapping a building selects all of that kind on screen** — the second tap within 400 ms is handled by the mod, exactly as a desktop double click.
-7. **IME text is no longer dropped** — when the exact field match fails, a single answer from the same window is accepted; this is what made Chinese input look broken.
-8. **Input is released on focus loss, pause and surface recreation** — mouse buttons and keys, so WASD and Shift stop dragging the pawn around.
-9. **Lifting one button no longer releases the others** — only the button that actually went up, which also removes phantom clicks.
-10. **A tap on empty ground no longer jumps to the nearest entity** — `exact` mode skips the port's 28.8 px radius search.
-11. **Read-only texture counters** — decode, down-shift, fallback, eviction and residency moves are counted for evidence, changing no behaviour.
-12. **In-use textures are kept out of the eviction sweep** — `grace` spares small textures and anything used in the last 15 seconds; cold large textures are still evicted.
-13. **Checkboxes stop snapping back** — the port delivers one tap as press + release + a phantom second press; the phantom one within 90 ms and 24 px is swallowed, a genuine second tap still goes through.
+1. **Developer tools respond to touch** — the tapped cell and position are pinned for the armed tool, long press disarms it, and same-frame double firing is blocked.
+2. **Two-finger gesture recovery** — Waylith 0.0.47's `TouchGestureEngine.SecondUp` leaves the engine in `Ignore` while a finger is still down. The mod keeps that state as a marker and re-arms the remaining finger as a pan on its next `Move`. Older `RwHost` builds retain their original re-arm path.
+3. **Tooltip and cursor release** — tooltips are suppressed after a tap, allowed after a deliberate 500 ms hold, and the virtual cursor is moved off screen after the gesture ends. On 0.0.47 the cursor backend is `UnityEngine.InputSystem.InputSystem.QueueMouseMove(-1, -1)`.
+4. **Precise entity selection** — enabled by default. A tap on an empty cell skips PortUI's 5×5 / 28.8 px radius search and stays on the tapped cell. The optional `.pick` file can override the mode to `port`.
+5. **Checkbox interaction fix** — swallows the port's phantom second press that makes checkboxes snap back.
+6. **IME text recovery** — experimental and disabled by default. When enabled and the game restarts, a commit from the same window is accepted if the exact field geometry changed.
+7. **Building double-tap selection** — a second tap on the same building within 400 ms selects matching buildings on screen.
+8. **Legacy input lifecycle fixes** — mouse-button and held-key release on the older `RwHost` host. On 0.0.47 these switches show `N/A` because `WindowInputBridge.OnFocusChanged` resets `InputSystem` upstream.
+9. **Silent file logging** — no in-game error dialog for normal operation. Logs rotate at 1 MB at `/data/data/com.ports1de.waylith/files/game/agenttouchfix.log`; a best-effort copy is written to `/sdcard/Download/agenttouchfix.log`.
 
-### Switches
+The mod does **not** include texture/memory governor patches, icon/glyph fixes, or a desktop-RimWorld touch layer. Those are separate concerns or were deliberately removed.
 
-All live in `files/game/`, are plain text, and are read once at startup — a change needs a restart.
+### Settings
+
+In-game settings are available under **Mod settings → WTIO Unified**:
+
+| Switch | Default | Notes |
+|---|---|---|
+| Checkbox interaction | ON | Shows `N/A` if `Verse.Widgets.ToggleInvisibleDraggable` is absent |
+| Experimental IME | OFF | Requires a restart; compiled by default |
+| Persistent tooltip / cursor parking | ON | `park` mode is the default |
+| Multi-touch / pointer recovery | ON | Shows `N/A` if the gesture engine is absent |
+| Developer tool input | ON | Developer-tool tap and long-press handling |
+| Building double-tap selection | ON | 400 ms double-tap window |
+| Legacy mouse button release | ON / `N/A` | `N/A` on 0.0.47 |
+| Precise entity selection | ON | Exact-cell selection; `agenttouchfix.pick=port` restores PortUI behavior |
+| Legacy lifecycle recovery | ON / `N/A` | `N/A` on 0.0.47; upstream resets input on focus loss |
+
+Advanced startup files live in `/data/data/com.ports1de.waylith/files/game/` and are read once at startup. The `agenttouchfix.*` filenames are retained for upgrade compatibility:
 
 | File | Values | Default | Effect |
 |---|---|---|---|
-| `agenttouchfix.snap` | `auto` / `always` / `off` | `auto` | how a tool tap snaps |
-| `agenttouchfix.tips` | `park` / `suppress` / `off` | `park` | how tooltips are released |
-| `agenttouchfix.pick` | `port` / `exact` | `port` | whether an empty-ground tap searches neighbours |
-| `agenttouchfix.texkeep` | `grace` / `on` / `off` | `grace` | how much eviction is held back |
-| `agenttouchfix.texsmall` | bytes, `0` disables | `1048576` | "small texture" threshold |
-| `agenttouchfix.texgrace` | frames, 60–3600 | `900` | "recently used" window |
-| `agenttouchfix.diag` | file present | absent | verbose diagnostics, console mirroring |
-| `agenttouchfix.notoggle` | file present | absent | disables fix 13 (also `AGENTTOUCHFIX_NOTOGGLE=1`) |
+| `agenttouchfix.snap` | `auto` / `always` / `off` | `auto` | Developer-tool target snapping |
+| `agenttouchfix.tips` | `park` / `suppress` / `off` | `park` | Tooltip release behavior |
+| `agenttouchfix.pick` | `exact` / `port` | `exact` | Exact-cell selection override |
+| `agenttouchfix.diag` | file present | absent | Redirect diagnostic lines to the in-game console as well |
+| `agenttouchfix.notoggle` | file present | absent | Disable the checkbox fix (also `AGENTTOUCHFIX_NOTOGGLE=1`) |
 
-### Repository layout
+### Verification
 
-```
-mod/            the mod itself (About.xml + Source/)
-devzh/          second mod: Dev Mode Chinese, 227 labels
-docs/           loading-chain facts, unique weapon icons, DDS census
-BUILD.md        build notes and version record (v5 -> v41)
-dlls/           compile-time game assemblies (never shipped with the mod)
-tests/          Harmony binding probes, run before the build
-defgraphic/     decompiled assembly and the def -> graphic findings
-host/ res/ flow/ flowb/ iconexec/ mat/   assertions over the real binaries and real code
-pipe/ pipe_cpu/ vk/                      the icon pipeline at pixel level (software Vulkan / CPU)
-atlasfix/ extfb/ ddsfix/ ddsalt/         single-question probes for textures, atlases, DDS
-ci/             a headless host that runs the real port on plain Linux
-.github/        43 workflows, one per question
-```
-
-### Documentation
-
-- `docs/LOADING-FACTS.md` — settled facts about mod loading, so they are not re-derived
-- `docs/UNIQUE-WEAPON-ICON.md` — the unique-weapon icon chain and its known exclusions
-- `docs/DDS-UNIQUE-WEAPONS.md` — census of all 128 textures; the BC5 mask assumption disproved
-- `BUILD.md` — per-version patch list, verification method and known risks
+- **`ci` (always on):** builds the mod, runs the Harmony generic-prefix probe, runs the GUI-button/toggle logic probes, runs host static assertions, and runs `contract-0047` which decompiles the 0.0.47 `PortUI.dll`, `RimWorld.dll`, `UnityStubs.dll`, and `Assembly-CSharp.dll` types and asserts the exact enum and method contracts used by the mod.
+- **`headless`:** assembles the real managed game host on Linux, uses the real `Waylith.Windowing.dll` committed at `ci/deps/Waylith.Windowing.dll` (CI-only), boots with `WTIO Unified Touch Fix` active, and checks the startup log for `TouchSignal` resolution, live gesture-state values, the InputSystem cursor backend, and `patch summary: ... failed=0`.
+- **Still required before a release:** real Android device runs with base game, fix-only, diagnostic-only, fix+diagnostic, and a production mod set; verify cold start, focus loss, two-finger gestures, tooltips, selection, checkboxes, IME, and native crash/ANR behavior. The headless host does not prove those interactions.
 
 ### Limits
 
-With a build or designator tool active, a developer-tool tap does nothing — press Escape first. Taps outside the map are ignored. The mod pins the "mouse cell", not the full map position. Measurement tools, classic touch controls and sequences of three or more fingers are not handled. The native mouse buffer has a single slot and can collapse a press/release pair before managed code sees it.
+- Waylith 0.0.47 is the supported target; earlier `RwHost` builds use the legacy compatibility paths and are not the primary test target.
+- Measurement tools, classic touch controls, and sequences of three or more fingers are not fully covered.
+- The native mouse buffer has a single slot and can collapse a press/release pair before managed code sees it.
+- Device lifecycle and touch-interaction claims remain unverified until the device gate is recorded.
+
+### Repository layout
+
+```text
+mod/                         mod source and project (built as WTIOUnifiedTouchFix.dll)
+ci/                          contract checks, headless harness, DLL fetch script, CI-only dependencies
+ci/deps/Waylith.Windowing.dll real 0.0.47 game assembly used only by the headless host
+.github/workflows/ci.yml      build + contract + logic + host assertions
+.github/workflows/headless.yml real managed host boots, including mod-load gate
+host/                         metadata/static assertions over the real game assemblies
+tests/HarmonyProbe/           Harmony binding probes
+docs/                         historical loading/icon analysis notes
+BUILD.md                      current build and verification record
+```
 
 ### License
 
-There is no LICENSE file yet. Until the author states otherwise, treat the repository as all rights reserved.
+MIT. See [LICENSE](LICENSE). Redistribution and derivative works are allowed provided the copyright and permission notice are retained.
 
 ---
-<details>
-<summary>中文</summary>
+
+<a id="中文"></a>
 
 ## 中文
 
-### 这是什么
+### 状态
 
-AgentTouchFix 修的是 RimWorld 安卓移植版里"触屏和游戏界面逻辑互相打架"的地方：开发者工具点了没反应、双指手势后指针卡死、复选框自己弹回去、输入法打的字消失、切出游戏后按键一直按着、建造菜单图标空白。
+- 当前分支：`port/0.0.47-touchlayer`；版本 `1.26.0`。
+- 常驻 `ci` 工作流负责构建、纯逻辑探针、宿主静态断言，以及 `contract-0047` 对真实 0.0.47 DLL 的类型和签名契约检查。
+- `headless` 工作流会在真实托管游戏宿主中加载本模组，检查启动日志；它不模拟触控手势。
+- 发布前仍必须在真实 Android 设备上完成交互矩阵验证，不能把无头宿主结果当作设备结果。
 
-游戏本体一个文件都不改：不重编译、不落盘打补丁、不分发任何 DLL。全部是运行时 Harmony 补丁，按名字注册，失败就软着陆——只往日志写一行，其余补丁继续工作。桌面版上完全惰性。
+### 安装信息
 
 | 项目 | 值 |
 |---|---|
-| 模组名 / 目录 | `AgentTouchFix`（`Mods/AgentTouchFix`） |
-| packageId | `sleepsheep.waylith.agenttouchfix` |
-| 目标 | RimWorld 1.7，安卓移植版 `com.ports1de.waylith`（需 PortUI / RwHost 存在） |
-| 元数据版本 | `1.25.0`（`mod/About.xml`） |
-| 构建 | .NET SDK 10，`dotnet build -c Release` |
+| 模组名 | `WTIO Unified Touch Fix` |
+| packageId | `sleepsheep.waylith.wtio` |
+| 程序集 | `WTIOUnifiedTouchFix.dll` |
+| 目标 | RimWorld 1.7，Waylith Android 移植版 `0.0.47`（`com.ports1de.waylith`） |
+| 版本 | `1.26.0` |
+| 构建 | .NET SDK 10，GitHub Actions |
+| 许可 | MIT（[LICENSE](LICENSE)） |
 
 ### 安装
 
-把发布包 `AgentTouchFix.zip` 解到 `Mods/`，确认结构为 `AgentTouchFix/About.xml` 与 `AgentTouchFix/Assemblies/AgentTouchFix.dll`，在模组列表里启用，重启游戏。不需要额外前置，Harmony 3 由游戏自带。
+将 `WTIOUnifiedTouchFix.zip` 解压到 `Mods/`，使目录结构为：
+
+```text
+Mods/WTIOUnifiedTouchFix/About/About.xml
+Mods/WTIOUnifiedTouchFix/Assemblies/WTIOUnifiedTouchFix.dll
+```
+
+启用模组并重启游戏。启用前请禁用原版 AgentTouchFix 和独立的 WTIO 模组。不需要额外前置，Harmony 3 随游戏提供。
 
 ### 修复内容
 
-1. **开发者工具可用触控**——把手指点的格钉给已上膛的工具，长按卸下工具（等于鼠标右键），防止重复触发与选中粘住。
-2. **双指手势后指针不再卡死**——重置手势状态与相机累积量，剩下的手指重新挂成拖动或捏合，顺手清掉残留缩放。
-3. **默认静默**——不写游戏控制台，因此不会弹错误对话框；日志落在 `files/game/agenttouchfix.log`（1 MB 轮转），并额外镜像一份到 `/sdcard/Download/agenttouchfix.log` 方便用 Termux 直接看。
-4. **命中才吸附**——必须点进实体轮廓，或屏幕位置 16 dp 内且不超过半格；空地点空；只有一个选中对象时改用它。
-5. **提示框随手指离开**——松手后把虚拟光标推出屏幕，必要时再叠加一层抑制；按住半秒仍可看说明。
-6. **双击建筑选中全屏同类**——400 ms 内的第二次点在模组内处理，等价于桌面双击。
-7. **输入法文本不再丢**——精确匹配失败时接受同窗口的单次回应，中文输入的重灾区就此解决。
-8. **失焦 / 暂停 / 重建画面时释放输入**——鼠标键与按键一并释放，WASD、Shift 不会卡住把小人拖走。
-9. **抬一个键不再连带释放其它**——只释放真正抬起的那一个，顺带消掉幽灵点击。
-10. **点空地不再跳到最近实体**——`exact` 模式跳过移植层那圈 28.8 px 半径搜索。
-11. **只读纹理计数器**——数解码、降级、回退、逐出、驻留搬迁，为灰块 / 闪烁 / 错乱纹理取证，不改任何行为。
-12. **在用纹理不被自动逐出**——`grace` 模式放过小纹理与近 15 秒内用过的纹理，冷的大纹理照旧逐出。
-13. **复选框不再自己弹回**——移植层一次点击会送出"按下 + 抬起 + 又一次按下"，第二次按下把值弹回去；模组吞掉 90 ms / 24 px 内的幽灵那一下，真正的第二次点击照常生效。
+1. **开发者工具支持触控**——工具会使用点击的格子和地图位置，长按卸下工具，并防止同帧重复触发。
+2. **双指手势恢复**——Waylith 0.0.47 的 `TouchGestureEngine.SecondUp` 会把引擎留在 `Ignore`，而剩余手指仍在屏幕上。模组保留这个状态作为标记，并在下一次 `Move` 时把剩余手指重新挂成 pan。旧 `RwHost` 构建保留原有恢复路径。
+3. **提示框与光标释放**——点击后抑制提示框，有意按住 500 ms 后允许显示；手势结束后把虚拟光标移出屏幕。0.0.47 使用 `UnityEngine.InputSystem.InputSystem.QueueMouseMove(-1, -1)`。
+4. **精确实体选择**——默认开启。点击空格子时跳过 PortUI 的 5×5 / 28.8 px 搜索，停留在实际点击格。可用 `.pick` 文件强制切回 `port`。
+5. **复选框修复**——吞掉移植层重复发送的第二次按下，避免复选框自己弹回。
+6. **IME 文本恢复**——实验功能，默认关闭；启用后需要重启。精确字段匹配失败时，接受同窗口的一次输入法提交。
+7. **建筑双击多选**——同一建筑 400 ms 内第二次点击会选中屏幕内同类建筑。
+8. **旧版输入生命周期修复**——旧 `RwHost` 宿主上的鼠标键/按键释放。0.0.47 的 `WindowInputBridge.OnFocusChanged` 已在上游调用 `InputSystem.ResetAllInput`，因此相关开关显示 `N/A`。
+9. **静默文件日志**——正常运行不弹游戏错误框。日志写到 `/data/data/com.ports1de.waylith/files/game/agenttouchfix.log`，1 MB 轮转，并尽力镜像到 `/sdcard/Download/agenttouchfix.log`。
 
-### 开关
+本模组不包含纹理/内存治理补丁、图标/字形修复或桌面版触控层；那些是独立问题或已被明确移除。
 
-全部放在 `files/game/`，纯文本，启动时读一次，改了要重启。
+### 设置
+
+游戏内 **Mod settings → WTIO Unified** 中的开关：
+
+| 开关 | 默认 | 说明 |
+|---|---|---|
+| 复选框交互 | 开 | 目标不存在时显示 `N/A` |
+| 实验性 IME | 关 | 需要重启；默认编译进程序集 |
+| 提示框持久化 / 光标停车 | 开 | 默认 `park` |
+| 多指 / 指针恢复 | 开 | 手势引擎不存在时显示 `N/A` |
+| 开发者工具输入 | 开 | 开发者工具触控和长按 |
+| 建筑双击选择 | 开 | 400 ms 窗口 |
+| 旧版鼠标按钮释放 | 开 / `N/A` | 0.0.47 上为 `N/A` |
+| 精确实体选择 | 开 | 精确格子选择；写入 `agenttouchfix.pick=port` 可恢复移植层行为 |
+| 旧版生命周期恢复 | 开 / `N/A` | 0.0.47 上为 `N/A`，焦点失焦由上游重置 |
+
+高级启动文件位于 `/data/data/com.ports1de.waylith/files/game/`，只在启动时读取一次；`agenttouchfix.*` 文件名为了兼容旧版本而保留：
 
 | 文件 | 取值 | 默认 | 作用 |
 |---|---|---|---|
-| `agenttouchfix.snap` | `auto` / `always` / `off` | `auto` | 工具点击如何吸附 |
+| `agenttouchfix.snap` | `auto` / `always` / `off` | `auto` | 开发者工具吸附 |
 | `agenttouchfix.tips` | `park` / `suppress` / `off` | `park` | 提示框释放方式 |
-| `agenttouchfix.pick` | `port` / `exact` | `port` | 点空地是否搜索周围格子 |
-| `agenttouchfix.texkeep` | `grace` / `on` / `off` | `grace` | 自动逐出拦住多少 |
-| `agenttouchfix.texsmall` | 字节，`0` 关闭规则 | `1048576` | "小纹理"阈值 |
-| `agenttouchfix.texgrace` | 帧，60–3600 | `900` | "最近用过"窗口 |
-| `agenttouchfix.diag` | 文件存在 | 不存在 | 详细诊断并镜像到控制台 |
-| `agenttouchfix.notoggle` | 文件存在 | 不存在 | 关闭第 13 项（也可用环境变量 `AGENTTOUCHFIX_NOTOGGLE=1`） |
+| `agenttouchfix.pick` | `exact` / `port` | `exact` | 精确选择覆盖 |
+| `agenttouchfix.diag` | 文件存在 | 不存在 | 诊断日志也输出到游戏控制台 |
+| `agenttouchfix.notoggle` | 文件存在 | 不存在 | 关闭复选框修复（也支持 `AGENTTOUCHFIX_NOTOGGLE=1`） |
 
-### 仓库结构
+### 验证
 
-```
-mod/            AgentTouchFix 本体（About.xml + Source/）
-devzh/          第二个模组：开发者模式汉化（227 条标签）
-docs/           加载链事实、独特武器图标、DDS 普查
-BUILD.md        构建与版本记录（v5 → v41）
-dlls/           编译期引用的游戏程序集（不随模组分发）
-tests/          Harmony 绑定探针，构建前先跑
-defgraphic/     反编译程序集与"定义 → 图形"解析层实测
-host/ res/ flow/ flowb/ iconexec/ mat/   针对真实二进制与真实代码的断言
-pipe/ pipe_cpu/ vk/                     图标管线的像素级验证（软件 Vulkan / CPU）
-atlasfix/ extfb/ ddsfix/ ddsalt/        纹理、图集、DDS 格式的单项验证
-ci/             在普通 Linux 上跑真实移植版的无头宿主
-.github/        43 条工作流，每个问题一条
-```
-
-### 文档
-
-- `docs/LOADING-FACTS.md`——模组加载的既定事实，避免重复推导
-- `docs/UNIQUE-WEAPON-ICON.md`——独特武器图标链路与已知排除项
-- `docs/DDS-UNIQUE-WEAPONS.md`——128 张纹理全量普查，推翻 BC5 掩码假设
-- `BUILD.md`——每一版的补丁清单、验证方式与已知风险
+- **`ci`：** 构建模组、运行 Harmony 通用前缀探针、GUI 复选框/拖动逻辑测试、宿主静态断言，并运行 `contract-0047`：反编译真实 0.0.47 的 `PortUI.dll`、`RimWorld.dll`、`UnityStubs.dll` 和 `Assembly-CSharp.dll`，校验模组依赖的枚举与签名。
+- **`headless`：** 在 Linux 上组装真实托管宿主，使用仓库 `ci/deps/Waylith.Windowing.dll` 中的真实 0.0.47 游戏程序集（仅 CI 使用），在启用 `WTIO Unified Touch Fix` 的情况下启动，并检查 `TouchSignal` 解析、手势状态枚举值、InputSystem 光标后端以及 `patch summary: ... failed=0`。
+- **发布前仍需完成：** 在真实 Android 设备上分别运行基础游戏、仅修复模组、仅诊断、修复+诊断以及正式模组组合；验证冷启动、失焦、双指手势、提示框、选择、复选框、IME 以及原生崩溃/ANR。无头宿主不能证明这些交互。
 
 ### 边界
 
-有设计器 / 建造工具激活时，开发者工具那一下点不动，先按 Esc。地图外点击无操作。模组钉住"鼠标所在格"，不钉完整地图坐标。测量工具、经典触控模式、三指以上手势不处理。原生鼠标缓冲只有单槽，可能在托管代码之前就把按下与抬起折叠。
+- 主要支持 Waylith 0.0.47；旧 `RwHost` 构建保留兼容路径，但不是当前主要验证目标。
+- 测量工具、经典触控模式、三指及以上手势未完整覆盖。
+- 原生鼠标缓冲只有单槽，可能在托管代码看到前折叠按下/抬起事件。
+- 在设备验收记录完成前，触控交互和设备生命周期结论仍属于未验证。
+
+### 仓库结构
+
+```text
+mod/                         模组源码与工程（编译为 WTIOUnifiedTouchFix.dll）
+ci/                          契约检查、无头宿主、DLL 下载与 CI 专用依赖
+ci/deps/Waylith.Windowing.dll 仅 headless 使用的真实 0.0.47 游戏程序集
+.github/workflows/ci.yml      构建 + 契约 + 逻辑 + 宿主断言
+.github/workflows/headless.yml 真实托管宿主启动（含模组加载门禁）
+host/                        针对真实游戏程序集的静态断言
+tests/HarmonyProbe/          Harmony 绑定探针
+docs/                        历史加载/图标分析记录
+BUILD.md                     当前构建与验证记录
+```
 
 ### 许可
 
-仓库目前没有 LICENSE 文件。在作者明确授权之前，请视为保留所有权利。
+MIT，见 [LICENSE](LICENSE)。允许再分发和修改，但必须保留版权与许可声明。
 
 ---
-</details>
 
-<details>
-<summary>Русский</summary>
+<a id="русский"></a>
 
 ## Русский
 
-### Что это
+### Статус
 
-AgentTouchFix чинит места, где андроид-порт RimWorld спорит со своим же интерфейсом: инструменты разработчика, которые не срабатывают по тапу; указатель, застревающий после «щепотки»; галочки, которые сами отскакивают назад; текст из клавиатуры, который пропадает; клавиши, остающиеся нажатыми после потери фокуса; пустые иконки в меню строительства.
+- Текущая ветка: `port/0.0.47-touchlayer`; версия `1.26.0`.
+- Постоянный workflow `ci` собирает мод, запускает логические проверки, статические проверки хоста и `contract-0047` по реальным DLL 0.0.47.
+- Workflow `headless` загружает мод в реальном управляемом хосте и проверяет журнал запуска; он не имитирует сенсорные жесты.
+- Перед релизом обязательно тестирование на реальном Android-устройстве: результаты headless не доказывают поведение на устройстве.
 
-Ни один файл игры не правится. Ни одна DLL не перекомпилируется, не патчится на диске и не распространяется: все исправления — рантайм-патчи Harmony, зарегистрированные по имени, и каждый падает мягко: отсутствующая цель стоит одной строки в логе, остальные патчи работают. На десктопной версии мод инертен.
+### Пакет и установка
 
 | Параметр | Значение |
 |---|---|
-| Мод / папка | `AgentTouchFix` (`Mods/AgentTouchFix`) |
-| packageId | `sleepsheep.waylith.agenttouchfix` |
-| Цель | RimWorld 1.7, андроид-порт `com.ports1de.waylith` (нужны PortUI / RwHost) |
-| Версия в метаданных | `1.25.0` (`mod/About.xml`) |
-| Сборка | .NET SDK 10, `dotnet build -c Release` |
+| Мод | `WTIO Unified Touch Fix` |
+| packageId | `sleepsheep.waylith.wtio` |
+| Сборка | `WTIOUnifiedTouchFix.dll` |
+| Цель | RimWorld 1.7, Waylith Android `0.0.47` (`com.ports1de.waylith`) |
+| Версия | `1.26.0` |
+| Лицензия | MIT ([LICENSE](LICENSE)) |
 
-### Установка
+Распакуйте `WTIOUnifiedTouchFix.zip` в `Mods/`:
 
-Распакуйте `AgentTouchFix.zip` в `Mods/` так, чтобы получилось `AgentTouchFix/About.xml` и `AgentTouchFix/Assemblies/AgentTouchFix.dll`, включите мод и перезапустите игру. Ничего дополнительно не нужно: Harmony 3 идёт вместе с игрой.
+```text
+Mods/WTIOUnifiedTouchFix/About/About.xml
+Mods/WTIOUnifiedTouchFix/Assemblies/WTIOUnifiedTouchFix.dll
+```
+
+Включите мод и перезапустите игру. Отключите исходный AgentTouchFix и отдельные WTIO-моды. Harmony 3 уже поставляется с игрой.
 
 ### Что исправлено
 
-1. **Инструменты разработчика работают по касанию** — ячейка под пальцем закрепляется за заряженным инструментом, долгое нажатие снимает его (аналог правой кнопки), защита не даёт выстрелить дважды и не даёт выделению залипнуть.
-2. **Указатель не застревает после жеста двумя пальцами** — состояние жеста и накопители камеры сбрасываются, оставшийся палец снова включается как панорамирование или «щепотка», остаточный зум убирается.
-3. **По умолчанию тишина** — в консоль игры ничего не пишется, окна ошибок нет; лог идёт в `files/game/agenttouchfix.log` (ротация 1 МБ) и дублируется в `/sdcard/Download/agenttouchfix.log` для доступа из оболочки.
-4. **Привязка только при реальном попадании** — внутрь контура объекта либо в пределах 16 dp и никогда дальше половины клетки; пустая земля остаётся пустой; при единственном выделении используется оно.
-5. **Подсказки отпускают палец** — виртуальный курсор уводится за экран, подавление работает как второй рубеж; удержание в полсекунды по-прежнему показывает описание.
-6. **Двойной тап по постройке выделяет все такие на экране** — второй тап в пределах 400 мс обрабатывает мод, как двойной клик на десктопе.
-7. **Текст из клавиатуры не теряется** — если точное совпадение поля не найдено, принимается единственный ответ из того же окна; именно из-за этого ломался ввод на китайском.
-8. **Ввод освобождается при потере фокуса, паузе и пересоздании поверхности** — кнопки мыши и клавиши, поэтому WASD и Shift больше не уводят пешку.
-9. **Отпускание одной кнопки не отпускает остальные** — только та, что действительно поднялась; заодно исчезают фантомные клики.
-10. **Тап по пустой земле не прыгает на ближайший объект** — режим `exact` пропускает поиск по радиусу 28,8 px.
-11. **Счётчики текстур только для чтения** — декодирование, понижение мипов, откаты, вытеснение и перемещения резидентности считаются как доказательства и ничего не меняют.
-12. **Используемые текстуры не попадают под вытеснение** — `grace` щадит мелкие текстуры и всё, что использовалось последние 15 секунд; холодные крупные вытесняются как раньше.
-13. **Галочки больше не отскакивают** — порт отдаёт один тап как нажатие, отпускание и фантомное второе нажатие; фантом в пределах 90 мс и 24 px проглатывается, настоящее второе нажатие проходит.
-14. **Иконки в меню строительства не пустеют** — поле `uiIcon` восстанавливается в момент отрисовки, а материал `CutoutComplexUI`, который молча выбрасывает всю плитку, отключается в пользу обычного текстурного пути.
+1. **Инструменты разработчика:** касание запускает выбранный инструмент, долгое нажатие снимает его, подавляется повторный запуск в том же кадре.
+2. **Восстановление после двух пальцев:** `TouchGestureEngine.SecondUp` в 0.0.47 оставляет состояние `Ignore`; мод при следующем `Move` снова включает оставшийся палец как pan.
+3. **Подсказки и курсор:** подсказки подавляются после касания, показываются после удержания 500 мс, а курсор уводится через `InputSystem.QueueMouseMove(-1, -1)`.
+4. **Точный выбор:** по умолчанию пропускается поиск PortUI в радиусе 28,8 px; файл `.pick` может вернуть режим `port`.
+5. **Флажки:** подавляется фантомное второе нажатие, из-за которого флажок отскакивал.
+6. **IME:** экспериментальное восстановление текста, по умолчанию выключено; требуется перезапуск.
+7. **Двойное нажатие по постройке:** выбор всех таких построек на экране в пределах 400 мс.
+8. **Старые исправления жизненного цикла:** только для `RwHost`; в 0.0.47 соответствующие переключатели показывают `N/A`, так как `WindowInputBridge.OnFocusChanged` уже сбрасывает `InputSystem`.
+9. **Тихий файловый журнал:** `/data/data/com.ports1de.waylith/files/game/agenttouchfix.log` с ротацией 1 МБ и попыткой копии в `/sdcard/Download/agenttouchfix.log`.
 
-### Переключатели
+Мод не содержит патчей управления текстурной памятью, исправлений иконок/глифов или настольного слоя ввода.
 
-Все лежат в `files/game/`, это обычный текст, читаются один раз при запуске — изменение требует перезапуска.
+### Настройки
 
-| Файл | Значения | По умолчанию | Действие |
-|---|---|---|---|
-| `agenttouchfix.snap` | `auto` / `always` / `off` | `auto` | как тап привязывается к объекту |
-| `agenttouchfix.tips` | `park` / `suppress` / `off` | `park` | как отпускаются подсказки |
-| `agenttouchfix.pick` | `port` / `exact` | `port` | ищет ли тап по пустой земле соседей |
-| `agenttouchfix.texkeep` | `grace` / `on` / `off` | `grace` | насколько сдерживается вытеснение |
-| `agenttouchfix.texsmall` | байты, `0` отключает | `1048576` | порог «мелкой текстуры» |
-| `agenttouchfix.texgrace` | кадры, 60–3600 | `900` | окно «недавно использовалась» |
-| `agenttouchfix.diag` | файл существует | нет | подробная диагностика и дублирование в консоль |
-| `agenttouchfix.notoggle` | файл существует | нет | отключает исправление 13 (или `AGENTTOUCHFIX_NOTOGGLE=1`) |
+В игровом меню **Mod settings → WTIO Unified** доступны переключатели: проверка флажков, экспериментальный IME, подсказки/курсор, восстановление жестов, инструменты разработчика, двойное нажатие, точный выбор и устаревшие исправления `RwHost` (на 0.0.47 отображаются как `N/A`).
 
-### Структура репозитория
+Файлы в `/data/data/com.ports1de.waylith/files/game/`: `.snap` (`auto`/`always`/`off`), `.tips` (`park`/`suppress`/`off`), `.pick` (`exact`/`port`), `.diag`, `.notoggle`; они читаются один раз при запуске.
 
-```
-mod/            сам мод (About.xml + Source/)
-devzh/          второй мод: китайские подписи режима разработчика, 227 строк
-docs/           факты о загрузке, иконки уникального оружия, перепись DDS
-BUILD.md        заметки о сборке и история версий (v5 -> v41)
-dlls/           сборки игры для компиляции (с модом не поставляются)
-tests/          зонды привязки Harmony, запускаются до сборки
-defgraphic/     декомпилированная сборка и разбор «деф -> графика»
-host/ res/ flow/ flowb/ iconexec/ mat/   проверки по настоящим бинарникам и коду
-pipe/ pipe_cpu/ vk/                      иконочный конвейер на уровне пикселей
-atlasfix/ extfb/ ddsfix/ ddsalt/         зонды по текстурам, атласам и DDS
-ci/             безголовый хост, запускающий настоящий порт на Linux
-.github/        43 workflow, по одному на вопрос
-```
+### Проверка и ограничения
 
-### Документация
-
-- `docs/LOADING-FACTS.md` — установленные факты о загрузке модов, чтобы их не выводили заново
-- `docs/UNIQUE-WEAPON-ICON.md` — цепочка иконки уникального оружия и известные исключения
-- `docs/DDS-UNIQUE-WEAPONS.md` — перепись всех 128 текстур; предположение о BC5-маске опровергнуто
-- `BUILD.md` — список патчей по версиям, способ проверки и известные риски
-
-### Ограничения
-
-Если активен инструмент постройки или десигнатор, тап инструмента разработчика не сработает — сначала Escape. Тапы вне карты игнорируются. Мод закрепляет «ячейку под мышью», а не полную позицию на карте. Инструменты измерения, классическое сенсорное управление и последовательности из трёх и более пальцев не обрабатываются. Нативный буфер мыши имеет один слот и может схлопнуть пару нажатие/отпускание раньше управляемого кода.
+- `ci` проверяет сборку, Harmony-пробы, логические тесты, статические утверждения и реальные контракты `PortUI`/`RimWorld`/`UnityStubs`/`Assembly-CSharp` для 0.0.47.
+- `headless` использует реальный `Waylith.Windowing.dll` из `ci/deps/` (только для CI), загружает мод и проверяет стартовые маркеры и `failed=0`.
+- Перед релизом нужна проверка на Android-устройстве: базовый запуск, только мод, диагностика, комбинация и продакшн-набор модов; проверить фокус, жесты, подсказки, выбор, флажки, IME, отсутствие нативных падений и ANR.
+- Измерения, классическое сенсорное управление и жесты тремя и более пальцами покрыты не полностью. Ограничение одного слота нативного указателя сохраняется.
 
 ### Лицензия
 
-Файла LICENSE в репозитории пока нет. До явного разрешения автора считайте, что все права сохранены.
-
-</details>
+MIT, см. [LICENSE](LICENSE). Распространение и производные работы разрешены при сохранении уведомления об авторских правах и лицензии.

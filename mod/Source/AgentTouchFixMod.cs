@@ -9,7 +9,7 @@ namespace AgentTouchFix
     /// <summary>Shared reflection helpers. No PortUI / RwHost / UnityEngine compile-time dependency.</summary>
     internal static class Refl
     {
-        internal const string P = "[AgentTouchFix] ";
+        internal const string P = "[WTIO] ";
 
         // v5: the mod is silent by default. Everything goes to this file only - Verse.Log.Warning /
         // Verse.Log.Error open the in-game "there were errors" dialog, and Log.Message spams the
@@ -295,7 +295,7 @@ namespace AgentTouchFix
     [StaticConstructorOnStartup]
     internal static class Bootstrap
     {
-        internal const string HarmonyId = "local.wtio.unified";
+        internal const string HarmonyId = "sleepsheep.waylith.wtio";
         internal static readonly HarmonyLib.Harmony H = new HarmonyLib.Harmony(HarmonyId);
 
         static Bootstrap()
@@ -315,7 +315,11 @@ namespace AgentTouchFix
             // of the snap switch: snap only governs the developer tool path.
             PickMode.ReadMode();
 
-            Refl.Info("AgentTouchFix " + (typeof(Bootstrap).Assembly.GetName().Version) + " bootstrapping (harmony " + H.Id + ")");
+            // Resolve the semantic 0.0.47 signal names at startup so the log proves the live enum
+            // contract before the first touch event arrives.
+            TouchSignals.Resolve();
+
+            Refl.Info("WTIO Unified Touch Fix " + (typeof(Bootstrap).Assembly.GetName().Version) + " bootstrapping (harmony " + H.Id + ")");
 
             Add("RimWorld.Selector.HandleMapClicks", () => Refl.M(Refl.TPrefer("Assembly-CSharp", "RimWorld.Selector"), "HandleMapClicks"),
                 MI(typeof(ToolPatches), "HandleMapClicks_Prefix"), null, -1, ref ok, ref skipped, ref failed);

@@ -417,6 +417,8 @@ namespace AgentTouchFix
 
         internal static long Parks { get { return _parks; } }
 
+        internal static bool Preflight() { return Resolve(); }
+
         private static bool Resolve()
         {
             if (_resolved) return _mInputMove != null || _mLegacyPush != null;
@@ -682,6 +684,7 @@ namespace AgentTouchFix
                 + " - tips mode=" + TipMode.ModeName(TipMode.Mode)
                 + (TipMode.Mode == TipMode.Park ? " (cursor parked on release)" : "")
                 + ", hold >= " + TouchActivity.HoldMs + " ms allows the tip, release keeps it " + TouchActivity.PostAllowMs + " ms");
+            if (TipMode.Mode == TipMode.Park) CursorPark.Preflight();
         }
     }
 }

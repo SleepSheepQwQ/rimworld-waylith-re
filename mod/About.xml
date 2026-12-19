@@ -1,2 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ModMetaData><name>WTIO Unified Touch Fix</name><author>SleepSheepQwQ (original AgentTouchFix); WTIO local adaptation</author><packageId>local.wtio.unified</packageId><supportedVersions><li>1.7</li></supportedVersions><description>Unified touchscreen corrections for Waylith. Experimental IME disabled by default. Disable original AgentTouchFix and standalone WTIO modules before use.</description></ModMetaData>
+<ModMetaData>
+  <name>WTIO Unified Touch Fix</name>
+  <author>SleepSheepQwQ (original AgentTouchFix; WTIO adaptation)</author>
+  <packageId>sleepsheep.waylith.wtio</packageId>
+  <modVersion>1.26.0</modVersion>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <description>Unified runtime touch fixes for RimWorld 1.7 on Waylith 0.0.47. Includes developer-tool touch input, two-finger recovery, tooltip and cursor release, exact selection, checkbox and IME fixes. Experimental IME is disabled by default. Disable original AgentTouchFix and standalone WTIO modules before use.</description>
+</ModMetaData>

@@ -54,10 +54,10 @@ jobs:
       - name: Install mod
         run: |
           set -euo pipefail
-          MODDIR="$PWD/run/Mods/sleepsheep.waylith.agenttouchfix"
+          MODDIR="$PWD/run/Mods/sleepsheep.waylith.wtio"
           mkdir -p "$MODDIR/Assemblies"
           cp mod/About.xml "$MODDIR/About.xml"
-          cp mod/bin/Release/AgentTouchFix.dll "$MODDIR/Assemblies/AgentTouchFix.dll"
+          cp mod/bin/Release/WTIOUnifiedTouchFix.dll "$MODDIR/Assemblies/WTIOUnifiedTouchFix.dll"
           CFG="$HOME/.config/unity3d/Ludeon Studios/RimWorld by Ludeon Studios/Config"
           mkdir -p "$CFG"
           python3 - "$CFG/ModsConfig.xml" <<'PY'
@@ -68,8 +68,8 @@ jobs:
           if am is None:
               am = ET.SubElement(r, 'activeMods'); am.tag = 'activeMods'
           ids = [li.text for li in am.findall('li')]
-          if 'sleepsheep.waylith.agenttouchfix' not in ids:
-              li = ET.SubElement(am, 'li'); li.text = 'sleepsheep.waylith.agenttouchfix'
+          if 'sleepsheep.waylith.wtio' not in ids:
+              li = ET.SubElement(am, 'li'); li.text = 'sleepsheep.waylith.wtio'
           t.write(path, encoding='utf-8', xml_declaration=True)
           print('activeMods:', ids)
           PY

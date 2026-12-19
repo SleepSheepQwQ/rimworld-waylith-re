@@ -16,6 +16,7 @@ on:
       - 'ci/**'
       - 'dlls/**'
       - 'game/**'
+      - 'mod/**'
       - 'natives/**'
       - '.github/workflows/headless.yml'
   workflow_dispatch:
@@ -102,11 +103,12 @@ jobs:
           python3 -m pip install --break-system-packages --quiet pillow
           python3 -c "import PIL; print('Pillow', PIL.__version__)"
 
-      - name: Build the apphost and the scenario hook
+      - name: Build the apphost, scenario hook, and mod
         run: |
           set -euo pipefail
           dotnet build ci/apphost/RimWorld.csproj -c Release -v minimal
           dotnet build ci/scenario/Scenario.csproj -c Release -v minimal
+          dotnet build mod/AgentTouchFix.csproj -c Release -v minimal
 
       - name: Assemble the game directory
         run: |
@@ -114,12 +116,55 @@ jobs:
           mkdir -p out
           bash ci/assemble.sh "$PWD/run" | tee out/assemble.log
 
-      - name: 1) boot only
+      - name: 1) boot with WTIO Unified Touch Fix active
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /data/data/com.ports1de.waylith/files/game
+          sudo chown -R "$USER":"$USER" /data/data/com.ports1de.waylith/files/game
+
+          MODDIR="$PWD/run/Mods/sleepsheep.waylith.wtio"
+          mkdir -p "$MODDIR/Assemblies" "$MODDIR/About"
+          cp mod/About.xml "$MODDIR/About/About.xml"
+          cp mod/bin/Release/WTIOUnifiedTouchFix.dll "$MODDIR/Assemblies/WTIOUnifiedTouchFix.dll"
+
+          CFG="$HOME/.config/unity3d/Ludeon Studios/RimWorld by Ludeon Studios/Config/ModsConfig.xml"
+          python3 - "$CFG" <<'PY'
+          import sys, xml.etree.ElementTree as ET
+          path = sys.argv[1]
+          t = ET.parse(path); r = t.getroot()
+          am = r.find('activeMods')
+          if am is None:
+              am = ET.SubElement(r, 'activeMods')
+          ids = [li.text for li in am.findall('li')]
+          if 'sleepsheep.waylith.wtio' not in ids:
+              li = ET.SubElement(am, 'li'); li.text = 'sleepsheep.waylith.wtio'
+          t.write(path, encoding='utf-8', xml_declaration=True)
+          print('activeMods:', [li.text for li in am.findall('li')])
+          PY
+
+          RUN_DIR="$PWD/run" bash ci/run.sh "$PWD/out/mod-boot.log" -QuitAfterBoot -Verbose
+          grep -aF 'initialize finished' "$PWD/out/mod-boot.log"
+          grep -aF 'exit_code=0' "$PWD/out/mod-boot.log"
+
+          cp /data/data/com.ports1de.waylith/files/game/agenttouchfix.log "$PWD/out/agenttouchfix.log"
+          grep -aE 'TouchGestureEngine|TouchSignal|patch summary|cursor park backend|legacy RwHost|tooltip:' "$PWD/out/agenttouchfix.log" | tee "$PWD/out/mod-markers.txt"
+
+          grep -aF 'WTIO Unified Touch Fix' "$PWD/out/agenttouchfix.log"
+          grep -aF 'patch summary:' "$PWD/out/agenttouchfix.log"
+          grep -aF 'failed=0' "$PWD/out/agenttouchfix.log"
+          grep -aF 'Ports1de.TouchSignal resolved (17 members)' "$PWD/out/agenttouchfix.log"
+          grep -aF 'TouchGestureEngine states resolved: Idle=0 Pan=4 Two=8 Ignore=9' "$PWD/out/agenttouchfix.log"
+          grep -aF 'cursor park backend: UnityEngine.InputSystem.InputSystem.QueueMouseMove' "$PWD/out/agenttouchfix.log"
+
+          # Restore the vanilla configuration before the icon scenario runs.
+          cp ci/ModsConfig.xml "$CFG"
+
+      - name: 2) vanilla boot only
         run: |
           set -euo pipefail
           RUN_DIR="$PWD/run" bash ci/run.sh "$PWD/out/boot.log" -QuitAfterBoot -Verbose
 
-      - name: 2) boot + scenario (Play scene -> Map -> spawn -> Widgets.GetIconFor -> PNG)
+      - name: 3) boot + scenario (Play scene -> Map -> spawn -> Widgets.GetIconFor -> PNG)
         run: |
           set -euo pipefail
           export DOTNET_STARTUP_HOOKS="$PWD/ci/scenario/bin/Release/net10.0/HeadlessScenario.dll"

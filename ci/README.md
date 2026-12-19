@@ -42,6 +42,19 @@ skips `ConfigureFrameRenderer`/`ConfigureTextureRuntime`, and `RunHeadlessLoop` 
 code. Textures stay CPU-side (`UnityStubs.Texture2D` wraps `Waylith.Rendering.Texture2D`), which is
 enough for `Widgets.GetIconFor`.
 
+## Mod boot gate
+
+Before the icon scenario, `headless.yml` builds `mod/AgentTouchFix.csproj`, installs the staged mod under `run/Mods/sleepsheep.waylith.wtio`, adds that package ID to the deterministic `ModsConfig.xml`, and runs a short `-QuitAfterBoot -Verbose` boot.
+
+The gate requires the real host to reach `initialize finished` with `exit_code=0`, and reads `/data/data/com.ports1de.waylith/files/game/agenttouchfix.log` to require:
+
+- `Ports1de.TouchSignal resolved (17 members)`
+- `TouchGestureEngine states resolved: Idle=0 Pan=4 Two=8 Ignore=9`
+- `cursor park backend: UnityEngine.InputSystem.InputSystem.QueueMouseMove`
+- `patch summary: ... failed=0`
+
+The log is copied to `out/agenttouchfix.log`; the deterministic vanilla config is restored before the icon scenario runs. This proves managed-host startup, mod loading, reflection resolution, and patch installation, but not real Android touch gestures or UI behavior.
+
 ## The scenario
 
 `ci/scenario` is a `DOTNET_STARTUP_HOOKS` assembly. It waits for

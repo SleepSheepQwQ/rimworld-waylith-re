@@ -58,17 +58,17 @@ jobs:
       - name: Harmony generic-prefix probe
         run: dotnet run --project tests/HarmonyProbe/HarmonyProbe.csproj -c Release
 
-      - name: Build AgentTouchFix
+      - name: Build WTIO Unified Touch Fix
         run: dotnet build mod/AgentTouchFix.csproj -c Release -v minimal
 
       - name: Stage mod folder
         run: |
           set -euo pipefail
-          OUT=dist/AgentTouchFix
+          OUT=dist/WTIOUnifiedTouchFix
           rm -rf dist
           mkdir -p "$OUT/Assemblies" "$OUT/About"
           cp mod/About.xml "$OUT/About/About.xml"
-          cp mod/bin/Release/AgentTouchFix.dll "$OUT/Assemblies/AgentTouchFix.dll"
+          cp mod/bin/Release/WTIOUnifiedTouchFix.dll "$OUT/Assemblies/WTIOUnifiedTouchFix.dll"
           if ls "$OUT/Assemblies" | grep -qiE 'Assembly-CSharp|RwHost|PortUI|0Harmony'; then
             echo "ERROR: vanilla/game assembly staged into the mod"; exit 1
           fi
@@ -78,19 +78,19 @@ jobs:
         run: |
           set -euo pipefail
           cd dist
-          zip -r9 AgentTouchFix.zip AgentTouchFix
-          unzip -l AgentTouchFix.zip
+          zip -r9 WTIOUnifiedTouchFix.zip WTIOUnifiedTouchFix
+          unzip -l WTIOUnifiedTouchFix.zip
 
       - uses: actions/upload-artifact@v4
         with:
-          name: AgentTouchFix
-          path: dist/AgentTouchFix.zip
+          name: WTIOUnifiedTouchFix
+          path: dist/WTIOUnifiedTouchFix.zip
           if-no-files-found: error
 
       - name: Verify references, governor absence and switches
         run: |
           set -euo pipefail
-          DLL=dist/AgentTouchFix/Assemblies/AgentTouchFix.dll
+          DLL=dist/WTIOUnifiedTouchFix/Assemblies/WTIOUnifiedTouchFix.dll
 
           # UnityEngine is allowed: the settings UI (TouchFixSettingsMod) uses
           # UnityEngine.Rect + Verse.Widgets. Game-specific assemblies below stay blocked.
@@ -100,6 +100,8 @@ jobs:
             fi
           done
           strings -el "$DLL" | grep -q 'TouchGestureEngine pinned via TouchControls.engine' \
+          strings -el "$DLL" | grep -q 'WTIO Unified Touch Fix' \
+            || { echo "ERROR: WTIO identity marker missing from the DLL"; exit 1; }
             || { echo "ERROR: engine pin marker missing from the DLL"; exit 1; }
           strings -el "$DLL" | grep -q 'Ports1de.TouchGestureEngine' \
             || { echo "ERROR: engine patch target literal missing from the DLL"; exit 1; }
@@ -140,7 +142,7 @@ jobs:
           echo "input-only build: texture/render probe literals are no longer required"
 
       - name: Report dll size
-        run: stat -c '%n %s bytes' dist/AgentTouchFix/Assemblies/AgentTouchFix.dll
+        run: stat -c '%n %s bytes' dist/WTIOUnifiedTouchFix/Assemblies/WTIOUnifiedTouchFix.dll
 
   contract-0047:
     runs-on: ubuntu-latest
